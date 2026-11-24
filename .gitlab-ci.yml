@@ -6,6 +6,8 @@ stages:
 variables:
   GOPATH: "$CI_PROJECT_DIR/.go"
   PATH: "$CI_PROJECT_DIR/.go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+  # v2.9 requires runtime JSON codec APIs newer than this module's v1.8.0 dependency.
+  OAPI_CODEGEN_VERSION: "v2.8.1"
 
 update_openapi:
   stage: update
@@ -24,7 +26,7 @@ update_openapi:
     - apt-get update -qq
     - apt-get install -y -qq python3 curl ca-certificates git
     - go version
-    - go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
+    - go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@"$OAPI_CODEGEN_VERSION"
   script:
     - ./scripts/ci-update-openapi.sh
   cache:
