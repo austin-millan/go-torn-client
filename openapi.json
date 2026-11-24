@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * If selections remain unaltered, they will default to the API v1 version.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.",
-    "version": "6.19.0"
+    "version": "6.20.0"
   },
   "servers": [
     {
@@ -3623,7 +3623,7 @@
           "User"
         ],
         "summary": "Get your detailed revives",
-        "description": "Requires limited access key. <br>",
+        "description": "Requires minimal access key. <br>",
         "operationId": "getMyRevives",
         "parameters": [
           {
@@ -3680,7 +3680,7 @@
           "User"
         ],
         "summary": "Get your simplified revives",
-        "description": "Requires limited access key. <br>",
+        "description": "Requires minimal access key. <br>",
         "operationId": "getMyRevivesSimplified",
         "parameters": [
           {
@@ -5835,6 +5835,57 @@
         "x-stability": "Stable"
       }
     },
+    "/faction/{crimeId}/ochistory": {
+      "get": {
+        "tags": [
+          "Faction"
+        ],
+        "summary": "Get the history of a specific organized crime",
+        "description": "Requires limited access key with faction API access permissions. <br>Only available for organized crimes of your current faction. Entries are ordered from newest to oldest, limited to the latest 500.<br> The 'details' field depends on the 'action':\n * 'Joined', 'Left' & 'Kicked' return 'FactionOcHistoryRoleDetails'.\n * 'RoleChanged' returns 'FactionOcHistoryRoleChangeDetails'.\n * 'Spawned' returns 'FactionOcHistorySpawnDetails'.\n * 'ItemUsed' & 'ItemLost' return 'FactionOcHistoryItem'.\n * 'Jailed' & 'Hospitalized' return 'FactionOcHistoryPunishmentDetails'.\n * 'Injured' returns 'FactionOcHistoryInjuryDetails'.\n * 'Payout' returns 'FactionOcHistoryPayoutDetails'.\n * 'PayoutReceived' returns 'FactionOcHistoryPayoutReceivedDetails'.\n * 'Completed', 'Failed' & 'Expired' return null.",
+        "operationId": "getMyFactionOrganizedCrimeHistory",
+        "parameters": [
+          {
+            "name": "crimeId",
+            "in": "path",
+            "description": "Crime id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/FactionCrimeId"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ApiStripTagsTrue"
+          },
+          {
+            "$ref": "#/components/parameters/ApiTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/ApiComment"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKeyLimited"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FactionOcHistoryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
+        "x-stability": "Unstable"
+      }
+    },
     "/faction/positions": {
       "get": {
         "tags": [
@@ -6303,7 +6354,7 @@
           "Faction"
         ],
         "summary": "Get your faction's detailed revives",
-        "description": "Requires limited access key with faction API access permissions. <br>",
+        "description": "Requires minimal access key with faction API access permissions. <br>",
         "operationId": "getMyFactionRevives",
         "parameters": [
           {
@@ -6360,7 +6411,7 @@
           "Faction"
         ],
         "summary": "Get your faction's simplified revives",
-        "description": "Requires limited access key with faction API access permissions. <br>",
+        "description": "Requires minimal access key with faction API access permissions. <br>",
         "operationId": "getMyFactionRevivesSimplified",
         "parameters": [
           {
@@ -7546,6 +7597,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/FactionCrimeResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/FactionOcHistoryResponse"
                     },
                     {
                       "$ref": "#/components/schemas/FactionRaidsResponse"
@@ -18130,6 +18184,26 @@
           "Successful",
           "Failure",
           "Expired"
+        ]
+      },
+      "FactionOcHistoryActionEnum": {
+        "type": "string",
+        "enum": [
+          "Joined",
+          "Left",
+          "Kicked",
+          "RoleChanged",
+          "Spawned",
+          "ItemUsed",
+          "ItemLost",
+          "Jailed",
+          "Hospitalized",
+          "Injured",
+          "Completed",
+          "Failed",
+          "Expired",
+          "Payout",
+          "PayoutReceived"
         ]
       },
       "AttackActionEnum": {
@@ -31676,6 +31750,357 @@
         },
         "type": "object"
       },
+      "FactionOcHistoryRole": {
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TornOrganizedCrimePositionId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryItem": {
+        "required": [
+          "item_id",
+          "item_name",
+          "quantity"
+        ],
+        "properties": {
+          "item_id": {
+            "$ref": "#/components/schemas/ItemId"
+          },
+          "item_name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryRoleDetails": {
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/FactionOcHistoryRole"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryRoleChangeDetails": {
+        "required": [
+          "old_role",
+          "new_role"
+        ],
+        "properties": {
+          "old_role": {
+            "$ref": "#/components/schemas/FactionOcHistoryRole"
+          },
+          "new_role": {
+            "$ref": "#/components/schemas/FactionOcHistoryRole"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistorySpawnDetails": {
+        "required": [
+          "scope"
+        ],
+        "properties": {
+          "scope": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryPunishmentDetails": {
+        "required": [
+          "reason",
+          "duration"
+        ],
+        "properties": {
+          "reason": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "duration": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryInjuryDetails": {
+        "required": [
+          "life_lost"
+        ],
+        "properties": {
+          "life_lost": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryPayoutTypeEnum": {
+        "type": "string",
+        "enum": [
+          "money",
+          "item"
+        ]
+      },
+      "FactionOcHistoryPayoutDestinationEnum": {
+        "type": "string",
+        "enum": [
+          "wallet",
+          "balance"
+        ]
+      },
+      "FactionOcHistoryPayoutDetails": {
+        "required": [
+          "type",
+          "destination",
+          "percentage",
+          "money",
+          "items",
+          "participants"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/FactionOcHistoryPayoutTypeEnum"
+          },
+          "destination": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryPayoutDestinationEnum"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "percentage": {
+            "type": "number",
+            "format": "float"
+          },
+          "money": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "format": "int64"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactionOcHistoryItem"
+            }
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserId"
+            }
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryPayoutReceivedDetails": {
+        "required": [
+          "type",
+          "destination",
+          "percentage",
+          "money",
+          "items",
+          "role",
+          "crime_id"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/FactionOcHistoryPayoutTypeEnum"
+          },
+          "destination": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryPayoutDestinationEnum"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "percentage": {
+            "type": "number",
+            "format": "float"
+          },
+          "money": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "format": "int64"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactionOcHistoryItem"
+            }
+          },
+          "role": {
+            "$ref": "#/components/schemas/FactionOcHistoryRole"
+          },
+          "crime_id": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FactionCrimeId"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryEntry": {
+        "required": [
+          "id",
+          "timestamp",
+          "action",
+          "user",
+          "performed_by",
+          "text",
+          "details"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "timestamp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "action": {
+            "$ref": "#/components/schemas/FactionOcHistoryActionEnum"
+          },
+          "user": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BasicUser"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "performed_by": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BasicUser"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "details": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryRoleDetails"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryRoleChangeDetails"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistorySpawnDetails"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryItem"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryPunishmentDetails"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryInjuryDetails"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryPayoutDetails"
+              },
+              {
+                "$ref": "#/components/schemas/FactionOcHistoryPayoutReceivedDetails"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistory": {
+        "required": [
+          "crime_id",
+          "history"
+        ],
+        "properties": {
+          "crime_id": {
+            "$ref": "#/components/schemas/FactionCrimeId"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactionOcHistoryEntry"
+            }
+          }
+        },
+        "type": "object"
+      },
+      "FactionOcHistoryResponse": {
+        "required": [
+          "ochistory"
+        ],
+        "properties": {
+          "ochistory": {
+            "$ref": "#/components/schemas/FactionOcHistory"
+          }
+        },
+        "type": "object"
+      },
       "FactionBalance": {
         "required": [
           "faction",
@@ -31768,6 +32193,7 @@
               "inventory",
               "members",
               "news",
+              "ochistory",
               "positions",
               "rackets",
               "raidreport",
