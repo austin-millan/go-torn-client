@@ -5,13 +5,14 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 export PATH="$(go env GOPATH)/bin:${PATH}"
+OAPI_CODEGEN_VERSION="${OAPI_CODEGEN_VERSION:-v2.8.1}"
 
 SPEC_SRC="${SPEC_SRC:-https://www.torn.com/swagger/openapi.json}"
 SPEC="$ROOT/openapi.json"
 
 if ! command -v oapi-codegen >/dev/null 2>&1; then
-  echo "installing oapi-codegen..."
-  go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
+  echo "installing oapi-codegen ${OAPI_CODEGEN_VERSION}..."
+  go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@"${OAPI_CODEGEN_VERSION}"
 fi
 
 if [[ "${FETCH_SPEC:-0}" == "1" ]]; then
