@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * If selections remain unaltered, they will default to the API v1 version.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.",
-    "version": "6.20.0"
+    "version": "6.21.0"
   },
   "servers": [
     {
@@ -1886,10 +1886,19 @@
         "tags": [
           "User"
         ],
-        "summary": "Get your achieved honors",
-        "description": "Requires minimal access key. <br>",
+        "summary": "Get your honors",
+        "description": "Requires minimal access key. <br>By default (category 'all'), only your achieved honors are returned as 'UserHonorsResponse'. <br>When a specific category is requested, all honors of that category are returned as 'UserHonorsDetailedResponse', including the ones you have not achieved yet. <br>The 'latest' category returns your 36 most recently achieved honors.",
         "operationId": "getMyHonors",
         "parameters": [
+          {
+            "name": "cat",
+            "in": "query",
+            "description": "Honors category, defaults to all",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/UserHonorsCategory"
+            }
+          },
           {
             "$ref": "#/components/parameters/ApiTimestamp"
           },
@@ -1906,7 +1915,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserHonorsResponse"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/UserHonorsResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserHonorsDetailedResponse"
+                    }
+                  ]
                 }
               }
             }
@@ -2455,10 +2471,19 @@
         "tags": [
           "User"
         ],
-        "summary": "Get all your achieved medals",
-        "description": "Requires public access key. <br>",
+        "summary": "Get your medals",
+        "description": "Requires public access key. <br>By default (category 'all'), only your achieved medals are returned as 'UserMedalsResponse'. <br>When a specific category is requested, all medals of that category are returned as 'UserMedalsDetailedResponse', including the ones you have not achieved yet, with your progress towards them. This requires a minimal access key. <br>The 'latest' category returns your 30 most recently achieved medals.",
         "operationId": "getMyMedals",
         "parameters": [
+          {
+            "name": "cat",
+            "in": "query",
+            "description": "Medals category, defaults to all",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/UserMedalsCategory"
+            }
+          },
           {
             "$ref": "#/components/parameters/ApiTimestamp"
           },
@@ -2475,7 +2500,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UserMedalsResponse"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/UserMedalsResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserMedalsDetailedResponse"
+                    }
+                  ]
                 }
               }
             }
@@ -4496,7 +4528,13 @@
                       "$ref": "#/components/schemas/UserHonorsResponse"
                     },
                     {
+                      "$ref": "#/components/schemas/UserHonorsDetailedResponse"
+                    },
+                    {
                       "$ref": "#/components/schemas/UserMedalsResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserMedalsDetailedResponse"
                     },
                     {
                       "$ref": "#/components/schemas/UserMeritsResponse"
@@ -9291,6 +9329,66 @@
         "x-stability": "Stable"
       }
     },
+    "/market/{id}/itemhistory": {
+      "get": {
+        "tags": [
+          "Market"
+        ],
+        "summary": "Get item price and circulation history",
+        "description": "Requires public access key. <br>Returns the daily average sale price and circulation of an item, one entry per day, as used for the item value and circulation graphs.",
+        "operationId": "getMarketItemHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Item id",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ItemId"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/ApiLimit1000Default100"
+          },
+          {
+            "$ref": "#/components/parameters/ApiSortDesc"
+          },
+          {
+            "$ref": "#/components/parameters/ApiFrom"
+          },
+          {
+            "$ref": "#/components/parameters/ApiTo"
+          },
+          {
+            "$ref": "#/components/parameters/ApiTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/ApiComment"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKeyPublic"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketItemHistoryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
+        "x-stability": "Unstable"
+      }
+    },
     "/market/{propertyTypeId}/properties": {
       "get": {
         "tags": [
@@ -9385,6 +9483,57 @@
           }
         ],
         "x-stability": "Stable"
+      }
+    },
+    "/market/pointshistory": {
+      "get": {
+        "tags": [
+          "Market"
+        ],
+        "summary": "Get points price and circulation history",
+        "description": "Requires public access key. <br>Returns the daily average points market price and the total points in circulation, one entry per day, as used for the points price graph.",
+        "operationId": "getMarketPointsHistory",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ApiLimit1000Default100"
+          },
+          {
+            "$ref": "#/components/parameters/ApiSortDesc"
+          },
+          {
+            "$ref": "#/components/parameters/ApiFrom"
+          },
+          {
+            "$ref": "#/components/parameters/ApiTo"
+          },
+          {
+            "$ref": "#/components/parameters/ApiTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/ApiComment"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKeyPublic"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketPointsHistoryResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
+        "x-stability": "Unstable"
       }
     },
     "/market/{propertyTypeId}/rentals": {
@@ -9640,6 +9789,12 @@
                     },
                     {
                       "$ref": "#/components/schemas/MarketItemMarketResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MarketItemHistoryResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/MarketPointsHistoryResponse"
                     },
                     {
                       "$ref": "#/components/schemas/MarketRentalsResponse"
@@ -25369,6 +25524,114 @@
         },
         "type": "object"
       },
+      "UserHonorsCategory": {
+        "type": "string",
+        "enum": [
+          "all",
+          "latest",
+          "attacking",
+          "camo",
+          "weapons",
+          "education",
+          "crimes",
+          "drugs",
+          "jail",
+          "hospital",
+          "travel",
+          "gym",
+          "level",
+          "competitions",
+          "money",
+          "items",
+          "commitment",
+          "casino",
+          "missions",
+          "misc"
+        ]
+      },
+      "UserHonorProgress": {
+        "required": [
+          "current",
+          "target"
+        ],
+        "properties": {
+          "current": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "target": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "type": "object"
+      },
+      "UserHonorDetailed": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "is_unlocked",
+          "is_tracked",
+          "timestamp",
+          "progress"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/HonorId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "is_unlocked": {
+            "type": "boolean"
+          },
+          "is_tracked": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "description": "'timestamp' is null when 'is_unlocked' is false.",
+            "oneOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "progress": {
+            "description": "'progress' is null when 'is_unlocked' is true or 'is_tracked' is false.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UserHonorProgress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "UserHonorsDetailedResponse": {
+        "required": [
+          "honors"
+        ],
+        "properties": {
+          "honors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserHonorDetailed"
+            }
+          }
+        },
+        "type": "object"
+      },
       "UserMedal": {
         "required": [
           "id",
@@ -25394,6 +25657,99 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/UserMedal"
+            }
+          }
+        },
+        "type": "object"
+      },
+      "UserMedalsCategory": {
+        "type": "string",
+        "enum": [
+          "all",
+          "latest",
+          "general",
+          "attacking",
+          "crimes",
+          "commitment",
+          "rank",
+          "level",
+          "networth"
+        ]
+      },
+      "UserMedalProgress": {
+        "required": [
+          "current",
+          "target"
+        ],
+        "properties": {
+          "current": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "target": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "type": "object"
+      },
+      "UserMedalDetailed": {
+        "required": [
+          "id",
+          "name",
+          "description",
+          "is_unlocked",
+          "timestamp",
+          "progress"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/MedalId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "is_unlocked": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "description": "'timestamp' is null when 'is_unlocked' is false.",
+            "oneOf": [
+              {
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "progress": {
+            "description": "'progress' is null when 'is_unlocked' is true.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UserMedalProgress"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "UserMedalsDetailedResponse": {
+        "required": [
+          "medals"
+        ],
+        "properties": {
+          "medals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserMedalDetailed"
             }
           }
         },
@@ -30506,12 +30862,16 @@
           "end",
           "target",
           "winner",
+          "template",
           "factions"
         ],
         "properties": {
           "war_id": {
             "type": "integer",
             "format": "int32"
+          },
+          "template": {
+            "$ref": "#/components/schemas/FactionRankedWarTemplate"
           },
           "start": {
             "type": "integer",
@@ -32247,9 +32607,13 @@
           "end",
           "target",
           "winner",
+          "template",
           "factions"
         ],
         "properties": {
+          "template": {
+            "$ref": "#/components/schemas/FactionRankedWarTemplate"
+          },
           "id": {
             "$ref": "#/components/schemas/RankedWarId"
           },
@@ -32458,6 +32822,60 @@
         },
         "type": "object"
       },
+      "FactionRankedWarMode": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "Tug of War"
+            ]
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "FactionRankedWarRule": {
+        "oneOf": [
+          {
+            "type": "string",
+            "enum": [
+              "Day War",
+              "50% Reduced score requirement",
+              "Frying Pans"
+            ]
+          },
+          {
+            "type": "string"
+          }
+        ]
+      },
+      "FactionRankedWarTemplate": {
+        "required": [
+          "mode",
+          "rules"
+        ],
+        "properties": {
+          "mode": {
+            "description": "'mode' is null when the war has no named mode.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FactionRankedWarMode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FactionRankedWarRule"
+            }
+          }
+        },
+        "type": "object"
+      },
       "FactionRankedWarReportResponse": {
         "required": [
           "rankedwarreport"
@@ -32470,6 +32888,7 @@
               "end",
               "winner",
               "forfeit",
+              "template",
               "factions"
             ],
             "properties": {
@@ -32491,6 +32910,9 @@
               },
               "forfeit": {
                 "type": "boolean"
+              },
+              "template": {
+                "$ref": "#/components/schemas/FactionRankedWarTemplate"
               },
               "factions": {
                 "type": "array",
@@ -34988,6 +35410,80 @@
         },
         "type": "object"
       },
+      "MarketHistoryEntry": {
+        "required": [
+          "timestamp",
+          "price",
+          "circulation"
+        ],
+        "properties": {
+          "timestamp": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price": {
+            "description": "'price' is null when there were no sales that day.",
+            "oneOf": [
+              {
+                "type": "integer",
+                "format": "int64"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "circulation": {
+            "description": "'circulation' is null when it was not recorded that day.",
+            "oneOf": [
+              {
+                "type": "integer",
+                "format": "int64"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "MarketItemHistoryResponse": {
+        "required": [
+          "itemhistory",
+          "_metadata"
+        ],
+        "properties": {
+          "itemhistory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketHistoryEntry"
+            }
+          },
+          "_metadata": {
+            "$ref": "#/components/schemas/RequestMetadataWithLinks"
+          }
+        },
+        "type": "object"
+      },
+      "MarketPointsHistoryResponse": {
+        "required": [
+          "pointshistory",
+          "_metadata"
+        ],
+        "properties": {
+          "pointshistory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarketHistoryEntry"
+            }
+          },
+          "_metadata": {
+            "$ref": "#/components/schemas/RequestMetadataWithLinks"
+          }
+        },
+        "type": "object"
+      },
       "MarketSelectionName": {
         "oneOf": [
           {
@@ -34996,7 +35492,9 @@
               "auctionhouse",
               "auctionhouselisting",
               "bazaar",
+              "itemhistory",
               "itemmarket",
+              "pointshistory",
               "pointsmarket",
               "properties",
               "rentals",
@@ -40027,6 +40525,18 @@
           "format": "int32",
           "default": 20,
           "maximum": 100,
+          "minimum": 1
+        }
+      },
+      "ApiLimit1000Default100": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "format": "int32",
+          "default": 100,
+          "maximum": 1000,
           "minimum": 1
         }
       },

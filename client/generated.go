@@ -1429,6 +1429,42 @@ func (e FactionRankEnum) Valid() bool {
 	}
 }
 
+// Defines values for FactionRankedWarMode0.
+const (
+	FactionRankedWarMode0TugOfWar FactionRankedWarMode0 = "Tug of War"
+)
+
+// Valid indicates whether the value is a known member of the FactionRankedWarMode0 enum.
+func (e FactionRankedWarMode0) Valid() bool {
+	switch e {
+	case FactionRankedWarMode0TugOfWar:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FactionRankedWarRule0.
+const (
+	FactionRankedWarRule0DayWar                     FactionRankedWarRule0 = "Day War"
+	FactionRankedWarRule0FryingPans                 FactionRankedWarRule0 = "Frying Pans"
+	FactionRankedWarRule0N50ReducedScoreRequirement FactionRankedWarRule0 = "50% Reduced score requirement"
+)
+
+// Valid indicates whether the value is a known member of the FactionRankedWarRule0 enum.
+func (e FactionRankedWarRule0) Valid() bool {
+	switch e {
+	case FactionRankedWarRule0DayWar:
+		return true
+	case FactionRankedWarRule0FryingPans:
+		return true
+	case FactionRankedWarRule0N50ReducedScoreRequirement:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FactionRankedWarsCategoryEnum.
 const (
 	FactionRankedWarsCategoryEnumAll     FactionRankedWarsCategoryEnum = "all"
@@ -14652,8 +14688,10 @@ const (
 	MarketSelectionName0Auctionhouse        MarketSelectionName0 = "auctionhouse"
 	MarketSelectionName0Auctionhouselisting MarketSelectionName0 = "auctionhouselisting"
 	MarketSelectionName0Bazaar              MarketSelectionName0 = "bazaar"
+	MarketSelectionName0Itemhistory         MarketSelectionName0 = "itemhistory"
 	MarketSelectionName0Itemmarket          MarketSelectionName0 = "itemmarket"
 	MarketSelectionName0Lookup              MarketSelectionName0 = "lookup"
+	MarketSelectionName0Pointshistory       MarketSelectionName0 = "pointshistory"
 	MarketSelectionName0Pointsmarket        MarketSelectionName0 = "pointsmarket"
 	MarketSelectionName0Properties          MarketSelectionName0 = "properties"
 	MarketSelectionName0Rentals             MarketSelectionName0 = "rentals"
@@ -14669,9 +14707,13 @@ func (e MarketSelectionName0) Valid() bool {
 		return true
 	case MarketSelectionName0Bazaar:
 		return true
+	case MarketSelectionName0Itemhistory:
+		return true
 	case MarketSelectionName0Itemmarket:
 		return true
 	case MarketSelectionName0Lookup:
+		return true
+	case MarketSelectionName0Pointshistory:
 		return true
 	case MarketSelectionName0Pointsmarket:
 		return true
@@ -17434,6 +17476,78 @@ func (e UserGenderEnum) Valid() bool {
 	}
 }
 
+// Defines values for UserHonorsCategory.
+const (
+	UserHonorsCategoryAll          UserHonorsCategory = "all"
+	UserHonorsCategoryAttacking    UserHonorsCategory = "attacking"
+	UserHonorsCategoryCamo         UserHonorsCategory = "camo"
+	UserHonorsCategoryCasino       UserHonorsCategory = "casino"
+	UserHonorsCategoryCommitment   UserHonorsCategory = "commitment"
+	UserHonorsCategoryCompetitions UserHonorsCategory = "competitions"
+	UserHonorsCategoryCrimes       UserHonorsCategory = "crimes"
+	UserHonorsCategoryDrugs        UserHonorsCategory = "drugs"
+	UserHonorsCategoryEducation    UserHonorsCategory = "education"
+	UserHonorsCategoryGym          UserHonorsCategory = "gym"
+	UserHonorsCategoryHospital     UserHonorsCategory = "hospital"
+	UserHonorsCategoryItems        UserHonorsCategory = "items"
+	UserHonorsCategoryJail         UserHonorsCategory = "jail"
+	UserHonorsCategoryLatest       UserHonorsCategory = "latest"
+	UserHonorsCategoryLevel        UserHonorsCategory = "level"
+	UserHonorsCategoryMisc         UserHonorsCategory = "misc"
+	UserHonorsCategoryMissions     UserHonorsCategory = "missions"
+	UserHonorsCategoryMoney        UserHonorsCategory = "money"
+	UserHonorsCategoryTravel       UserHonorsCategory = "travel"
+	UserHonorsCategoryWeapons      UserHonorsCategory = "weapons"
+)
+
+// Valid indicates whether the value is a known member of the UserHonorsCategory enum.
+func (e UserHonorsCategory) Valid() bool {
+	switch e {
+	case UserHonorsCategoryAll:
+		return true
+	case UserHonorsCategoryAttacking:
+		return true
+	case UserHonorsCategoryCamo:
+		return true
+	case UserHonorsCategoryCasino:
+		return true
+	case UserHonorsCategoryCommitment:
+		return true
+	case UserHonorsCategoryCompetitions:
+		return true
+	case UserHonorsCategoryCrimes:
+		return true
+	case UserHonorsCategoryDrugs:
+		return true
+	case UserHonorsCategoryEducation:
+		return true
+	case UserHonorsCategoryGym:
+		return true
+	case UserHonorsCategoryHospital:
+		return true
+	case UserHonorsCategoryItems:
+		return true
+	case UserHonorsCategoryJail:
+		return true
+	case UserHonorsCategoryLatest:
+		return true
+	case UserHonorsCategoryLevel:
+		return true
+	case UserHonorsCategoryMisc:
+		return true
+	case UserHonorsCategoryMissions:
+		return true
+	case UserHonorsCategoryMoney:
+		return true
+	case UserHonorsCategoryTravel:
+		return true
+	case UserHonorsCategoryWeapons:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserItemMarkeListingItemDetailsRarity.
 const (
 	UserItemMarkeListingItemDetailsRarityOrange UserItemMarkeListingItemDetailsRarity = "orange"
@@ -17614,6 +17728,45 @@ func (e UserMaritalStatusEnum) Valid() bool {
 	case UserMaritalStatusEnumMarried:
 		return true
 	case UserMaritalStatusEnumNewlywed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserMedalsCategory.
+const (
+	UserMedalsCategoryAll        UserMedalsCategory = "all"
+	UserMedalsCategoryAttacking  UserMedalsCategory = "attacking"
+	UserMedalsCategoryCommitment UserMedalsCategory = "commitment"
+	UserMedalsCategoryCrimes     UserMedalsCategory = "crimes"
+	UserMedalsCategoryGeneral    UserMedalsCategory = "general"
+	UserMedalsCategoryLatest     UserMedalsCategory = "latest"
+	UserMedalsCategoryLevel      UserMedalsCategory = "level"
+	UserMedalsCategoryNetworth   UserMedalsCategory = "networth"
+	UserMedalsCategoryRank       UserMedalsCategory = "rank"
+)
+
+// Valid indicates whether the value is a known member of the UserMedalsCategory enum.
+func (e UserMedalsCategory) Valid() bool {
+	switch e {
+	case UserMedalsCategoryAll:
+		return true
+	case UserMedalsCategoryAttacking:
+		return true
+	case UserMedalsCategoryCommitment:
+		return true
+	case UserMedalsCategoryCrimes:
+		return true
+	case UserMedalsCategoryGeneral:
+		return true
+	case UserMedalsCategoryLatest:
+		return true
+	case UserMedalsCategoryLevel:
+		return true
+	case UserMedalsCategoryNetworth:
+		return true
+	case UserMedalsCategoryRank:
 		return true
 	default:
 		return false
@@ -19504,6 +19657,24 @@ func (e GetMarketAuctionHouseParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetMarketPointsHistoryParamsSort.
+const (
+	GetMarketPointsHistoryParamsSortASC  GetMarketPointsHistoryParamsSort = "ASC"
+	GetMarketPointsHistoryParamsSortDESC GetMarketPointsHistoryParamsSort = "DESC"
+)
+
+// Valid indicates whether the value is a known member of the GetMarketPointsHistoryParamsSort enum.
+func (e GetMarketPointsHistoryParamsSort) Valid() bool {
+	switch e {
+	case GetMarketPointsHistoryParamsSortASC:
+		return true
+	case GetMarketPointsHistoryParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMarketAuctionHouseItemParamsSort.
 const (
 	GetMarketAuctionHouseItemParamsSortASC  GetMarketAuctionHouseItemParamsSort = "ASC"
@@ -19516,6 +19687,24 @@ func (e GetMarketAuctionHouseItemParamsSort) Valid() bool {
 	case GetMarketAuctionHouseItemParamsSortASC:
 		return true
 	case GetMarketAuctionHouseItemParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMarketItemHistoryParamsSort.
+const (
+	GetMarketItemHistoryParamsSortASC  GetMarketItemHistoryParamsSort = "ASC"
+	GetMarketItemHistoryParamsSortDESC GetMarketItemHistoryParamsSort = "DESC"
+)
+
+// Valid indicates whether the value is a known member of the GetMarketItemHistoryParamsSort enum.
+func (e GetMarketItemHistoryParamsSort) Valid() bool {
+	switch e {
+	case GetMarketItemHistoryParamsSortASC:
+		return true
+	case GetMarketItemHistoryParamsSortDESC:
 		return true
 	default:
 		return false
@@ -21777,9 +21966,10 @@ type FactionRankedWar struct {
 	Start    int32                         `json:"start"`
 
 	// Target The score target of the war.
-	Target int32  `json:"target"`
-	WarId  int32  `json:"war_id"`
-	Winner *int32 `json:"winner"`
+	Target   int32                    `json:"target"`
+	Template FactionRankedWarTemplate `json:"template"`
+	WarId    int32                    `json:"war_id"`
+	Winner   *int32                   `json:"winner"`
 }
 
 // FactionRankedWarDetails defines model for FactionRankedWarDetails.
@@ -21795,10 +21985,22 @@ type FactionRankedWarDetails struct {
 	Id RankedWarId `json:"id"`
 
 	// Start Timestamp the war started at.
-	Start  int32      `json:"start"`
-	Target int32      `json:"target"`
-	Winner *FactionId `json:"winner"`
+	Start    int32                    `json:"start"`
+	Target   int32                    `json:"target"`
+	Template FactionRankedWarTemplate `json:"template"`
+	Winner   *FactionId               `json:"winner"`
 }
+
+// FactionRankedWarMode defines model for FactionRankedWarMode.
+type FactionRankedWarMode struct {
+	union json.RawMessage
+}
+
+// FactionRankedWarMode0 defines model for FactionRankedWarMode.0.
+type FactionRankedWarMode0 string
+
+// FactionRankedWarMode1 defines model for FactionRankedWarMode.1.
+type FactionRankedWarMode1 = string
 
 // FactionRankedWarParticipant defines model for FactionRankedWarParticipant.
 type FactionRankedWarParticipant struct {
@@ -21844,8 +22046,9 @@ type FactionRankedWarReportResponse struct {
 		Id      RankedWarId `json:"id"`
 
 		// Start Timestamp the war started at.
-		Start  int32     `json:"start"`
-		Winner FactionId `json:"winner"`
+		Start    int32                    `json:"start"`
+		Template FactionRankedWarTemplate `json:"template"`
+		Winner   FactionId                `json:"winner"`
 	} `json:"rankedwarreport"`
 }
 
@@ -21853,6 +22056,24 @@ type FactionRankedWarReportResponse struct {
 type FactionRankedWarResponse struct {
 	UnderscoreMetadata RequestMetadataWithLinks  `json:"_metadata"`
 	Rankedwars         []FactionRankedWarDetails `json:"rankedwars"`
+}
+
+// FactionRankedWarRule defines model for FactionRankedWarRule.
+type FactionRankedWarRule struct {
+	union json.RawMessage
+}
+
+// FactionRankedWarRule0 defines model for FactionRankedWarRule.0.
+type FactionRankedWarRule0 string
+
+// FactionRankedWarRule1 defines model for FactionRankedWarRule.1.
+type FactionRankedWarRule1 = string
+
+// FactionRankedWarTemplate defines model for FactionRankedWarTemplate.
+type FactionRankedWarTemplate struct {
+	// Mode 'mode' is null when the war has no named mode.
+	Mode  *FactionRankedWarMode  `json:"mode"`
+	Rules []FactionRankedWarRule `json:"rules"`
 }
 
 // FactionRankedWarsCategoryEnum defines model for FactionRankedWarsCategoryEnum.
@@ -22659,6 +22880,22 @@ type LogId = int32
 // MarketAuctionHouseCategory defines model for MarketAuctionHouseCategory.
 type MarketAuctionHouseCategory string
 
+// MarketHistoryEntry defines model for MarketHistoryEntry.
+type MarketHistoryEntry struct {
+	// Circulation 'circulation' is null when it was not recorded that day.
+	Circulation *int64 `json:"circulation"`
+
+	// Price 'price' is null when there were no sales that day.
+	Price     *int64 `json:"price"`
+	Timestamp int32  `json:"timestamp"`
+}
+
+// MarketItemHistoryResponse defines model for MarketItemHistoryResponse.
+type MarketItemHistoryResponse struct {
+	UnderscoreMetadata RequestMetadataWithLinks `json:"_metadata"`
+	Itemhistory        []MarketHistoryEntry     `json:"itemhistory"`
+}
+
 // MarketItemMarketResponse defines model for MarketItemMarketResponse.
 type MarketItemMarketResponse struct {
 	UnderscoreMetadata RequestMetadataWithLinksAndTotal `json:"_metadata"`
@@ -22668,6 +22905,12 @@ type MarketItemMarketResponse struct {
 // MarketLookupResponse defines model for MarketLookupResponse.
 type MarketLookupResponse struct {
 	Selections []MarketSelectionName `json:"selections"`
+}
+
+// MarketPointsHistoryResponse defines model for MarketPointsHistoryResponse.
+type MarketPointsHistoryResponse struct {
+	UnderscoreMetadata RequestMetadataWithLinks `json:"_metadata"`
+	Pointshistory      []MarketHistoryEntry     `json:"pointshistory"`
 }
 
 // MarketPropertiesResponse defines model for MarketPropertiesResponse.
@@ -25992,6 +26235,35 @@ type UserHonor struct {
 	Timestamp int32   `json:"timestamp"`
 }
 
+// UserHonorDetailed defines model for UserHonorDetailed.
+type UserHonorDetailed struct {
+	Description string  `json:"description"`
+	Id          HonorId `json:"id"`
+	IsTracked   bool    `json:"is_tracked"`
+	IsUnlocked  bool    `json:"is_unlocked"`
+	Name        string  `json:"name"`
+
+	// Progress 'progress' is null when 'is_unlocked' is true or 'is_tracked' is false.
+	Progress *UserHonorProgress `json:"progress"`
+
+	// Timestamp 'timestamp' is null when 'is_unlocked' is false.
+	Timestamp *int32 `json:"timestamp"`
+}
+
+// UserHonorProgress defines model for UserHonorProgress.
+type UserHonorProgress struct {
+	Current int64 `json:"current"`
+	Target  int64 `json:"target"`
+}
+
+// UserHonorsCategory defines model for UserHonorsCategory.
+type UserHonorsCategory string
+
+// UserHonorsDetailedResponse defines model for UserHonorsDetailedResponse.
+type UserHonorsDetailedResponse struct {
+	Honors []UserHonorDetailed `json:"honors"`
+}
+
 // UserHonorsResponse defines model for UserHonorsResponse.
 type UserHonorsResponse struct {
 	Honors []UserHonor `json:"honors"`
@@ -26232,6 +26504,34 @@ type UserMaritalStatusEnum string
 type UserMedal struct {
 	Id        MedalId `json:"id"`
 	Timestamp int32   `json:"timestamp"`
+}
+
+// UserMedalDetailed defines model for UserMedalDetailed.
+type UserMedalDetailed struct {
+	Description string  `json:"description"`
+	Id          MedalId `json:"id"`
+	IsUnlocked  bool    `json:"is_unlocked"`
+	Name        string  `json:"name"`
+
+	// Progress 'progress' is null when 'is_unlocked' is true.
+	Progress *UserMedalProgress `json:"progress"`
+
+	// Timestamp 'timestamp' is null when 'is_unlocked' is false.
+	Timestamp *int32 `json:"timestamp"`
+}
+
+// UserMedalProgress defines model for UserMedalProgress.
+type UserMedalProgress struct {
+	Current int64 `json:"current"`
+	Target  int64 `json:"target"`
+}
+
+// UserMedalsCategory defines model for UserMedalsCategory.
+type UserMedalsCategory string
+
+// UserMedalsDetailedResponse defines model for UserMedalsDetailedResponse.
+type UserMedalsDetailedResponse struct {
+	Medals []UserMedalDetailed `json:"medals"`
 }
 
 // UserMedalsResponse defines model for UserMedalsResponse.
@@ -27838,6 +28138,9 @@ type ApiLimit100 = int32
 
 // ApiLimit1000 defines model for ApiLimit1000.
 type ApiLimit1000 = int32
+
+// ApiLimit1000Default100 defines model for ApiLimit1000Default100.
+type ApiLimit1000Default100 = int32
 
 // ApiLimit1000Default20 defines model for ApiLimit1000Default20.
 type ApiLimit1000Default20 = int32
@@ -29549,6 +29852,32 @@ type GetMarketLookupParams struct {
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMarketPointsHistoryParams defines parameters for GetMarketPointsHistory.
+type GetMarketPointsHistoryParams struct {
+	Limit *ApiLimit1000Default100 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Sorted by the greatest timestamps
+	Sort *GetMarketPointsHistoryParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// From Timestamp that sets the lower limit for the data returned. Data returned will be after this time
+	From *ApiFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Timestamp that sets the upper limit for the data returned. Data returned will be up to and including this time
+	To *ApiTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMarketPointsHistoryParamsSort defines parameters for GetMarketPointsHistory.
+type GetMarketPointsHistoryParamsSort string
+
 // GetMarketPointsParams defines parameters for GetMarketPoints.
 type GetMarketPointsParams struct {
 	// Timestamp Timestamp to bypass cache
@@ -29624,6 +29953,32 @@ type GetMarketBazaarItemParams struct {
 	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetMarketItemHistoryParams defines parameters for GetMarketItemHistory.
+type GetMarketItemHistoryParams struct {
+	Limit *ApiLimit1000Default100 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sort Sorted by the greatest timestamps
+	Sort *GetMarketItemHistoryParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// From Timestamp that sets the lower limit for the data returned. Data returned will be after this time
+	From *ApiFrom `form:"from,omitempty" json:"from,omitempty"`
+
+	// To Timestamp that sets the upper limit for the data returned. Data returned will be up to and including this time
+	To *ApiTo `form:"to,omitempty" json:"to,omitempty"`
+
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMarketItemHistoryParamsSort defines parameters for GetMarketItemHistory.
+type GetMarketItemHistoryParamsSort string
 
 // GetMarketItemMarketItemParams defines parameters for GetMarketItemMarketItem.
 type GetMarketItemMarketItemParams struct {
@@ -31119,6 +31474,9 @@ type GetMyHoFParams struct {
 
 // GetMyHonorsParams defines parameters for GetMyHonors.
 type GetMyHonorsParams struct {
+	// Cat Honors category, defaults to all
+	Cat *UserHonorsCategory `form:"cat,omitempty" json:"cat,omitempty"`
+
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
 
@@ -31127,6 +31485,11 @@ type GetMyHonorsParams struct {
 
 	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMyHonors200JSONResponseBody defines parameters for GetMyHonors.
+type GetMyHonors200JSONResponseBody struct {
+	union json.RawMessage
 }
 
 // GetMyIconsParams defines parameters for GetMyIcons.
@@ -31291,6 +31654,9 @@ type GetUserLookupParams struct {
 
 // GetMyMedalsParams defines parameters for GetMyMedals.
 type GetMyMedalsParams struct {
+	// Cat Medals category, defaults to all
+	Cat *UserMedalsCategory `form:"cat,omitempty" json:"cat,omitempty"`
+
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
 
@@ -31299,6 +31665,11 @@ type GetMyMedalsParams struct {
 
 	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMyMedals200JSONResponseBody defines parameters for GetMyMedals.
+type GetMyMedals200JSONResponseBody struct {
+	union json.RawMessage
 }
 
 // GetMyMeritsParams defines parameters for GetMyMerits.
@@ -33630,6 +34001,130 @@ func (t FactionOcHistoryEntry_Details) MarshalJSON() ([]byte, error) {
 }
 
 func (t *FactionOcHistoryEntry_Details) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFactionRankedWarMode0 returns the union data inside the FactionRankedWarMode as a FactionRankedWarMode0
+func (t FactionRankedWarMode) AsFactionRankedWarMode0() (FactionRankedWarMode0, error) {
+	var body FactionRankedWarMode0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFactionRankedWarMode0 overwrites any union data inside the FactionRankedWarMode as the provided FactionRankedWarMode0
+func (t *FactionRankedWarMode) FromFactionRankedWarMode0(v FactionRankedWarMode0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFactionRankedWarMode0 performs a merge with any union data inside the FactionRankedWarMode, using the provided FactionRankedWarMode0
+func (t *FactionRankedWarMode) MergeFactionRankedWarMode0(v FactionRankedWarMode0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFactionRankedWarMode1 returns the union data inside the FactionRankedWarMode as a FactionRankedWarMode1
+func (t FactionRankedWarMode) AsFactionRankedWarMode1() (FactionRankedWarMode1, error) {
+	var body FactionRankedWarMode1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFactionRankedWarMode1 overwrites any union data inside the FactionRankedWarMode as the provided FactionRankedWarMode1
+func (t *FactionRankedWarMode) FromFactionRankedWarMode1(v FactionRankedWarMode1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFactionRankedWarMode1 performs a merge with any union data inside the FactionRankedWarMode, using the provided FactionRankedWarMode1
+func (t *FactionRankedWarMode) MergeFactionRankedWarMode1(v FactionRankedWarMode1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FactionRankedWarMode) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FactionRankedWarMode) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsFactionRankedWarRule0 returns the union data inside the FactionRankedWarRule as a FactionRankedWarRule0
+func (t FactionRankedWarRule) AsFactionRankedWarRule0() (FactionRankedWarRule0, error) {
+	var body FactionRankedWarRule0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFactionRankedWarRule0 overwrites any union data inside the FactionRankedWarRule as the provided FactionRankedWarRule0
+func (t *FactionRankedWarRule) FromFactionRankedWarRule0(v FactionRankedWarRule0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFactionRankedWarRule0 performs a merge with any union data inside the FactionRankedWarRule, using the provided FactionRankedWarRule0
+func (t *FactionRankedWarRule) MergeFactionRankedWarRule0(v FactionRankedWarRule0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsFactionRankedWarRule1 returns the union data inside the FactionRankedWarRule as a FactionRankedWarRule1
+func (t FactionRankedWarRule) AsFactionRankedWarRule1() (FactionRankedWarRule1, error) {
+	var body FactionRankedWarRule1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromFactionRankedWarRule1 overwrites any union data inside the FactionRankedWarRule as the provided FactionRankedWarRule1
+func (t *FactionRankedWarRule) FromFactionRankedWarRule1(v FactionRankedWarRule1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeFactionRankedWarRule1 performs a merge with any union data inside the FactionRankedWarRule, using the provided FactionRankedWarRule1
+func (t *FactionRankedWarRule) MergeFactionRankedWarRule1(v FactionRankedWarRule1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t FactionRankedWarRule) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *FactionRankedWarRule) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -39424,6 +39919,58 @@ func (t *GetMarketGeneric200JSONResponseBody) MergeMarketItemMarketResponse(v Ma
 	return err
 }
 
+// AsMarketItemHistoryResponse returns the union data inside the GetMarketGeneric200JSONResponseBody as a MarketItemHistoryResponse
+func (t GetMarketGeneric200JSONResponseBody) AsMarketItemHistoryResponse() (MarketItemHistoryResponse, error) {
+	var body MarketItemHistoryResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMarketItemHistoryResponse overwrites any union data inside the GetMarketGeneric200JSONResponseBody as the provided MarketItemHistoryResponse
+func (t *GetMarketGeneric200JSONResponseBody) FromMarketItemHistoryResponse(v MarketItemHistoryResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMarketItemHistoryResponse performs a merge with any union data inside the GetMarketGeneric200JSONResponseBody, using the provided MarketItemHistoryResponse
+func (t *GetMarketGeneric200JSONResponseBody) MergeMarketItemHistoryResponse(v MarketItemHistoryResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMarketPointsHistoryResponse returns the union data inside the GetMarketGeneric200JSONResponseBody as a MarketPointsHistoryResponse
+func (t GetMarketGeneric200JSONResponseBody) AsMarketPointsHistoryResponse() (MarketPointsHistoryResponse, error) {
+	var body MarketPointsHistoryResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMarketPointsHistoryResponse overwrites any union data inside the GetMarketGeneric200JSONResponseBody as the provided MarketPointsHistoryResponse
+func (t *GetMarketGeneric200JSONResponseBody) FromMarketPointsHistoryResponse(v MarketPointsHistoryResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMarketPointsHistoryResponse performs a merge with any union data inside the GetMarketGeneric200JSONResponseBody, using the provided MarketPointsHistoryResponse
+func (t *GetMarketGeneric200JSONResponseBody) MergeMarketPointsHistoryResponse(v MarketPointsHistoryResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsMarketRentalsResponse returns the union data inside the GetMarketGeneric200JSONResponseBody as a MarketRentalsResponse
 func (t GetMarketGeneric200JSONResponseBody) AsMarketRentalsResponse() (MarketRentalsResponse, error) {
 	var body MarketRentalsResponse
@@ -41570,6 +42117,32 @@ func (t *GetUserGeneric200JSONResponseBody) MergeUserHonorsResponse(v UserHonors
 	return err
 }
 
+// AsUserHonorsDetailedResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserHonorsDetailedResponse
+func (t GetUserGeneric200JSONResponseBody) AsUserHonorsDetailedResponse() (UserHonorsDetailedResponse, error) {
+	var body UserHonorsDetailedResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserHonorsDetailedResponse overwrites any union data inside the GetUserGeneric200JSONResponseBody as the provided UserHonorsDetailedResponse
+func (t *GetUserGeneric200JSONResponseBody) FromUserHonorsDetailedResponse(v UserHonorsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserHonorsDetailedResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserHonorsDetailedResponse
+func (t *GetUserGeneric200JSONResponseBody) MergeUserHonorsDetailedResponse(v UserHonorsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsUserMedalsResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserMedalsResponse
 func (t GetUserGeneric200JSONResponseBody) AsUserMedalsResponse() (UserMedalsResponse, error) {
 	var body UserMedalsResponse
@@ -41586,6 +42159,32 @@ func (t *GetUserGeneric200JSONResponseBody) FromUserMedalsResponse(v UserMedalsR
 
 // MergeUserMedalsResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserMedalsResponse
 func (t *GetUserGeneric200JSONResponseBody) MergeUserMedalsResponse(v UserMedalsResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserMedalsDetailedResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserMedalsDetailedResponse
+func (t GetUserGeneric200JSONResponseBody) AsUserMedalsDetailedResponse() (UserMedalsDetailedResponse, error) {
+	var body UserMedalsDetailedResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserMedalsDetailedResponse overwrites any union data inside the GetUserGeneric200JSONResponseBody as the provided UserMedalsDetailedResponse
+func (t *GetUserGeneric200JSONResponseBody) FromUserMedalsDetailedResponse(v UserMedalsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserMedalsDetailedResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserMedalsDetailedResponse
+func (t *GetUserGeneric200JSONResponseBody) MergeUserMedalsDetailedResponse(v UserMedalsDetailedResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -42802,6 +43401,130 @@ func (t *GetUserGeneric200JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsUserHonorsResponse returns the union data inside the GetMyHonors200JSONResponseBody as a UserHonorsResponse
+func (t GetMyHonors200JSONResponseBody) AsUserHonorsResponse() (UserHonorsResponse, error) {
+	var body UserHonorsResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserHonorsResponse overwrites any union data inside the GetMyHonors200JSONResponseBody as the provided UserHonorsResponse
+func (t *GetMyHonors200JSONResponseBody) FromUserHonorsResponse(v UserHonorsResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserHonorsResponse performs a merge with any union data inside the GetMyHonors200JSONResponseBody, using the provided UserHonorsResponse
+func (t *GetMyHonors200JSONResponseBody) MergeUserHonorsResponse(v UserHonorsResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserHonorsDetailedResponse returns the union data inside the GetMyHonors200JSONResponseBody as a UserHonorsDetailedResponse
+func (t GetMyHonors200JSONResponseBody) AsUserHonorsDetailedResponse() (UserHonorsDetailedResponse, error) {
+	var body UserHonorsDetailedResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserHonorsDetailedResponse overwrites any union data inside the GetMyHonors200JSONResponseBody as the provided UserHonorsDetailedResponse
+func (t *GetMyHonors200JSONResponseBody) FromUserHonorsDetailedResponse(v UserHonorsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserHonorsDetailedResponse performs a merge with any union data inside the GetMyHonors200JSONResponseBody, using the provided UserHonorsDetailedResponse
+func (t *GetMyHonors200JSONResponseBody) MergeUserHonorsDetailedResponse(v UserHonorsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetMyHonors200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetMyHonors200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsUserMedalsResponse returns the union data inside the GetMyMedals200JSONResponseBody as a UserMedalsResponse
+func (t GetMyMedals200JSONResponseBody) AsUserMedalsResponse() (UserMedalsResponse, error) {
+	var body UserMedalsResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserMedalsResponse overwrites any union data inside the GetMyMedals200JSONResponseBody as the provided UserMedalsResponse
+func (t *GetMyMedals200JSONResponseBody) FromUserMedalsResponse(v UserMedalsResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserMedalsResponse performs a merge with any union data inside the GetMyMedals200JSONResponseBody, using the provided UserMedalsResponse
+func (t *GetMyMedals200JSONResponseBody) MergeUserMedalsResponse(v UserMedalsResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserMedalsDetailedResponse returns the union data inside the GetMyMedals200JSONResponseBody as a UserMedalsDetailedResponse
+func (t GetMyMedals200JSONResponseBody) AsUserMedalsDetailedResponse() (UserMedalsDetailedResponse, error) {
+	var body UserMedalsDetailedResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserMedalsDetailedResponse overwrites any union data inside the GetMyMedals200JSONResponseBody as the provided UserMedalsDetailedResponse
+func (t *GetMyMedals200JSONResponseBody) FromUserMedalsDetailedResponse(v UserMedalsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserMedalsDetailedResponse performs a merge with any union data inside the GetMyMedals200JSONResponseBody, using the provided UserMedalsDetailedResponse
+func (t *GetMyMedals200JSONResponseBody) MergeUserMedalsDetailedResponse(v UserMedalsDetailedResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t GetMyMedals200JSONResponseBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *GetMyMedals200JSONResponseBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // RequestEditorFn is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -43483,6 +44206,13 @@ type ClientInterface interface {
 	// Corresponds with GET /market/lookup (the `GetMarketLookup` operationId).
 	GetMarketLookup(ctx context.Context, params *GetMarketLookupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetMarketPointsHistory Get points price and circulation history
+	//
+	// Requires public access key. <br>Returns the daily average points market price and the total points in circulation, one entry per day, as used for the points price graph.
+	//
+	// Corresponds with GET /market/pointshistory (the `GetMarketPointsHistory` operationId).
+	GetMarketPointsHistory(ctx context.Context, params *GetMarketPointsHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetMarketPoints Get points market listings
 	//
 	// Requires public access key. <br>
@@ -43517,6 +44247,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /market/{id}/bazaar (the `GetMarketBazaarItem` operationId).
 	GetMarketBazaarItem(ctx context.Context, id ItemId, params *GetMarketBazaarItemParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMarketItemHistory Get item price and circulation history
+	//
+	// Requires public access key. <br>Returns the daily average sale price and circulation of an item, one entry per day, as used for the item value and circulation graphs.
+	//
+	// Corresponds with GET /market/{id}/itemhistory (the `GetMarketItemHistory` operationId).
+	GetMarketItemHistory(ctx context.Context, id ItemId, params *GetMarketItemHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMarketItemMarketItem Get item market listings
 	//
@@ -44176,9 +44913,9 @@ type ClientInterface interface {
 	// Corresponds with GET /user/hof (the `GetMyHoF` operationId).
 	GetMyHoF(ctx context.Context, params *GetMyHoFParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMyHonors Get your achieved honors
+	// GetMyHonors Get your honors
 	//
-	// Requires minimal access key. <br>
+	// Requires minimal access key. <br>By default (category 'all'), only your achieved honors are returned as 'UserHonorsResponse'. <br>When a specific category is requested, all honors of that category are returned as 'UserHonorsDetailedResponse', including the ones you have not achieved yet. <br>The 'latest' category returns your 36 most recently achieved honors.
 	//
 	// Corresponds with GET /user/honors (the `GetMyHonors` operationId).
 	GetMyHonors(ctx context.Context, params *GetMyHonorsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -44253,9 +44990,9 @@ type ClientInterface interface {
 	// Corresponds with GET /user/lookup (the `GetUserLookup` operationId).
 	GetUserLookup(ctx context.Context, params *GetUserLookupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMyMedals Get all your achieved medals
+	// GetMyMedals Get your medals
 	//
-	// Requires public access key. <br>
+	// Requires public access key. <br>By default (category 'all'), only your achieved medals are returned as 'UserMedalsResponse'. <br>When a specific category is requested, all medals of that category are returned as 'UserMedalsDetailedResponse', including the ones you have not achieved yet, with your progress towards them. This requires a minimal access key. <br>The 'latest' category returns your 30 most recently achieved medals.
 	//
 	// Corresponds with GET /user/medals (the `GetMyMedals` operationId).
 	GetMyMedals(ctx context.Context, params *GetMyMedalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -46079,6 +46816,23 @@ func (c *Client) GetMarketLookup(ctx context.Context, params *GetMarketLookupPar
 	return c.Client.Do(req)
 }
 
+// GetMarketPointsHistory Get points price and circulation history
+//
+// Requires public access key. <br>Returns the daily average points market price and the total points in circulation, one entry per day, as used for the points price graph.
+//
+// Corresponds with GET /market/pointshistory (the `GetMarketPointsHistory` operationId).
+func (c *Client) GetMarketPointsHistory(ctx context.Context, params *GetMarketPointsHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMarketPointsHistoryRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetMarketPoints Get points market listings
 //
 // Requires public access key. <br>
@@ -46154,6 +46908,23 @@ func (c *Client) GetMarketAuctionHouseListing(ctx context.Context, id AuctionLis
 // Corresponds with GET /market/{id}/bazaar (the `GetMarketBazaarItem` operationId).
 func (c *Client) GetMarketBazaarItem(ctx context.Context, id ItemId, params *GetMarketBazaarItemParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMarketBazaarItemRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMarketItemHistory Get item price and circulation history
+//
+// Requires public access key. <br>Returns the daily average sale price and circulation of an item, one entry per day, as used for the item value and circulation graphs.
+//
+// Corresponds with GET /market/{id}/itemhistory (the `GetMarketItemHistory` operationId).
+func (c *Client) GetMarketItemHistory(ctx context.Context, id ItemId, params *GetMarketItemHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMarketItemHistoryRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -47762,9 +48533,9 @@ func (c *Client) GetMyHoF(ctx context.Context, params *GetMyHoFParams, reqEditor
 	return c.Client.Do(req)
 }
 
-// GetMyHonors Get your achieved honors
+// GetMyHonors Get your honors
 //
-// Requires minimal access key. <br>
+// Requires minimal access key. <br>By default (category 'all'), only your achieved honors are returned as 'UserHonorsResponse'. <br>When a specific category is requested, all honors of that category are returned as 'UserHonorsDetailedResponse', including the ones you have not achieved yet. <br>The 'latest' category returns your 36 most recently achieved honors.
 //
 // Corresponds with GET /user/honors (the `GetMyHonors` operationId).
 func (c *Client) GetMyHonors(ctx context.Context, params *GetMyHonorsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47949,9 +48720,9 @@ func (c *Client) GetUserLookup(ctx context.Context, params *GetUserLookupParams,
 	return c.Client.Do(req)
 }
 
-// GetMyMedals Get all your achieved medals
+// GetMyMedals Get your medals
 //
-// Requires public access key. <br>
+// Requires public access key. <br>By default (category 'all'), only your achieved medals are returned as 'UserMedalsResponse'. <br>When a specific category is requested, all medals of that category are returned as 'UserMedalsDetailedResponse', including the ones you have not achieved yet, with your progress towards them. This requires a minimal access key. <br>The 'latest' category returns your 30 most recently achieved medals.
 //
 // Corresponds with GET /user/medals (the `GetMyMedals` operationId).
 func (c *Client) GetMyMedals(ctx context.Context, params *GetMyMedalsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -57750,6 +58521,132 @@ func NewGetMarketLookupRequest(server string, params *GetMarketLookupParams) (*h
 	return req, nil
 }
 
+// NewGetMarketPointsHistoryRequest constructs an http.Request for the GetMarketPointsHistory method
+func NewGetMarketPointsHistoryRequest(server string, params *GetMarketPointsHistoryParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/market/pointshistory")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetMarketPointsRequest constructs an http.Request for the GetMarketPoints method
 func NewGetMarketPointsRequest(server string, params *GetMarketPointsParams) (*http.Request, error) {
 	var err error
@@ -58170,6 +59067,139 @@ func NewGetMarketBazaarItemRequest(server string, id ItemId, params *GetMarketBa
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMarketItemHistoryRequest constructs an http.Request for the GetMarketItemHistory method
+func NewGetMarketItemHistoryRequest(server string, id ItemId, params *GetMarketItemHistoryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int64"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/market/%s/itemhistory", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.From != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "from", *params.From, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.To != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "to", *params.To, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Timestamp != nil {
 
@@ -66976,6 +68006,18 @@ func NewGetMyHonorsRequest(server string, params *GetMyHonorsParams) (*http.Requ
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.Cat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Timestamp != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -68021,6 +69063,18 @@ func NewGetMyMedalsRequest(server string, params *GetMyMedalsParams) (*http.Requ
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Cat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Timestamp != nil {
 
@@ -73758,6 +74812,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /market/lookup (the `GetMarketLookup` operationId).
 	GetMarketLookupWithResponse(ctx context.Context, params *GetMarketLookupParams, reqEditors ...RequestEditorFn) (*GetMarketLookupResponse, error)
 
+	// GetMarketPointsHistoryWithResponse Get points price and circulation history
+	//
+	// Requires public access key. <br>Returns the daily average points market price and the total points in circulation, one entry per day, as used for the points price graph.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /market/pointshistory (the `GetMarketPointsHistory` operationId).
+	GetMarketPointsHistoryWithResponse(ctx context.Context, params *GetMarketPointsHistoryParams, reqEditors ...RequestEditorFn) (*GetMarketPointsHistoryResponse, error)
+
 	// GetMarketPointsWithResponse Get points market listings
 	//
 	// Requires public access key. <br>
@@ -73802,6 +74865,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /market/{id}/bazaar (the `GetMarketBazaarItem` operationId).
 	GetMarketBazaarItemWithResponse(ctx context.Context, id ItemId, params *GetMarketBazaarItemParams, reqEditors ...RequestEditorFn) (*GetMarketBazaarItemResponse, error)
+
+	// GetMarketItemHistoryWithResponse Get item price and circulation history
+	//
+	// Requires public access key. <br>Returns the daily average sale price and circulation of an item, one entry per day, as used for the item value and circulation graphs.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /market/{id}/itemhistory (the `GetMarketItemHistory` operationId).
+	GetMarketItemHistoryWithResponse(ctx context.Context, id ItemId, params *GetMarketItemHistoryParams, reqEditors ...RequestEditorFn) (*GetMarketItemHistoryResponse, error)
 
 	// GetMarketItemMarketItemWithResponse Get item market listings
 	//
@@ -74649,9 +75721,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /user/hof (the `GetMyHoF` operationId).
 	GetMyHoFWithResponse(ctx context.Context, params *GetMyHoFParams, reqEditors ...RequestEditorFn) (*GetMyHoFResponse, error)
 
-	// GetMyHonorsWithResponse Get your achieved honors
+	// GetMyHonorsWithResponse Get your honors
 	//
-	// Requires minimal access key. <br>
+	// Requires minimal access key. <br>By default (category 'all'), only your achieved honors are returned as 'UserHonorsResponse'. <br>When a specific category is requested, all honors of that category are returned as 'UserHonorsDetailedResponse', including the ones you have not achieved yet. <br>The 'latest' category returns your 36 most recently achieved honors.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -74748,9 +75820,9 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /user/lookup (the `GetUserLookup` operationId).
 	GetUserLookupWithResponse(ctx context.Context, params *GetUserLookupParams, reqEditors ...RequestEditorFn) (*GetUserLookupResponse, error)
 
-	// GetMyMedalsWithResponse Get all your achieved medals
+	// GetMyMedalsWithResponse Get your medals
 	//
-	// Requires public access key. <br>
+	// Requires public access key. <br>By default (category 'all'), only your achieved medals are returned as 'UserMedalsResponse'. <br>When a specific category is requested, all medals of that category are returned as 'UserMedalsDetailedResponse', including the ones you have not achieved yet, with your progress towards them. This requires a minimal access key. <br>The 'latest' category returns your 30 most recently achieved medals.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -78662,6 +79734,47 @@ func (r GetMarketLookupResponse) ContentType() string {
 	return ""
 }
 
+type GetMarketPointsHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MarketPointsHistoryResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMarketPointsHistoryResponse) GetJSON200() *MarketPointsHistoryResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMarketPointsHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMarketPointsHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMarketPointsHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMarketPointsHistoryResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetMarketPointsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -78861,6 +79974,47 @@ func (r GetMarketBazaarItemResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMarketBazaarItemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMarketItemHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *MarketItemHistoryResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMarketItemHistoryResponse) GetJSON200() *MarketItemHistoryResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMarketItemHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMarketItemHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMarketItemHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMarketItemHistoryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -82725,11 +83879,11 @@ type GetMyHonorsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *UserHonorsResponse
+	JSON200 *GetMyHonors200JSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMyHonorsResponse) GetJSON200() *UserHonorsResponse {
+func (r GetMyHonorsResponse) GetJSON200() *GetMyHonors200JSONResponseBody {
 	return r.JSON200
 }
 
@@ -83176,11 +84330,11 @@ type GetMyMedalsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *UserMedalsResponse
+	JSON200 *GetMyMedals200JSONResponseBody
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMyMedalsResponse) GetJSON200() *UserMedalsResponse {
+func (r GetMyMedalsResponse) GetJSON200() *GetMyMedals200JSONResponseBody {
 	return r.JSON200
 }
 
@@ -86576,6 +87730,21 @@ func (c *ClientWithResponses) GetMarketLookupWithResponse(ctx context.Context, p
 	return ParseGetMarketLookupResponse(rsp)
 }
 
+// GetMarketPointsHistoryWithResponse Get points price and circulation history
+//
+// Requires public access key. <br>Returns the daily average points market price and the total points in circulation, one entry per day, as used for the points price graph.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /market/pointshistory (the `GetMarketPointsHistory` operationId).
+func (c *ClientWithResponses) GetMarketPointsHistoryWithResponse(ctx context.Context, params *GetMarketPointsHistoryParams, reqEditors ...RequestEditorFn) (*GetMarketPointsHistoryResponse, error) {
+	rsp, err := c.GetMarketPointsHistory(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMarketPointsHistoryResponse(rsp)
+}
+
 // GetMarketPointsWithResponse Get points market listings
 //
 // Requires public access key. <br>
@@ -86649,6 +87818,21 @@ func (c *ClientWithResponses) GetMarketBazaarItemWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseGetMarketBazaarItemResponse(rsp)
+}
+
+// GetMarketItemHistoryWithResponse Get item price and circulation history
+//
+// Requires public access key. <br>Returns the daily average sale price and circulation of an item, one entry per day, as used for the item value and circulation graphs.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /market/{id}/itemhistory (the `GetMarketItemHistory` operationId).
+func (c *ClientWithResponses) GetMarketItemHistoryWithResponse(ctx context.Context, id ItemId, params *GetMarketItemHistoryParams, reqEditors ...RequestEditorFn) (*GetMarketItemHistoryResponse, error) {
+	rsp, err := c.GetMarketItemHistory(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMarketItemHistoryResponse(rsp)
 }
 
 // GetMarketItemMarketItemWithResponse Get item market listings
@@ -88061,9 +89245,9 @@ func (c *ClientWithResponses) GetMyHoFWithResponse(ctx context.Context, params *
 	return ParseGetMyHoFResponse(rsp)
 }
 
-// GetMyHonorsWithResponse Get your achieved honors
+// GetMyHonorsWithResponse Get your honors
 //
-// Requires minimal access key. <br>
+// Requires minimal access key. <br>By default (category 'all'), only your achieved honors are returned as 'UserHonorsResponse'. <br>When a specific category is requested, all honors of that category are returned as 'UserHonorsDetailedResponse', including the ones you have not achieved yet. <br>The 'latest' category returns your 36 most recently achieved honors.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -88226,9 +89410,9 @@ func (c *ClientWithResponses) GetUserLookupWithResponse(ctx context.Context, par
 	return ParseGetUserLookupResponse(rsp)
 }
 
-// GetMyMedalsWithResponse Get all your achieved medals
+// GetMyMedalsWithResponse Get your medals
 //
-// Requires public access key. <br>
+// Requires public access key. <br>By default (category 'all'), only your achieved medals are returned as 'UserMedalsResponse'. <br>When a specific category is requested, all medals of that category are returned as 'UserMedalsDetailedResponse', including the ones you have not achieved yet, with your progress towards them. This requires a minimal access key. <br>The 'latest' category returns your 30 most recently achieved medals.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -91185,6 +92369,32 @@ func ParseGetMarketLookupResponse(rsp *http.Response) (*GetMarketLookupResponse,
 	return response, nil
 }
 
+// ParseGetMarketPointsHistoryResponse parses an HTTP response from a GetMarketPointsHistoryWithResponse call
+func ParseGetMarketPointsHistoryResponse(rsp *http.Response) (*GetMarketPointsHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMarketPointsHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MarketPointsHistoryResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetMarketPointsResponse parses an HTTP response from a GetMarketPointsWithResponse call
 func ParseGetMarketPointsResponse(rsp *http.Response) (*GetMarketPointsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -91305,6 +92515,32 @@ func ParseGetMarketBazaarItemResponse(rsp *http.Response) (*GetMarketBazaarItemR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest BazaarResponseSpecialized
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMarketItemHistoryResponse parses an HTTP response from a GetMarketItemHistoryWithResponse call
+func ParseGetMarketItemHistoryResponse(rsp *http.Response) (*GetMarketItemHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMarketItemHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest MarketItemHistoryResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -93774,7 +95010,7 @@ func ParseGetMyHonorsResponse(rsp *http.Response) (*GetMyHonorsResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest UserHonorsResponse
+		var dest GetMyHonors200JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -94060,7 +95296,7 @@ func ParseGetMyMedalsResponse(rsp *http.Response) (*GetMyMedalsResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest UserMedalsResponse
+		var dest GetMyMedals200JSONResponseBody
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
