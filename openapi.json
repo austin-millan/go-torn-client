@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * If selections remain unaltered, they will default to the API v1 version.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.",
-    "version": "6.21.0"
+    "version": "6.22.0"
   },
   "servers": [
     {
@@ -1051,10 +1051,10 @@
           {
             "name": "id",
             "in": "path",
-            "description": "User id",
+            "description": "User id or user discord id",
             "required": true,
             "schema": {
-              "$ref": "#/components/schemas/UserId"
+              "$ref": "#/components/schemas/UserDiscordPathId"
             }
           },
           {
@@ -1732,7 +1732,7 @@
             "$ref": "#/components/parameters/ApiComment"
           },
           {
-            "$ref": "#/components/parameters/ApiKeyPublic"
+            "$ref": "#/components/parameters/ApiKeyMinimal"
           }
         ],
         "responses": {
@@ -2036,7 +2036,7 @@
             "name": "cat",
             "in": "query",
             "description": "Items category",
-            "required": false,
+            "required": true,
             "schema": {
               "$ref": "#/components/schemas/TornInventoryItemType"
             }
@@ -2135,7 +2135,7 @@
             "$ref": "#/components/parameters/ApiComment"
           },
           {
-            "$ref": "#/components/parameters/ApiKeyPublic"
+            "$ref": "#/components/parameters/ApiKeyMinimal"
           }
         ],
         "responses": {
@@ -2990,7 +2990,7 @@
             "$ref": "#/components/parameters/ApiComment"
           },
           {
-            "$ref": "#/components/parameters/ApiKeyPublic"
+            "$ref": "#/components/parameters/ApiKeyMinimal"
           }
         ],
         "responses": {
@@ -11216,7 +11216,7 @@
           "Torn"
         ],
         "summary": "Get Halloween basket upgrades",
-        "description": "Requires minimal access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.",
+        "description": "Requires public access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.",
         "operationId": "getTornHalloween",
         "parameters": [
           {
@@ -11226,7 +11226,7 @@
             "$ref": "#/components/parameters/ApiComment"
           },
           {
-            "$ref": "#/components/parameters/ApiKeyMinimal"
+            "$ref": "#/components/parameters/ApiKeyPublic"
           }
         ],
         "responses": {
@@ -12145,6 +12145,45 @@
         "x-stability": "Stable"
       }
     },
+    "/torn/rankedwartemplates": {
+      "get": {
+        "tags": [
+          "Torn"
+        ],
+        "summary": "Get all ranked war modes and rules",
+        "description": "Requires public access key. <br>Lists every mode and special rule a ranked war can have. The names match the 'mode' and 'rules' values of the 'template' object returned by the faction ranked war selections.",
+        "operationId": "getTornRankedWarTemplates",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ApiTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/ApiComment"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKeyPublic"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TornRankedWarTemplatesResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
+        "x-stability": "Unstable"
+      }
+    },
     "/torn/rockpaperscissors": {
       "get": {
         "tags": [
@@ -12811,6 +12850,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/TornMuseumResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TornRankedWarTemplatesResponse"
                     },
                     {
                       "$ref": "#/components/schemas/TornStockDetailedResponse"
@@ -17832,7 +17874,7 @@
       "FactionTerritoryWarsCategoryEnum": {
         "type": "string",
         "enum": [
-          "finsihed",
+          "finished",
           "ongoing"
         ]
       },
@@ -21209,7 +21251,6 @@
           "id",
           "user",
           "trader",
-          "items",
           "completed_at",
           "expires_at",
           "modified_at",
@@ -23747,7 +23788,6 @@
           },
           {
             "required": [
-              "status",
               "used_by"
             ],
             "properties": {
@@ -23756,13 +23796,6 @@
                 "items": {
                   "$ref": "#/components/schemas/BasicUser"
                 }
-              },
-              "status": {
-                "type": "string",
-                "enum": [
-                  "none",
-                  "in_use"
-                ]
               },
               "rented_by": {
                 "$ref": "#/components/schemas/BasicUser"
@@ -24066,7 +24099,7 @@
         "required": [
           "online_store",
           "dvd_sales",
-          "dvd_copies"
+          "dvds_copied"
         ],
         "properties": {
           "online_store": {
@@ -32547,9 +32580,11 @@
               "chains",
               "contributors",
               "crime",
+              "crimeexp",
               "crimes",
               "dirtybombs",
               "headlines",
+              "hof",
               "inventory",
               "members",
               "news",
@@ -32576,9 +32611,7 @@
               "warfareterritory",
               "wars",
               "lookup",
-              "timestamp",
-              "crimeexp",
-              "hof"
+              "timestamp"
             ]
           },
           {
@@ -37759,6 +37792,61 @@
         },
         "type": "object"
       },
+      "TornRankedWarTemplateEntry": {
+        "required": [
+          "name",
+          "description"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "description": "'description' is null when the mode or rule has no description.",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "TornRankedWarTemplates": {
+        "required": [
+          "modes",
+          "rules"
+        ],
+        "properties": {
+          "modes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TornRankedWarTemplateEntry"
+            }
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TornRankedWarTemplateEntry"
+            }
+          }
+        },
+        "type": "object"
+      },
+      "TornRankedWarTemplatesResponse": {
+        "required": [
+          "rankedwartemplates"
+        ],
+        "properties": {
+          "rankedwartemplates": {
+            "$ref": "#/components/schemas/TornRankedWarTemplates"
+          }
+        },
+        "type": "object"
+      },
       "TornMuseumResponse": {
         "required": [
           "museum"
@@ -40097,6 +40185,7 @@
               "organizedcrimes",
               "pokertables",
               "properties",
+              "rankedwartemplates",
               "rockpaperscissors",
               "searchforcash",
               "shoplifting",
@@ -40136,8 +40225,7 @@
           "description",
           "flavor",
           "cost",
-          "requirement",
-          "type"
+          "requirement"
         ],
         "properties": {
           "id": {
@@ -40462,7 +40550,7 @@
       "ApiFiltersUserProperties": {
         "name": "filters",
         "in": "query",
-        "description": "It's possible to use this query parameter to filter properties by the key owner or their spouse.",
+        "description": "It's possible to use this query parameter to filter properties to those owned by the requested user or by their spouse.",
         "required": false,
         "schema": {
           "type": "string",

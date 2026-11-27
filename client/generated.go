@@ -14157,14 +14157,14 @@ func (e FactionTerritoryWarResultEnum) Valid() bool {
 
 // Defines values for FactionTerritoryWarsCategoryEnum.
 const (
-	FactionTerritoryWarsCategoryEnumFinsihed FactionTerritoryWarsCategoryEnum = "finsihed"
+	FactionTerritoryWarsCategoryEnumFinished FactionTerritoryWarsCategoryEnum = "finished"
 	FactionTerritoryWarsCategoryEnumOngoing  FactionTerritoryWarsCategoryEnum = "ongoing"
 )
 
 // Valid indicates whether the value is a known member of the FactionTerritoryWarsCategoryEnum enum.
 func (e FactionTerritoryWarsCategoryEnum) Valid() bool {
 	switch e {
-	case FactionTerritoryWarsCategoryEnumFinsihed:
+	case FactionTerritoryWarsCategoryEnumFinished:
 		return true
 	case FactionTerritoryWarsCategoryEnumOngoing:
 		return true
@@ -16950,48 +16950,49 @@ func (e TornRockPaperScissorsResponseRockpaperscissorsType) Valid() bool {
 
 // Defines values for TornSelectionName0.
 const (
-	TornSelectionName0Attacklog         TornSelectionName0 = "attacklog"
-	TornSelectionName0Bank              TornSelectionName0 = "bank"
-	TornSelectionName0Bounties          TornSelectionName0 = "bounties"
-	TornSelectionName0Calendar          TornSelectionName0 = "calendar"
-	TornSelectionName0Cards             TornSelectionName0 = "cards"
-	TornSelectionName0Cityshops         TornSelectionName0 = "cityshops"
-	TornSelectionName0Companies         TornSelectionName0 = "companies"
-	TornSelectionName0Competition       TornSelectionName0 = "competition"
-	TornSelectionName0Crimes            TornSelectionName0 = "crimes"
-	TornSelectionName0Education         TornSelectionName0 = "education"
-	TornSelectionName0Elimination       TornSelectionName0 = "elimination"
-	TornSelectionName0Eliminationteam   TornSelectionName0 = "eliminationteam"
-	TornSelectionName0Factionhof        TornSelectionName0 = "factionhof"
-	TornSelectionName0Factiontree       TornSelectionName0 = "factiontree"
-	TornSelectionName0Gyms              TornSelectionName0 = "gyms"
-	TornSelectionName0Halloween         TornSelectionName0 = "halloween"
-	TornSelectionName0Headlines         TornSelectionName0 = "headlines"
-	TornSelectionName0Hof               TornSelectionName0 = "hof"
-	TornSelectionName0Honors            TornSelectionName0 = "honors"
-	TornSelectionName0Itemammo          TornSelectionName0 = "itemammo"
-	TornSelectionName0Itemdetails       TornSelectionName0 = "itemdetails"
-	TornSelectionName0Itemmods          TornSelectionName0 = "itemmods"
-	TornSelectionName0Items             TornSelectionName0 = "items"
-	TornSelectionName0Itemstats         TornSelectionName0 = "itemstats"
-	TornSelectionName0Logcategories     TornSelectionName0 = "logcategories"
-	TornSelectionName0Logtypes          TornSelectionName0 = "logtypes"
-	TornSelectionName0Lookup            TornSelectionName0 = "lookup"
-	TornSelectionName0Medals            TornSelectionName0 = "medals"
-	TornSelectionName0Merits            TornSelectionName0 = "merits"
-	TornSelectionName0Museum            TornSelectionName0 = "museum"
-	TornSelectionName0Organisedcrimes   TornSelectionName0 = "organisedcrimes"
-	TornSelectionName0Organizedcrimes   TornSelectionName0 = "organizedcrimes"
-	TornSelectionName0Pokertables       TornSelectionName0 = "pokertables"
-	TornSelectionName0Properties        TornSelectionName0 = "properties"
-	TornSelectionName0Rockpaperscissors TornSelectionName0 = "rockpaperscissors"
-	TornSelectionName0Searchforcash     TornSelectionName0 = "searchforcash"
-	TornSelectionName0Shoplifting       TornSelectionName0 = "shoplifting"
-	TornSelectionName0Stats             TornSelectionName0 = "stats"
-	TornSelectionName0Stocks            TornSelectionName0 = "stocks"
-	TornSelectionName0Subcrimes         TornSelectionName0 = "subcrimes"
-	TornSelectionName0Territory         TornSelectionName0 = "territory"
-	TornSelectionName0Timestamp         TornSelectionName0 = "timestamp"
+	TornSelectionName0Attacklog          TornSelectionName0 = "attacklog"
+	TornSelectionName0Bank               TornSelectionName0 = "bank"
+	TornSelectionName0Bounties           TornSelectionName0 = "bounties"
+	TornSelectionName0Calendar           TornSelectionName0 = "calendar"
+	TornSelectionName0Cards              TornSelectionName0 = "cards"
+	TornSelectionName0Cityshops          TornSelectionName0 = "cityshops"
+	TornSelectionName0Companies          TornSelectionName0 = "companies"
+	TornSelectionName0Competition        TornSelectionName0 = "competition"
+	TornSelectionName0Crimes             TornSelectionName0 = "crimes"
+	TornSelectionName0Education          TornSelectionName0 = "education"
+	TornSelectionName0Elimination        TornSelectionName0 = "elimination"
+	TornSelectionName0Eliminationteam    TornSelectionName0 = "eliminationteam"
+	TornSelectionName0Factionhof         TornSelectionName0 = "factionhof"
+	TornSelectionName0Factiontree        TornSelectionName0 = "factiontree"
+	TornSelectionName0Gyms               TornSelectionName0 = "gyms"
+	TornSelectionName0Halloween          TornSelectionName0 = "halloween"
+	TornSelectionName0Headlines          TornSelectionName0 = "headlines"
+	TornSelectionName0Hof                TornSelectionName0 = "hof"
+	TornSelectionName0Honors             TornSelectionName0 = "honors"
+	TornSelectionName0Itemammo           TornSelectionName0 = "itemammo"
+	TornSelectionName0Itemdetails        TornSelectionName0 = "itemdetails"
+	TornSelectionName0Itemmods           TornSelectionName0 = "itemmods"
+	TornSelectionName0Items              TornSelectionName0 = "items"
+	TornSelectionName0Itemstats          TornSelectionName0 = "itemstats"
+	TornSelectionName0Logcategories      TornSelectionName0 = "logcategories"
+	TornSelectionName0Logtypes           TornSelectionName0 = "logtypes"
+	TornSelectionName0Lookup             TornSelectionName0 = "lookup"
+	TornSelectionName0Medals             TornSelectionName0 = "medals"
+	TornSelectionName0Merits             TornSelectionName0 = "merits"
+	TornSelectionName0Museum             TornSelectionName0 = "museum"
+	TornSelectionName0Organisedcrimes    TornSelectionName0 = "organisedcrimes"
+	TornSelectionName0Organizedcrimes    TornSelectionName0 = "organizedcrimes"
+	TornSelectionName0Pokertables        TornSelectionName0 = "pokertables"
+	TornSelectionName0Properties         TornSelectionName0 = "properties"
+	TornSelectionName0Rankedwartemplates TornSelectionName0 = "rankedwartemplates"
+	TornSelectionName0Rockpaperscissors  TornSelectionName0 = "rockpaperscissors"
+	TornSelectionName0Searchforcash      TornSelectionName0 = "searchforcash"
+	TornSelectionName0Shoplifting        TornSelectionName0 = "shoplifting"
+	TornSelectionName0Stats              TornSelectionName0 = "stats"
+	TornSelectionName0Stocks             TornSelectionName0 = "stocks"
+	TornSelectionName0Subcrimes          TornSelectionName0 = "subcrimes"
+	TornSelectionName0Territory          TornSelectionName0 = "territory"
+	TornSelectionName0Timestamp          TornSelectionName0 = "timestamp"
 )
 
 // Valid indicates whether the value is a known member of the TornSelectionName0 enum.
@@ -17064,6 +17065,8 @@ func (e TornSelectionName0) Valid() bool {
 	case TornSelectionName0Pokertables:
 		return true
 	case TornSelectionName0Properties:
+		return true
+	case TornSelectionName0Rankedwartemplates:
 		return true
 	case TornSelectionName0Rockpaperscissors:
 		return true
@@ -17899,24 +17902,6 @@ const (
 func (e UserPropertyDetailsExtendedRentedStatus) Valid() bool {
 	switch e {
 	case UserPropertyDetailsExtendedRentedStatusRented:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UserPropertyDetailsExtendedWithRentStatus.
-const (
-	UserPropertyDetailsExtendedWithRentStatusInUse UserPropertyDetailsExtendedWithRentStatus = "in_use"
-	UserPropertyDetailsExtendedWithRentStatusNone  UserPropertyDetailsExtendedWithRentStatus = "none"
-)
-
-// Valid indicates whether the value is a known member of the UserPropertyDetailsExtendedWithRentStatus enum.
-func (e UserPropertyDetailsExtendedWithRentStatus) Valid() bool {
-	switch e {
-	case UserPropertyDetailsExtendedWithRentStatusInUse:
-		return true
-	case UserPropertyDetailsExtendedWithRentStatusNone:
 		return true
 	default:
 		return false
@@ -25228,6 +25213,24 @@ type TornRacketReward struct {
 // TornRacketType defines model for TornRacketType.
 type TornRacketType string
 
+// TornRankedWarTemplateEntry defines model for TornRankedWarTemplateEntry.
+type TornRankedWarTemplateEntry struct {
+	// Description 'description' is null when the mode or rule has no description.
+	Description *string `json:"description"`
+	Name        string  `json:"name"`
+}
+
+// TornRankedWarTemplates defines model for TornRankedWarTemplates.
+type TornRankedWarTemplates struct {
+	Modes []TornRankedWarTemplateEntry `json:"modes"`
+	Rules []TornRankedWarTemplateEntry `json:"rules"`
+}
+
+// TornRankedWarTemplatesResponse defines model for TornRankedWarTemplatesResponse.
+type TornRankedWarTemplatesResponse struct {
+	Rankedwartemplates TornRankedWarTemplates `json:"rankedwartemplates"`
+}
+
 // TornRockPaperScissorsResponse defines model for TornRockPaperScissorsResponse.
 type TornRockPaperScissorsResponse struct {
 	Rockpaperscissors []struct {
@@ -25819,7 +25822,7 @@ type UserCrimeDetailsBootlegging struct {
 		Thriller int32 `json:"thriller"`
 		Total    int32 `json:"total"`
 	} `json:"dvd_sales"`
-	DvdsCopied *int32 `json:"dvds_copied,omitempty"`
+	DvdsCopied int32 `json:"dvds_copied"`
 
 	// OnlineStore Online store statistics.
 	OnlineStore struct {
@@ -27702,16 +27705,12 @@ type UserPropertyDetailsExtendedWithRent struct {
 		Amount int32             `json:"amount"`
 		Type   PropertyStaffEnum `json:"type"`
 	} `json:"staff"`
-	Status UserPropertyDetailsExtendedWithRentStatus `json:"status"`
 	Upkeep struct {
 		Property int32 `json:"property"`
 		Staff    int32 `json:"staff"`
 	} `json:"upkeep"`
 	UsedBy []BasicUser `json:"used_by"`
 }
-
-// UserPropertyDetailsExtendedWithRentStatus defines model for UserPropertyDetailsExtendedWithRent.Status.
-type UserPropertyDetailsExtendedWithRentStatus string
 
 // UserPropertyResponse defines model for UserPropertyResponse.
 type UserPropertyResponse struct {
@@ -30506,8 +30505,8 @@ type GetTornHalloweenParams struct {
 	// Comment Comment for your tool/service/bot/website to be visible in the logs.
 	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
 
-	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
-	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
 
 // GetTornHeadlinesParams defines parameters for GetTornHeadlines.
@@ -30707,6 +30706,18 @@ type GetTornPokerTablesParams struct {
 
 // GetTornPropertiesParams defines parameters for GetTornProperties.
 type GetTornPropertiesParams struct {
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetTornRankedWarTemplatesParams defines parameters for GetTornRankedWarTemplates.
+type GetTornRankedWarTemplatesParams struct {
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
 
@@ -31444,8 +31455,8 @@ type GetMyGymParams struct {
 	// Comment Comment for your tool/service/bot/website to be visible in the logs.
 	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
 
-	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
-	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
 
 // GetMyHalloweenParams defines parameters for GetMyHalloween.
@@ -31507,9 +31518,9 @@ type GetMyIconsParams struct {
 // GetMyInventoryParams defines parameters for GetMyInventory.
 type GetMyInventoryParams struct {
 	// Cat Items category
-	Cat    *TornInventoryItemType `form:"cat,omitempty" json:"cat,omitempty"`
-	Offset *ApiOffset             `form:"offset,omitempty" json:"offset,omitempty"`
-	Limit  *ApiLimit250Default20  `form:"limit,omitempty" json:"limit,omitempty"`
+	Cat    TornInventoryItemType `form:"cat" json:"cat"`
+	Offset *ApiOffset            `form:"offset,omitempty" json:"offset,omitempty"`
+	Limit  *ApiLimit250Default20 `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
@@ -31543,8 +31554,8 @@ type GetMyItemModsInformationParams struct {
 	// Comment Comment for your tool/service/bot/website to be visible in the logs.
 	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
 
-	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
-	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
 
 // GetMyJobParams defines parameters for GetMyJob.
@@ -31817,8 +31828,8 @@ type GetMyPerksParams struct {
 	// Comment Comment for your tool/service/bot/website to be visible in the logs.
 	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
 
-	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
-	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
 
 // GetMyPersonalStatsParams defines parameters for GetMyPersonalStats.
@@ -31856,7 +31867,7 @@ type GetMyProfileParams struct {
 
 // GetMyPropertiesParams defines parameters for GetMyProperties.
 type GetMyPropertiesParams struct {
-	// Filters It's possible to use this query parameter to filter properties by the key owner or their spouse.
+	// Filters It's possible to use this query parameter to filter properties to those owned by the requested user or by their spouse.
 	Filters *GetMyPropertiesParamsFilters `form:"filters,omitempty" json:"filters,omitempty"`
 	Offset  *ApiOffset                    `form:"offset,omitempty" json:"offset,omitempty"`
 	Limit   *ApiLimit100Default20         `form:"limit,omitempty" json:"limit,omitempty"`
@@ -32453,7 +32464,7 @@ type GetUserProfileParams struct {
 
 // GetUserPropertiesParams defines parameters for GetUserProperties.
 type GetUserPropertiesParams struct {
-	// Filters It's possible to use this query parameter to filter properties by the key owner or their spouse.
+	// Filters It's possible to use this query parameter to filter properties to those owned by the requested user or by their spouse.
 	Filters *GetUserPropertiesParamsFilters `form:"filters,omitempty" json:"filters,omitempty"`
 	Offset  *ApiOffset                      `form:"offset,omitempty" json:"offset,omitempty"`
 	Limit   *ApiLimit100Default20           `form:"limit,omitempty" json:"limit,omitempty"`
@@ -41301,6 +41312,32 @@ func (t *GetTornGeneric200JSONResponseBody) MergeTornMuseumResponse(v TornMuseum
 	return err
 }
 
+// AsTornRankedWarTemplatesResponse returns the union data inside the GetTornGeneric200JSONResponseBody as a TornRankedWarTemplatesResponse
+func (t GetTornGeneric200JSONResponseBody) AsTornRankedWarTemplatesResponse() (TornRankedWarTemplatesResponse, error) {
+	var body TornRankedWarTemplatesResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTornRankedWarTemplatesResponse overwrites any union data inside the GetTornGeneric200JSONResponseBody as the provided TornRankedWarTemplatesResponse
+func (t *GetTornGeneric200JSONResponseBody) FromTornRankedWarTemplatesResponse(v TornRankedWarTemplatesResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTornRankedWarTemplatesResponse performs a merge with any union data inside the GetTornGeneric200JSONResponseBody, using the provided TornRankedWarTemplatesResponse
+func (t *GetTornGeneric200JSONResponseBody) MergeTornRankedWarTemplatesResponse(v TornRankedWarTemplatesResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTornStockDetailedResponse returns the union data inside the GetTornGeneric200JSONResponseBody as a TornStockDetailedResponse
 func (t GetTornGeneric200JSONResponseBody) AsTornStockDetailedResponse() (TornStockDetailedResponse, error) {
 	var body TornStockDetailedResponse
@@ -44467,7 +44504,7 @@ type ClientInterface interface {
 
 	// GetTornHalloween Get Halloween basket upgrades
 	//
-	// Requires minimal access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
+	// Requires public access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
 	//
 	// Corresponds with GET /torn/halloween (the `GetTornHalloween` operationId).
 	GetTornHalloween(ctx context.Context, params *GetTornHalloweenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -44576,6 +44613,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /torn/properties (the `GetTornProperties` operationId).
 	GetTornProperties(ctx context.Context, params *GetTornPropertiesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTornRankedWarTemplates Get all ranked war modes and rules
+	//
+	// Requires public access key. <br>Lists every mode and special rule a ranked war can have. The names match the 'mode' and 'rules' values of the 'template' object returned by the faction ranked war selections.
+	//
+	// Corresponds with GET /torn/rankedwartemplates (the `GetTornRankedWarTemplates` operationId).
+	GetTornRankedWarTemplates(ctx context.Context, params *GetTornRankedWarTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTornRps Get rock paper scissors competition stats
 	//
@@ -45277,7 +45321,7 @@ type ClientInterface interface {
 	// Requires public access key. <br>Item details are included only for the Primary, Secondary, Melee and Defensive categories. <br>The All category returns every item unless a limit is given. <br>Identical items are grouped into one row with their uids listed; limit and offset count individual items.
 	//
 	// Corresponds with GET /user/{id}/display (the `GetUserDisplayCase` operationId).
-	GetUserDisplayCase(ctx context.Context, id UserId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetUserDisplayCase(ctx context.Context, id UserDiscordPathId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUserFaction Get faction information for a specific player
 	//
@@ -47447,7 +47491,7 @@ func (c *Client) GetTornGyms(ctx context.Context, params *GetTornGymsParams, req
 
 // GetTornHalloween Get Halloween basket upgrades
 //
-// Requires minimal access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
+// Requires public access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
 //
 // Corresponds with GET /torn/halloween (the `GetTornHalloween` operationId).
 func (c *Client) GetTornHalloween(ctx context.Context, params *GetTornHalloweenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47707,6 +47751,23 @@ func (c *Client) GetTornPokerTables(ctx context.Context, params *GetTornPokerTab
 // Corresponds with GET /torn/properties (the `GetTornProperties` operationId).
 func (c *Client) GetTornProperties(ctx context.Context, params *GetTornPropertiesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTornPropertiesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetTornRankedWarTemplates Get all ranked war modes and rules
+//
+// Requires public access key. <br>Lists every mode and special rule a ranked war can have. The names match the 'mode' and 'rules' values of the 'template' object returned by the faction ranked war selections.
+//
+// Corresponds with GET /torn/rankedwartemplates (the `GetTornRankedWarTemplates` operationId).
+func (c *Client) GetTornRankedWarTemplates(ctx context.Context, params *GetTornRankedWarTemplatesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTornRankedWarTemplatesRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -49397,7 +49458,7 @@ func (c *Client) GetUserDiscord(ctx context.Context, id UserDiscordPathId, param
 // Requires public access key. <br>Item details are included only for the Primary, Secondary, Melee and Defensive categories. <br>The All category returns every item unless a limit is given. <br>Identical items are grouped into one row with their uids listed; limit and offset count individual items.
 //
 // Corresponds with GET /user/{id}/display (the `GetUserDisplayCase` operationId).
-func (c *Client) GetUserDisplayCase(ctx context.Context, id UserId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) GetUserDisplayCase(ctx context.Context, id UserDiscordPathId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetUserDisplayCaseRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -63497,6 +63558,84 @@ func NewGetTornPropertiesRequest(server string, params *GetTornPropertiesParams)
 	return req, nil
 }
 
+// NewGetTornRankedWarTemplatesRequest constructs an http.Request for the GetTornRankedWarTemplates method
+func NewGetTornRankedWarTemplatesRequest(server string, params *GetTornRankedWarTemplatesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/torn/rankedwartemplates")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetTornRpsRequest constructs an http.Request for the GetTornRps method
 func NewGetTornRpsRequest(server string, params *GetTornRpsParams) (*http.Request, error) {
 	var err error
@@ -68174,16 +68313,12 @@ func NewGetMyInventoryRequest(server string, params *GetMyInventoryParams) (*htt
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.Cat != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
 			}
-
 		}
 
 		if params.Offset != nil {
@@ -72661,12 +72796,12 @@ func NewGetUserDiscordRequest(server string, id UserDiscordPathId, params *GetUs
 }
 
 // NewGetUserDisplayCaseRequest constructs an http.Request for the GetUserDisplayCase method
-func NewGetUserDisplayCaseRequest(server string, id UserId, params *GetUserDisplayCaseParams) (*http.Request, error) {
+func NewGetUserDisplayCaseRequest(server string, id UserDiscordPathId, params *GetUserDisplayCaseParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: "int32"})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -75147,7 +75282,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTornHalloweenWithResponse Get Halloween basket upgrades
 	//
-	// Requires minimal access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
+	// Requires public access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -75288,6 +75423,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /torn/properties (the `GetTornProperties` operationId).
 	GetTornPropertiesWithResponse(ctx context.Context, params *GetTornPropertiesParams, reqEditors ...RequestEditorFn) (*GetTornPropertiesResponse, error)
+
+	// GetTornRankedWarTemplatesWithResponse Get all ranked war modes and rules
+	//
+	// Requires public access key. <br>Lists every mode and special rule a ranked war can have. The names match the 'mode' and 'rules' values of the 'template' object returned by the faction ranked war selections.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /torn/rankedwartemplates (the `GetTornRankedWarTemplates` operationId).
+	GetTornRankedWarTemplatesWithResponse(ctx context.Context, params *GetTornRankedWarTemplatesParams, reqEditors ...RequestEditorFn) (*GetTornRankedWarTemplatesResponse, error)
 
 	// GetTornRpsWithResponse Get rock paper scissors competition stats
 	//
@@ -76187,7 +76331,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /user/{id}/display (the `GetUserDisplayCase` operationId).
-	GetUserDisplayCaseWithResponse(ctx context.Context, id UserId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*GetUserDisplayCaseResponse, error)
+	GetUserDisplayCaseWithResponse(ctx context.Context, id UserDiscordPathId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*GetUserDisplayCaseResponse, error)
 
 	// GetUserFactionWithResponse Get faction information for a specific player
 	//
@@ -81901,6 +82045,47 @@ func (r GetTornPropertiesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetTornPropertiesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetTornRankedWarTemplatesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TornRankedWarTemplatesResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTornRankedWarTemplatesResponse) GetJSON200() *TornRankedWarTemplatesResponse {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTornRankedWarTemplatesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTornRankedWarTemplatesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTornRankedWarTemplatesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTornRankedWarTemplatesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -88287,7 +88472,7 @@ func (c *ClientWithResponses) GetTornGymsWithResponse(ctx context.Context, param
 
 // GetTornHalloweenWithResponse Get Halloween basket upgrades
 //
-// Requires minimal access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
+// Requires public access key. <br>Returns the list of available Halloween basket upgrades with their benefits, treats cost and unlock requirement.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -88523,6 +88708,21 @@ func (c *ClientWithResponses) GetTornPropertiesWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseGetTornPropertiesResponse(rsp)
+}
+
+// GetTornRankedWarTemplatesWithResponse Get all ranked war modes and rules
+//
+// Requires public access key. <br>Lists every mode and special rule a ranked war can have. The names match the 'mode' and 'rules' values of the 'template' object returned by the faction ranked war selections.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /torn/rankedwartemplates (the `GetTornRankedWarTemplates` operationId).
+func (c *ClientWithResponses) GetTornRankedWarTemplatesWithResponse(ctx context.Context, params *GetTornRankedWarTemplatesParams, reqEditors ...RequestEditorFn) (*GetTornRankedWarTemplatesResponse, error) {
+	rsp, err := c.GetTornRankedWarTemplates(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTornRankedWarTemplatesResponse(rsp)
 }
 
 // GetTornRpsWithResponse Get rock paper scissors competition stats
@@ -90011,7 +90211,7 @@ func (c *ClientWithResponses) GetUserDiscordWithResponse(ctx context.Context, id
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /user/{id}/display (the `GetUserDisplayCase` operationId).
-func (c *ClientWithResponses) GetUserDisplayCaseWithResponse(ctx context.Context, id UserId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*GetUserDisplayCaseResponse, error) {
+func (c *ClientWithResponses) GetUserDisplayCaseWithResponse(ctx context.Context, id UserDiscordPathId, params *GetUserDisplayCaseParams, reqEditors ...RequestEditorFn) (*GetUserDisplayCaseResponse, error) {
 	rsp, err := c.GetUserDisplayCase(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -93737,6 +93937,32 @@ func ParseGetTornPropertiesResponse(rsp *http.Response) (*GetTornPropertiesRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TornProperties
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTornRankedWarTemplatesResponse parses an HTTP response from a GetTornRankedWarTemplatesWithResponse call
+func ParseGetTornRankedWarTemplatesResponse(rsp *http.Response) (*GetTornRankedWarTemplatesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTornRankedWarTemplatesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TornRankedWarTemplatesResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
