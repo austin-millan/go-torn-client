@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * Error responses are returned with status 200 by default. Send the 'X-Http-Status-Codes: true' request header to receive them with the matching HTTP status code instead (400, 401, 403, 404, 409, 429, 500 or 503); the response body is the same either way. The non-200 responses listed for each endpoint only apply when this header is sent. Every endpoint lists the same errors for each status ('ApiError400', 'ApiError401', ...), since a request combining several selections can return an error from any of them.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.\n * If selections remain unaltered, they will default to the API v1 version.",
-    "version": "6.23.0"
+    "version": "6.23.1"
   },
   "servers": [
     {
@@ -88,6 +88,9 @@
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
           },
           {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
+          },
+          {
             "$ref": "#/components/parameters/ApiLimit100"
           },
           {
@@ -164,6 +167,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
+          },
+          {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
           },
           {
             "$ref": "#/components/parameters/ApiLimit1000"
@@ -5510,6 +5516,9 @@
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
           },
           {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
+          },
+          {
             "$ref": "#/components/parameters/ApiLimit100Default20"
           },
           {
@@ -5589,6 +5598,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
+          },
+          {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
           },
           {
             "$ref": "#/components/parameters/ApiLimit1000Default20"
@@ -6996,6 +7008,9 @@
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
           },
           {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
+          },
+          {
             "$ref": "#/components/parameters/ApiLimit100"
           },
           {
@@ -7072,6 +7087,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
+          },
+          {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
           },
           {
             "$ref": "#/components/parameters/ApiLimit1000"
@@ -7956,10 +7974,26 @@
             }
           },
           {
+            "name": "sortby",
+            "in": "query",
+            "description": "Field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "executed_at",
+                "ready_at",
+                "expired_at"
+              ]
+            }
+          },
+          {
             "name": "filters",
             "in": "query",
-            "description": "It's possible to set this parameter to specify a field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.",
+            "description": "Replaced with 'sortby' query parameter. Will be removed on 1st of July 2027.",
             "required": false,
+            "deprecated": true,
             "schema": {
               "type": "string",
               "enum": [
@@ -9447,6 +9481,9 @@
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
           },
           {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
+          },
+          {
             "$ref": "#/components/parameters/ApiLimit100"
           },
           {
@@ -9526,6 +9563,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/ApiFiltersIncomingOutgoing"
+          },
+          {
+            "$ref": "#/components/parameters/ApiAttacksRevivesSortBy"
           },
           {
             "$ref": "#/components/parameters/ApiLimit1000"
@@ -11081,6 +11121,20 @@
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/FactionStatEnum"
+            }
+          },
+          {
+            "name": "sortby",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "executed_at",
+                "ready_at",
+                "expired_at"
+              ]
             }
           },
           {
@@ -46628,10 +46682,24 @@
           "type": "string"
         }
       },
+      "ApiAttacksRevivesSortBy": {
+        "name": "sortby",
+        "in": "query",
+        "description": "Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "default": "timestamp",
+          "enum": [
+            "timestamp",
+            "id"
+          ]
+        }
+      },
       "ApiFiltersIncomingOutgoing": {
         "name": "filters",
         "in": "query",
-        "description": "It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.\nIt's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.",
+        "description": "It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.\n'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.",
         "required": false,
         "style": "form",
         "explode": false,

@@ -18862,6 +18862,24 @@ func (e WeaponBonusEnum) Valid() bool {
 	}
 }
 
+// Defines values for ApiAttacksRevivesSortBy.
+const (
+	ApiAttacksRevivesSortById        ApiAttacksRevivesSortBy = "id"
+	ApiAttacksRevivesSortByTimestamp ApiAttacksRevivesSortBy = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the ApiAttacksRevivesSortBy enum.
+func (e ApiAttacksRevivesSortBy) Valid() bool {
+	switch e {
+	case ApiAttacksRevivesSortById:
+		return true
+	case ApiAttacksRevivesSortByTimestamp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApiFiltersUser.
 const (
 	ApiFiltersUserIncoming      ApiFiltersUser = "incoming"
@@ -19030,6 +19048,30 @@ func (e GetFactionGenericParamsCat1) Valid() bool {
 	}
 }
 
+// Defines values for GetFactionGenericParamsSortby.
+const (
+	GetFactionGenericParamsSortbyCreatedAt  GetFactionGenericParamsSortby = "created_at"
+	GetFactionGenericParamsSortbyExecutedAt GetFactionGenericParamsSortby = "executed_at"
+	GetFactionGenericParamsSortbyExpiredAt  GetFactionGenericParamsSortby = "expired_at"
+	GetFactionGenericParamsSortbyReadyAt    GetFactionGenericParamsSortby = "ready_at"
+)
+
+// Valid indicates whether the value is a known member of the GetFactionGenericParamsSortby enum.
+func (e GetFactionGenericParamsSortby) Valid() bool {
+	switch e {
+	case GetFactionGenericParamsSortbyCreatedAt:
+		return true
+	case GetFactionGenericParamsSortbyExecutedAt:
+		return true
+	case GetFactionGenericParamsSortbyExpiredAt:
+		return true
+	case GetFactionGenericParamsSortbyReadyAt:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetFactionGenericParamsFilters.
 const (
 	GetFactionGenericParamsFiltersCreatedAt  GetFactionGenericParamsFilters = "created_at"
@@ -19078,6 +19120,24 @@ func (e GetFactionGenericParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetMyFactionAttacksParamsSortby.
+const (
+	GetMyFactionAttacksParamsSortbyId        GetMyFactionAttacksParamsSortby = "id"
+	GetMyFactionAttacksParamsSortbyTimestamp GetMyFactionAttacksParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyFactionAttacksParamsSortby enum.
+func (e GetMyFactionAttacksParamsSortby) Valid() bool {
+	switch e {
+	case GetMyFactionAttacksParamsSortbyId:
+		return true
+	case GetMyFactionAttacksParamsSortbyTimestamp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMyFactionAttacksParamsSort.
 const (
 	GetMyFactionAttacksParamsSortASC  GetMyFactionAttacksParamsSort = "ASC"
@@ -19090,6 +19150,24 @@ func (e GetMyFactionAttacksParamsSort) Valid() bool {
 	case GetMyFactionAttacksParamsSortASC:
 		return true
 	case GetMyFactionAttacksParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMyFactionAttacksSimplifiedParamsSortby.
+const (
+	GetMyFactionAttacksSimplifiedParamsSortbyId        GetMyFactionAttacksSimplifiedParamsSortby = "id"
+	GetMyFactionAttacksSimplifiedParamsSortbyTimestamp GetMyFactionAttacksSimplifiedParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyFactionAttacksSimplifiedParamsSortby enum.
+func (e GetMyFactionAttacksSimplifiedParamsSortby) Valid() bool {
+	switch e {
+	case GetMyFactionAttacksSimplifiedParamsSortbyId:
+		return true
+	case GetMyFactionAttacksSimplifiedParamsSortbyTimestamp:
 		return true
 	default:
 		return false
@@ -19198,6 +19276,30 @@ func (e GetMyFactionOrganizedCrimesParamsCat) Valid() bool {
 	case GetMyFactionOrganizedCrimesParamsCatRecruiting:
 		return true
 	case GetMyFactionOrganizedCrimesParamsCatSuccessful:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMyFactionOrganizedCrimesParamsSortby.
+const (
+	GetMyFactionOrganizedCrimesParamsSortbyCreatedAt  GetMyFactionOrganizedCrimesParamsSortby = "created_at"
+	GetMyFactionOrganizedCrimesParamsSortbyExecutedAt GetMyFactionOrganizedCrimesParamsSortby = "executed_at"
+	GetMyFactionOrganizedCrimesParamsSortbyExpiredAt  GetMyFactionOrganizedCrimesParamsSortby = "expired_at"
+	GetMyFactionOrganizedCrimesParamsSortbyReadyAt    GetMyFactionOrganizedCrimesParamsSortby = "ready_at"
+)
+
+// Valid indicates whether the value is a known member of the GetMyFactionOrganizedCrimesParamsSortby enum.
+func (e GetMyFactionOrganizedCrimesParamsSortby) Valid() bool {
+	switch e {
+	case GetMyFactionOrganizedCrimesParamsSortbyCreatedAt:
+		return true
+	case GetMyFactionOrganizedCrimesParamsSortbyExecutedAt:
+		return true
+	case GetMyFactionOrganizedCrimesParamsSortbyExpiredAt:
+		return true
+	case GetMyFactionOrganizedCrimesParamsSortbyReadyAt:
 		return true
 	default:
 		return false
@@ -19318,6 +19420,24 @@ func (e GetMyFactionReportsParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetMyFactionRevivesParamsSortby.
+const (
+	GetMyFactionRevivesParamsSortbyId        GetMyFactionRevivesParamsSortby = "id"
+	GetMyFactionRevivesParamsSortbyTimestamp GetMyFactionRevivesParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyFactionRevivesParamsSortby enum.
+func (e GetMyFactionRevivesParamsSortby) Valid() bool {
+	switch e {
+	case GetMyFactionRevivesParamsSortbyId:
+		return true
+	case GetMyFactionRevivesParamsSortbyTimestamp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMyFactionRevivesParamsSort.
 const (
 	GetMyFactionRevivesParamsSortASC  GetMyFactionRevivesParamsSort = "ASC"
@@ -19330,6 +19450,24 @@ func (e GetMyFactionRevivesParamsSort) Valid() bool {
 	case GetMyFactionRevivesParamsSortASC:
 		return true
 	case GetMyFactionRevivesParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMyFactionRevivesSimplifiedParamsSortby.
+const (
+	GetMyFactionRevivesSimplifiedParamsSortbyId        GetMyFactionRevivesSimplifiedParamsSortby = "id"
+	GetMyFactionRevivesSimplifiedParamsSortbyTimestamp GetMyFactionRevivesSimplifiedParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyFactionRevivesSimplifiedParamsSortby enum.
+func (e GetMyFactionRevivesSimplifiedParamsSortby) Valid() bool {
+	switch e {
+	case GetMyFactionRevivesSimplifiedParamsSortbyId:
+		return true
+	case GetMyFactionRevivesSimplifiedParamsSortbyTimestamp:
 		return true
 	default:
 		return false
@@ -19900,6 +20038,24 @@ func (e GetUserGenericParamsFilters) Valid() bool {
 	}
 }
 
+// Defines values for GetMyAttacksParamsSortby.
+const (
+	GetMyAttacksParamsSortbyId        GetMyAttacksParamsSortby = "id"
+	GetMyAttacksParamsSortbyTimestamp GetMyAttacksParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyAttacksParamsSortby enum.
+func (e GetMyAttacksParamsSortby) Valid() bool {
+	switch e {
+	case GetMyAttacksParamsSortbyId:
+		return true
+	case GetMyAttacksParamsSortbyTimestamp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMyAttacksParamsSort.
 const (
 	GetMyAttacksParamsSortASC  GetMyAttacksParamsSort = "ASC"
@@ -19912,6 +20068,24 @@ func (e GetMyAttacksParamsSort) Valid() bool {
 	case GetMyAttacksParamsSortASC:
 		return true
 	case GetMyAttacksParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMyAttacksSimplifiedParamsSortby.
+const (
+	GetMyAttacksSimplifiedParamsSortbyId        GetMyAttacksSimplifiedParamsSortby = "id"
+	GetMyAttacksSimplifiedParamsSortbyTimestamp GetMyAttacksSimplifiedParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyAttacksSimplifiedParamsSortby enum.
+func (e GetMyAttacksSimplifiedParamsSortby) Valid() bool {
+	switch e {
+	case GetMyAttacksSimplifiedParamsSortbyId:
+		return true
+	case GetMyAttacksSimplifiedParamsSortbyTimestamp:
 		return true
 	default:
 		return false
@@ -20116,6 +20290,24 @@ func (e GetMyReportsParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetMyRevivesParamsSortby.
+const (
+	GetMyRevivesParamsSortbyId        GetMyRevivesParamsSortby = "id"
+	GetMyRevivesParamsSortbyTimestamp GetMyRevivesParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyRevivesParamsSortby enum.
+func (e GetMyRevivesParamsSortby) Valid() bool {
+	switch e {
+	case GetMyRevivesParamsSortbyId:
+		return true
+	case GetMyRevivesParamsSortbyTimestamp:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMyRevivesParamsSort.
 const (
 	GetMyRevivesParamsSortASC  GetMyRevivesParamsSort = "ASC"
@@ -20128,6 +20320,24 @@ func (e GetMyRevivesParamsSort) Valid() bool {
 	case GetMyRevivesParamsSortASC:
 		return true
 	case GetMyRevivesParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMyRevivesSimplifiedParamsSortby.
+const (
+	GetMyRevivesSimplifiedParamsSortbyId        GetMyRevivesSimplifiedParamsSortby = "id"
+	GetMyRevivesSimplifiedParamsSortbyTimestamp GetMyRevivesSimplifiedParamsSortby = "timestamp"
+)
+
+// Valid indicates whether the value is a known member of the GetMyRevivesSimplifiedParamsSortby enum.
+func (e GetMyRevivesSimplifiedParamsSortby) Valid() bool {
+	switch e {
+	case GetMyRevivesSimplifiedParamsSortbyId:
+		return true
+	case GetMyRevivesSimplifiedParamsSortbyTimestamp:
 		return true
 	default:
 		return false
@@ -28130,6 +28340,9 @@ type UserWorkStatsResponse struct {
 // WeaponBonusEnum defines model for WeaponBonusEnum.
 type WeaponBonusEnum string
 
+// ApiAttacksRevivesSortBy defines model for ApiAttacksRevivesSortBy.
+type ApiAttacksRevivesSortBy string
+
 // ApiComment defines model for ApiComment.
 type ApiComment = string
 
@@ -28557,6 +28770,7 @@ type GetFactionGenericParams struct {
 
 	// Stat Stat category
 	Stat    *FactionStatEnum                `form:"stat,omitempty" json:"stat,omitempty"`
+	Sortby  *GetFactionGenericParamsSortby  `form:"sortby,omitempty" json:"sortby,omitempty"`
 	Filters *GetFactionGenericParamsFilters `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Striptags Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
@@ -28581,6 +28795,9 @@ type GetFactionGenericParamsCat0 string
 
 // GetFactionGenericParamsCat1 defines parameters for GetFactionGeneric.
 type GetFactionGenericParamsCat1 string
+
+// GetFactionGenericParamsSortby defines parameters for GetFactionGeneric.
+type GetFactionGenericParamsSortby string
 
 // GetFactionGenericParamsFilters defines parameters for GetFactionGeneric.
 type GetFactionGenericParamsFilters string
@@ -28608,9 +28825,12 @@ type GetMyFactionApplicationsParams struct {
 // GetMyFactionAttacksParams defines parameters for GetMyFactionAttacks.
 type GetMyFactionAttacksParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit100                `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyFactionAttacksParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit100                     `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyFactionAttacksParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -28631,15 +28851,21 @@ type GetMyFactionAttacksParams struct {
 	Key *ApiKeyLimited `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMyFactionAttacksParamsSortby defines parameters for GetMyFactionAttacks.
+type GetMyFactionAttacksParamsSortby string
+
 // GetMyFactionAttacksParamsSort defines parameters for GetMyFactionAttacks.
 type GetMyFactionAttacksParamsSort string
 
 // GetMyFactionAttacksSimplifiedParams defines parameters for GetMyFactionAttacksSimplified.
 type GetMyFactionAttacksSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit1000               `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyFactionAttacksSimplifiedParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit1000                              `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyFactionAttacksSimplifiedParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -28659,6 +28885,9 @@ type GetMyFactionAttacksSimplifiedParams struct {
 	// Key API key (Limited).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyLimited `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetMyFactionAttacksSimplifiedParamsSortby defines parameters for GetMyFactionAttacksSimplified.
+type GetMyFactionAttacksSimplifiedParamsSortby string
 
 // GetMyFactionAttacksSimplifiedParamsSort defines parameters for GetMyFactionAttacksSimplified.
 type GetMyFactionAttacksSimplifiedParamsSort string
@@ -28781,7 +29010,11 @@ type GetMyFactionOrganizedCrimesParams struct {
 	// Cat Category of organized crimes returned. Category 'available' includes both 'recruiting' & 'planning', and category 'completed' includes both 'successful' & 'failure'<br>Default category is 'all'.
 	Cat *GetMyFactionOrganizedCrimesParamsCat `form:"cat,omitempty" json:"cat,omitempty"`
 
-	// Filters It's possible to set this parameter to specify a field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.
+	// Sortby Field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.
+	Sortby *GetMyFactionOrganizedCrimesParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+
+	// Filters Replaced with 'sortby' query parameter. Will be removed on 1st of July 2027.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Filters *GetMyFactionOrganizedCrimesParamsFilters `form:"filters,omitempty" json:"filters,omitempty"`
 	Limit   *ApiLimit100Default20                     `form:"limit,omitempty" json:"limit,omitempty"`
 	Offset  *ApiOffset                                `form:"offset,omitempty" json:"offset,omitempty"`
@@ -28807,6 +29040,9 @@ type GetMyFactionOrganizedCrimesParams struct {
 
 // GetMyFactionOrganizedCrimesParamsCat defines parameters for GetMyFactionOrganizedCrimes.
 type GetMyFactionOrganizedCrimesParamsCat string
+
+// GetMyFactionOrganizedCrimesParamsSortby defines parameters for GetMyFactionOrganizedCrimes.
+type GetMyFactionOrganizedCrimesParamsSortby string
 
 // GetMyFactionOrganizedCrimesParamsFilters defines parameters for GetMyFactionOrganizedCrimes.
 type GetMyFactionOrganizedCrimesParamsFilters string
@@ -29033,9 +29269,12 @@ type GetMyFactionReportsParamsSort string
 // GetMyFactionRevivesParams defines parameters for GetMyFactionRevives.
 type GetMyFactionRevivesParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit100                `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyFactionRevivesParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit100                     `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyFactionRevivesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -29059,15 +29298,21 @@ type GetMyFactionRevivesParams struct {
 	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMyFactionRevivesParamsSortby defines parameters for GetMyFactionRevives.
+type GetMyFactionRevivesParamsSortby string
+
 // GetMyFactionRevivesParamsSort defines parameters for GetMyFactionRevives.
 type GetMyFactionRevivesParamsSort string
 
 // GetMyFactionRevivesSimplifiedParams defines parameters for GetMyFactionRevivesSimplified.
 type GetMyFactionRevivesSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit1000               `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyFactionRevivesSimplifiedParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit1000                              `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyFactionRevivesSimplifiedParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -29090,6 +29335,9 @@ type GetMyFactionRevivesSimplifiedParams struct {
 	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetMyFactionRevivesSimplifiedParamsSortby defines parameters for GetMyFactionRevivesSimplified.
+type GetMyFactionRevivesSimplifiedParamsSortby string
 
 // GetMyFactionRevivesSimplifiedParamsSort defines parameters for GetMyFactionRevivesSimplified.
 type GetMyFactionRevivesSimplifiedParamsSort string
@@ -31115,9 +31363,12 @@ type GetMyAmmoParams struct {
 // GetMyAttacksParams defines parameters for GetMyAttacks.
 type GetMyAttacksParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit100                `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyAttacksParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit100              `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyAttacksParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -31138,15 +31389,21 @@ type GetMyAttacksParams struct {
 	Key *ApiKeyLimited `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMyAttacksParamsSortby defines parameters for GetMyAttacks.
+type GetMyAttacksParamsSortby string
+
 // GetMyAttacksParamsSort defines parameters for GetMyAttacks.
 type GetMyAttacksParamsSort string
 
 // GetMyAttacksSimplifiedParams defines parameters for GetMyAttacksSimplified.
 type GetMyAttacksSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit1000               `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyAttacksSimplifiedParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit1000                       `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyAttacksSimplifiedParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -31166,6 +31423,9 @@ type GetMyAttacksSimplifiedParams struct {
 	// Key API key (Limited).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyLimited `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetMyAttacksSimplifiedParamsSortby defines parameters for GetMyAttacksSimplified.
+type GetMyAttacksSimplifiedParamsSortby string
 
 // GetMyAttacksSimplifiedParamsSort defines parameters for GetMyAttacksSimplified.
 type GetMyAttacksSimplifiedParamsSort string
@@ -32059,9 +32319,12 @@ type GetMyReportsParamsSort string
 // GetMyRevivesParams defines parameters for GetMyRevives.
 type GetMyRevivesParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit100Default20       `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyRevivesParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit100Default20     `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyRevivesParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -32085,15 +32348,21 @@ type GetMyRevivesParams struct {
 	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMyRevivesParamsSortby defines parameters for GetMyRevives.
+type GetMyRevivesParamsSortby string
+
 // GetMyRevivesParamsSort defines parameters for GetMyRevives.
 type GetMyRevivesParamsSort string
 
 // GetMyRevivesSimplifiedParams defines parameters for GetMyRevivesSimplified.
 type GetMyRevivesSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// It's also possible to combine this with 'idFilter'. This filter allows using from/to to filter by ids instead of timestamps.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
-	Limit   *ApiLimit1000Default20      `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
+	Sortby *GetMyRevivesSimplifiedParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Limit  *ApiLimit1000Default20              `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMyRevivesSimplifiedParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -32116,6 +32385,9 @@ type GetMyRevivesSimplifiedParams struct {
 	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetMyRevivesSimplifiedParamsSortby defines parameters for GetMyRevivesSimplified.
+type GetMyRevivesSimplifiedParamsSortby string
 
 // GetMyRevivesSimplifiedParamsSort defines parameters for GetMyRevivesSimplified.
 type GetMyRevivesSimplifiedParamsSort string
@@ -52167,6 +52439,18 @@ func NewGetFactionGenericRequest(server string, params *GetFactionGenericParams)
 
 		}
 
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Filters != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -52383,6 +52667,18 @@ func NewGetMyFactionAttacksRequest(server string, params *GetMyFactionAttacksPar
 
 		}
 
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
@@ -52512,6 +52808,18 @@ func NewGetMyFactionAttacksSimplifiedRequest(server string, params *GetMyFaction
 		if params.Filters != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -53276,6 +53584,18 @@ func NewGetMyFactionOrganizedCrimesRequest(server string, params *GetMyFactionOr
 		if params.Cat != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -54675,6 +54995,18 @@ func NewGetMyFactionRevivesRequest(server string, params *GetMyFactionRevivesPar
 
 		}
 
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
@@ -54816,6 +55148,18 @@ func NewGetMyFactionRevivesSimplifiedRequest(server string, params *GetMyFaction
 		if params.Filters != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -66573,6 +66917,18 @@ func NewGetMyAttacksRequest(server string, params *GetMyAttacksParams) (*http.Re
 
 		}
 
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
@@ -66702,6 +67058,18 @@ func NewGetMyAttacksSimplifiedRequest(server string, params *GetMyAttacksSimplif
 		if params.Filters != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -72079,6 +72447,18 @@ func NewGetMyRevivesRequest(server string, params *GetMyRevivesParams) (*http.Re
 
 		}
 
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
@@ -72220,6 +72600,18 @@ func NewGetMyRevivesSimplifiedRequest(server string, params *GetMyRevivesSimplif
 		if params.Filters != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
