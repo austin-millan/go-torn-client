@@ -23078,6 +23078,7 @@ type KeyLogResponse struct {
 		Comment    *string                `json:"comment,omitempty"`
 		Id         *KeyLogResponse_Log_Id `json:"id"`
 		Ip         string                 `json:"ip"`
+		IsCached   bool                   `json:"is_cached"`
 		Selections string                 `json:"selections"`
 		Timestamp  int32                  `json:"timestamp"`
 		Type       string                 `json:"type"`

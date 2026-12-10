@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * Error responses are returned with status 200 by default. Send the 'X-Http-Status-Codes: true' request header to receive them with the matching HTTP status code instead (400, 401, 403, 404, 409, 429, 500 or 503); the response body is the same either way. The non-200 responses listed for each endpoint only apply when this header is sent. Every endpoint lists the same errors for each status ('ApiError400', 'ApiError401', ...), since a request combining several selections can return an error from any of them.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.\n * If selections remain unaltered, they will default to the API v1 version.",
-    "version": "6.23.1"
+    "version": "6.23.2"
   },
   "servers": [
     {
@@ -40386,7 +40386,8 @@
                 "type",
                 "selections",
                 "id",
-                "ip"
+                "ip",
+                "is_cached"
               ],
               "properties": {
                 "timestamp": {
@@ -40425,6 +40426,9 @@
                 },
                 "ip": {
                   "type": "string"
+                },
+                "is_cached": {
+                  "type": "boolean"
                 }
               },
               "type": "object"
