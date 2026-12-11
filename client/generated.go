@@ -14241,6 +14241,7 @@ const (
 	ForumSelectionName0Categories ForumSelectionName0 = "categories"
 	ForumSelectionName0Lookup     ForumSelectionName0 = "lookup"
 	ForumSelectionName0Posts      ForumSelectionName0 = "posts"
+	ForumSelectionName0Search     ForumSelectionName0 = "search"
 	ForumSelectionName0Thread     ForumSelectionName0 = "thread"
 	ForumSelectionName0Threads    ForumSelectionName0 = "threads"
 	ForumSelectionName0Timestamp  ForumSelectionName0 = "timestamp"
@@ -14254,6 +14255,8 @@ func (e ForumSelectionName0) Valid() bool {
 	case ForumSelectionName0Lookup:
 		return true
 	case ForumSelectionName0Posts:
+		return true
+	case ForumSelectionName0Search:
 		return true
 	case ForumSelectionName0Thread:
 		return true
@@ -14641,6 +14644,93 @@ func (e JobTypeEnum) Valid() bool {
 	case JobTypeEnumLaw:
 		return true
 	case JobTypeEnumMedical:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for KeyLogParameterNameEnum.
+const (
+	KeyLogParameterNameEnumBonus     KeyLogParameterNameEnum = "bonus"
+	KeyLogParameterNameEnumCache     KeyLogParameterNameEnum = "cache"
+	KeyLogParameterNameEnumCat       KeyLogParameterNameEnum = "cat"
+	KeyLogParameterNameEnumCursor    KeyLogParameterNameEnum = "cursor"
+	KeyLogParameterNameEnumFilters   KeyLogParameterNameEnum = "filters"
+	KeyLogParameterNameEnumFrom      KeyLogParameterNameEnum = "from"
+	KeyLogParameterNameEnumId        KeyLogParameterNameEnum = "id"
+	KeyLogParameterNameEnumIds       KeyLogParameterNameEnum = "ids"
+	KeyLogParameterNameEnumLegacy    KeyLogParameterNameEnum = "legacy"
+	KeyLogParameterNameEnumLimit     KeyLogParameterNameEnum = "limit"
+	KeyLogParameterNameEnumLog       KeyLogParameterNameEnum = "log"
+	KeyLogParameterNameEnumName      KeyLogParameterNameEnum = "name"
+	KeyLogParameterNameEnumNanostamp KeyLogParameterNameEnum = "nanostamp"
+	KeyLogParameterNameEnumOffset    KeyLogParameterNameEnum = "offset"
+	KeyLogParameterNameEnumReport    KeyLogParameterNameEnum = "report"
+	KeyLogParameterNameEnumSort      KeyLogParameterNameEnum = "sort"
+	KeyLogParameterNameEnumSortby    KeyLogParameterNameEnum = "sortby"
+	KeyLogParameterNameEnumStat      KeyLogParameterNameEnum = "stat"
+	KeyLogParameterNameEnumStripTags KeyLogParameterNameEnum = "stripTags"
+	KeyLogParameterNameEnumStriptags KeyLogParameterNameEnum = "striptags"
+	KeyLogParameterNameEnumTarget    KeyLogParameterNameEnum = "target"
+	KeyLogParameterNameEnumTest      KeyLogParameterNameEnum = "test"
+	KeyLogParameterNameEnumTimestamp KeyLogParameterNameEnum = "timestamp"
+	KeyLogParameterNameEnumTo        KeyLogParameterNameEnum = "to"
+	KeyLogParameterNameEnumType      KeyLogParameterNameEnum = "type"
+)
+
+// Valid indicates whether the value is a known member of the KeyLogParameterNameEnum enum.
+func (e KeyLogParameterNameEnum) Valid() bool {
+	switch e {
+	case KeyLogParameterNameEnumBonus:
+		return true
+	case KeyLogParameterNameEnumCache:
+		return true
+	case KeyLogParameterNameEnumCat:
+		return true
+	case KeyLogParameterNameEnumCursor:
+		return true
+	case KeyLogParameterNameEnumFilters:
+		return true
+	case KeyLogParameterNameEnumFrom:
+		return true
+	case KeyLogParameterNameEnumId:
+		return true
+	case KeyLogParameterNameEnumIds:
+		return true
+	case KeyLogParameterNameEnumLegacy:
+		return true
+	case KeyLogParameterNameEnumLimit:
+		return true
+	case KeyLogParameterNameEnumLog:
+		return true
+	case KeyLogParameterNameEnumName:
+		return true
+	case KeyLogParameterNameEnumNanostamp:
+		return true
+	case KeyLogParameterNameEnumOffset:
+		return true
+	case KeyLogParameterNameEnumReport:
+		return true
+	case KeyLogParameterNameEnumSort:
+		return true
+	case KeyLogParameterNameEnumSortby:
+		return true
+	case KeyLogParameterNameEnumStat:
+		return true
+	case KeyLogParameterNameEnumStripTags:
+		return true
+	case KeyLogParameterNameEnumStriptags:
+		return true
+	case KeyLogParameterNameEnumTarget:
+		return true
+	case KeyLogParameterNameEnumTest:
+		return true
+	case KeyLogParameterNameEnumTimestamp:
+		return true
+	case KeyLogParameterNameEnumTo:
+		return true
+	case KeyLogParameterNameEnumType:
 		return true
 	default:
 		return false
@@ -18922,6 +19012,33 @@ func (e ApiFiltersUserProperties) Valid() bool {
 	}
 }
 
+// Defines values for ApiForumSearchFilter.
+const (
+	ApiForumSearchFilterAll           ApiForumSearchFilter = "all"
+	ApiForumSearchFilterOriginalPosts ApiForumSearchFilter = "original_posts"
+	ApiForumSearchFilterPolls         ApiForumSearchFilter = "polls"
+	ApiForumSearchFilterReplies       ApiForumSearchFilter = "replies"
+	ApiForumSearchFilterTitles        ApiForumSearchFilter = "titles"
+)
+
+// Valid indicates whether the value is a known member of the ApiForumSearchFilter enum.
+func (e ApiForumSearchFilter) Valid() bool {
+	switch e {
+	case ApiForumSearchFilterAll:
+		return true
+	case ApiForumSearchFilterOriginalPosts:
+		return true
+	case ApiForumSearchFilterPolls:
+		return true
+	case ApiForumSearchFilterReplies:
+		return true
+	case ApiForumSearchFilterTitles:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApiSort.
 const (
 	ApiSortASC  ApiSort = "ASC"
@@ -19684,6 +19801,33 @@ func (e GetForumGenericParamsSort) Valid() bool {
 	case GetForumGenericParamsSortASC:
 		return true
 	case GetForumGenericParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SearchForumPostsParamsFilters.
+const (
+	SearchForumPostsParamsFiltersAll           SearchForumPostsParamsFilters = "all"
+	SearchForumPostsParamsFiltersOriginalPosts SearchForumPostsParamsFilters = "original_posts"
+	SearchForumPostsParamsFiltersPolls         SearchForumPostsParamsFilters = "polls"
+	SearchForumPostsParamsFiltersReplies       SearchForumPostsParamsFilters = "replies"
+	SearchForumPostsParamsFiltersTitles        SearchForumPostsParamsFilters = "titles"
+)
+
+// Valid indicates whether the value is a known member of the SearchForumPostsParamsFilters enum.
+func (e SearchForumPostsParamsFilters) Valid() bool {
+	switch e {
+	case SearchForumPostsParamsFiltersAll:
+		return true
+	case SearchForumPostsParamsFiltersOriginalPosts:
+		return true
+	case SearchForumPostsParamsFiltersPolls:
+		return true
+	case SearchForumPostsParamsFiltersReplies:
+		return true
+	case SearchForumPostsParamsFiltersTitles:
 		return true
 	default:
 		return false
@@ -22782,6 +22926,40 @@ type ForumPostsResponse struct {
 	Posts              []ForumPost              `json:"posts"`
 }
 
+// ForumSearchPost defines model for ForumSearchPost.
+type ForumSearchPost struct {
+	Author ForumThreadAuthor `json:"author"`
+
+	// Content depending on the input 'cat' parameter, this will either return raw value (with HTML) or plain text. Legacy posts are returned as is, they can't be stripped of tags.
+	Content     string `json:"content"`
+	CreatedTime int32  `json:"created_time"`
+	Dislikes    int32  `json:"dislikes"`
+
+	// EditedBy 'edited_by' is null when 'is_edited' is false.
+	EditedBy *UserId     `json:"edited_by"`
+	ForumId  ForumId     `json:"forum_id"`
+	HasQuote bool        `json:"has_quote"`
+	Id       ForumPostId `json:"id"`
+	IsEdited bool        `json:"is_edited"`
+
+	// IsLegacy Indicates whether post was made using the old formatting engine which doesn't use HTML.
+	IsLegacy bool  `json:"is_legacy"`
+	IsPinned bool  `json:"is_pinned"`
+	IsTopic  bool  `json:"is_topic"`
+	Likes    int32 `json:"likes"`
+
+	// QuotedPostId 'quoted_post_id' is null when 'has_quote' is false.
+	QuotedPostId *int32        `json:"quoted_post_id"`
+	ThreadId     ForumThreadId `json:"thread_id"`
+	ThreadTitle  string        `json:"thread_title"`
+}
+
+// ForumSearchResponse defines model for ForumSearchResponse.
+type ForumSearchResponse struct {
+	UnderscoreMetadata RequestMetadataWithLinksAndTotal `json:"_metadata"`
+	Search             []ForumSearchPost                `json:"search"`
+}
+
 // ForumSelectionName defines model for ForumSelectionName.
 type ForumSelectionName struct {
 	union json.RawMessage
@@ -23072,6 +23250,9 @@ type KeyInfoResponse struct {
 	} `json:"info"`
 }
 
+// KeyLogParameterNameEnum defines model for KeyLogParameterNameEnum.
+type KeyLogParameterNameEnum string
+
 // KeyLogResponse defines model for KeyLogResponse.
 type KeyLogResponse struct {
 	Log []struct {
@@ -23079,9 +23260,13 @@ type KeyLogResponse struct {
 		Id         *KeyLogResponse_Log_Id `json:"id"`
 		Ip         string                 `json:"ip"`
 		IsCached   bool                   `json:"is_cached"`
-		Selections string                 `json:"selections"`
-		Timestamp  int32                  `json:"timestamp"`
-		Type       string                 `json:"type"`
+		Parameters []struct {
+			Name  KeyLogParameterNameEnum `json:"name"`
+			Value string                  `json:"value"`
+		} `json:"parameters"`
+		Selections string `json:"selections"`
+		Timestamp  int32  `json:"timestamp"`
+		Type       string `json:"type"`
 	} `json:"log"`
 }
 
@@ -28365,6 +28550,9 @@ type ApiFiltersUser string
 // ApiFiltersUserProperties defines model for ApiFiltersUserProperties.
 type ApiFiltersUserProperties string
 
+// ApiForumSearchFilter defines model for ApiForumSearchFilter.
+type ApiForumSearchFilter string
+
 // ApiFrom defines model for ApiFrom.
 type ApiFrom = int32
 
@@ -29929,6 +30117,35 @@ type GetForumLookupParams struct {
 	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// SearchForumPostsParams defines parameters for SearchForumPosts.
+type SearchForumPostsParams struct {
+	// Name Name to search for.
+	Name   *ApiName   `form:"name,omitempty" json:"name,omitempty"`
+	Target *ApiTarget `form:"target,omitempty" json:"target,omitempty"`
+
+	// Filters Which posts to search. Default is 'all'.
+	Filters *SearchForumPostsParamsFilters `form:"filters,omitempty" json:"filters,omitempty"`
+	Cat     *ForumId                       `form:"cat,omitempty" json:"cat,omitempty"`
+
+	// Striptags Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
+	Striptags *ApiStripTagsTrue `form:"striptags,omitempty" json:"striptags,omitempty"`
+
+	// Cursor Opaque cursor from the pagination links.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// SearchForumPostsParamsFilters defines parameters for SearchForumPosts.
+type SearchForumPostsParamsFilters string
 
 // GetForumAllThreadsParams defines parameters for GetForumAllThreads.
 type GetForumAllThreadsParams struct {
@@ -41045,6 +41262,32 @@ func (t *GetForumGeneric200JSONResponseBody) MergeForumPostsResponse(v ForumPost
 	return err
 }
 
+// AsForumSearchResponse returns the union data inside the GetForumGeneric200JSONResponseBody as a ForumSearchResponse
+func (t GetForumGeneric200JSONResponseBody) AsForumSearchResponse() (ForumSearchResponse, error) {
+	var body ForumSearchResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromForumSearchResponse overwrites any union data inside the GetForumGeneric200JSONResponseBody as the provided ForumSearchResponse
+func (t *GetForumGeneric200JSONResponseBody) FromForumSearchResponse(v ForumSearchResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeForumSearchResponse performs a merge with any union data inside the GetForumGeneric200JSONResponseBody, using the provided ForumSearchResponse
+func (t *GetForumGeneric200JSONResponseBody) MergeForumSearchResponse(v ForumSearchResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsForumLookupResponse returns the union data inside the GetForumGeneric200JSONResponseBody as a ForumLookupResponse
 func (t GetForumGeneric200JSONResponseBody) AsForumLookupResponse() (ForumLookupResponse, error) {
 	var body ForumLookupResponse
@@ -45477,6 +45720,18 @@ type ClientInterface interface {
 	// Corresponds with GET /forum/lookup (the `GetForumLookup` operationId).
 	GetForumLookup(ctx context.Context, params *GetForumLookupParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SearchForumPosts Search forum posts
+	//
+	// Requires public access key. <br>Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. <br>Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. <br>This selection is standalone and cannot be used together with other selections. <br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. <br>The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. <br>The 'target' parameter limits the search to posts of one player ID. <br>The 'cat' parameter limits the search to one forum category ID. <br>Examples:
+	//  * `name=test` - posts containing 'test'.
+	//  * `name=test&target=1` - posts by player 1 containing 'test'.
+	//  * `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title.
+	//  * `name=+test -bug` - posts containing 'test' but not 'bug'.
+	//  * `name="test server"` - posts containing the exact phrase 'test server'.
+	//
+	// Corresponds with GET /forum/search (the `SearchForumPosts` operationId).
+	SearchForumPosts(ctx context.Context, params *SearchForumPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetForumAllThreads Get threads across all forum categories
 	//
 	// Requires public access key. <br>
@@ -46515,7 +46770,7 @@ type ClientInterface interface {
 
 	// GetUsersSearch Search users by name or other criteria
 	//
-	// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.
+	// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.<br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.
 	//
 	// Corresponds with GET /user/search (the `GetUsersSearch` operationId).
 	GetUsersSearch(ctx context.Context, params *GetUsersSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -47964,6 +48219,28 @@ func (c *Client) GetForumCategories(ctx context.Context, params *GetForumCategor
 // Corresponds with GET /forum/lookup (the `GetForumLookup` operationId).
 func (c *Client) GetForumLookup(ctx context.Context, params *GetForumLookupParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetForumLookupRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SearchForumPosts Search forum posts
+//
+// Requires public access key. <br>Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. <br>Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. <br>This selection is standalone and cannot be used together with other selections. <br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. <br>The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. <br>The 'target' parameter limits the search to posts of one player ID. <br>The 'cat' parameter limits the search to one forum category ID. <br>Examples:
+//   - `name=test` - posts containing 'test'.
+//   - `name=test&target=1` - posts by player 1 containing 'test'.
+//   - `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title.
+//   - `name=+test -bug` - posts containing 'test' but not 'bug'.
+//   - `name="test server"` - posts containing the exact phrase 'test server'.
+//
+// Corresponds with GET /forum/search (the `SearchForumPosts` operationId).
+func (c *Client) SearchForumPosts(ctx context.Context, params *SearchForumPostsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSearchForumPostsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -50482,7 +50759,7 @@ func (c *Client) GetMyRevivesSimplified(ctx context.Context, params *GetMyRevive
 
 // GetUsersSearch Search users by name or other criteria
 //
-// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.
+// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.<br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.
 //
 // Corresponds with GET /user/search (the `GetUsersSearch` operationId).
 func (c *Client) GetUsersSearch(ctx context.Context, params *GetUsersSearchParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -58579,6 +58856,156 @@ func NewGetForumLookupRequest(server string, params *GetForumLookupParams) (*htt
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewSearchForumPostsRequest constructs an http.Request for the SearchForumPosts method
+func NewSearchForumPostsRequest(server string, params *SearchForumPostsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/forum/search")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Name != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name", *params.Name, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Target != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "target", *params.Target, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Filters != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filters", *params.Filters, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Striptags != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "striptags", *params.Striptags, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Timestamp != nil {
 
@@ -76277,6 +76704,20 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /forum/lookup (the `GetForumLookup` operationId).
 	GetForumLookupWithResponse(ctx context.Context, params *GetForumLookupParams, reqEditors ...RequestEditorFn) (*GetForumLookupResponse, error)
 
+	// SearchForumPostsWithResponse Search forum posts
+	//
+	// Requires public access key. <br>Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. <br>Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. <br>This selection is standalone and cannot be used together with other selections. <br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. <br>The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. <br>The 'target' parameter limits the search to posts of one player ID. <br>The 'cat' parameter limits the search to one forum category ID. <br>Examples:
+	//  * `name=test` - posts containing 'test'.
+	//  * `name=test&target=1` - posts by player 1 containing 'test'.
+	//  * `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title.
+	//  * `name=+test -bug` - posts containing 'test' but not 'bug'.
+	//  * `name="test server"` - posts containing the exact phrase 'test server'.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /forum/search (the `SearchForumPosts` operationId).
+	SearchForumPostsWithResponse(ctx context.Context, params *SearchForumPostsParams, reqEditors ...RequestEditorFn) (*SearchForumPostsResponse, error)
+
 	// GetForumAllThreadsWithResponse Get threads across all forum categories
 	//
 	// Requires public access key. <br>
@@ -77609,7 +78050,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUsersSearchWithResponse Search users by name or other criteria
 	//
-	// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.
+	// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.<br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -84849,6 +85290,103 @@ func (r GetForumLookupResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetForumLookupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SearchForumPostsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ForumSearchResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SearchForumPostsResponse) GetJSON200() *ForumSearchResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r SearchForumPostsResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r SearchForumPostsResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r SearchForumPostsResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r SearchForumPostsResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r SearchForumPostsResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r SearchForumPostsResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r SearchForumPostsResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r SearchForumPostsResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r SearchForumPostsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SearchForumPostsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SearchForumPostsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SearchForumPostsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -103117,6 +103655,26 @@ func (c *ClientWithResponses) GetForumLookupWithResponse(ctx context.Context, pa
 	return ParseGetForumLookupResponse(rsp)
 }
 
+// SearchForumPostsWithResponse Search forum posts
+//
+// Requires public access key. <br>Searches the publicly available forum categories the same way the forum search does and returns 20 posts per page, newest first. <br>Use the 'prev' and 'next' links in '_metadata' to move between pages; 'total' is counted on the first page and carried over by these links. <br>This selection is standalone and cannot be used together with other selections. <br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached. <br>The 'name' parameter is the search text. It supports the forum search syntax: '+word' (required), '-word' (excluded) and quoted phrases. <br>The 'target' parameter limits the search to posts of one player ID. <br>The 'cat' parameter limits the search to one forum category ID. <br>Examples:
+//   - `name=test` - posts containing 'test'.
+//   - `name=test&target=1` - posts by player 1 containing 'test'.
+//   - `name=test&target=1&filters=titles` - threads by player 1 with 'test' in the title.
+//   - `name=+test -bug` - posts containing 'test' but not 'bug'.
+//   - `name="test server"` - posts containing the exact phrase 'test server'.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /forum/search (the `SearchForumPosts` operationId).
+func (c *ClientWithResponses) SearchForumPostsWithResponse(ctx context.Context, params *SearchForumPostsParams, reqEditors ...RequestEditorFn) (*SearchForumPostsResponse, error) {
+	rsp, err := c.SearchForumPosts(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSearchForumPostsResponse(rsp)
+}
+
 // GetForumAllThreadsWithResponse Get threads across all forum categories
 //
 // Requires public access key. <br>
@@ -105331,7 +105889,7 @@ func (c *ClientWithResponses) GetMyRevivesSimplifiedWithResponse(ctx context.Con
 
 // GetUsersSearchWithResponse Search users by name or other criteria
 //
-// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.
+// Requires public access key. <br>This selection is standalone and cannot be used together with other selections.<br>It's always limited to return just 25 records.<br>Limited to 20 searches per minute per player; error 5 is returned once the limit is reached.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -111610,6 +112168,88 @@ func ParseGetForumLookupResponse(rsp *http.Response) (*GetForumLookupResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ForumLookupResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSearchForumPostsResponse parses an HTTP response from a SearchForumPostsWithResponse call
+func ParseSearchForumPostsResponse(rsp *http.Response) (*SearchForumPostsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SearchForumPostsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ForumSearchResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
