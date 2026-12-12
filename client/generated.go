@@ -21919,8 +21919,9 @@ type FactionCrimeReward struct {
 
 // FactionCrimeRewardItem defines model for FactionCrimeRewardItem.
 type FactionCrimeRewardItem struct {
-	Id       ItemId `json:"id"`
-	Quantity int32  `json:"quantity"`
+	Id       ItemId    `json:"id"`
+	Quantity int32     `json:"quantity"`
+	Uids     []ItemUid `json:"uids"`
 }
 
 // FactionCrimeRewardPayout defines model for FactionCrimeRewardPayout.
