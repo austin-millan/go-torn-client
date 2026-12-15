@@ -18299,6 +18299,7 @@ const (
 	UserSelectionName0Property               UserSelectionName0 = "property"
 	UserSelectionName0Races                  UserSelectionName0 = "races"
 	UserSelectionName0Racingrecords          UserSelectionName0 = "racingrecords"
+	UserSelectionName0Referrals              UserSelectionName0 = "referrals"
 	UserSelectionName0Refills                UserSelectionName0 = "refills"
 	UserSelectionName0Reports                UserSelectionName0 = "reports"
 	UserSelectionName0Revives                UserSelectionName0 = "revives"
@@ -18435,6 +18436,8 @@ func (e UserSelectionName0) Valid() bool {
 	case UserSelectionName0Races:
 		return true
 	case UserSelectionName0Racingrecords:
+		return true
+	case UserSelectionName0Referrals:
 		return true
 	case UserSelectionName0Refills:
 		return true
@@ -21967,7 +21970,8 @@ type FactionCrimeUser struct {
 	ItemOutcome *FactionCrimeUserItemOutcome `json:"item_outcome"`
 
 	// JoinedAt The timestamp at which the user joined the slot.
-	JoinedAt int32 `json:"joined_at"`
+	JoinedAt int32  `json:"joined_at"`
+	Name     string `json:"name"`
 
 	// Outcome This field will be null for old crimes.
 	Outcome *FactionCrimeUserOutcome `json:"outcome"`
@@ -22091,6 +22095,12 @@ type FactionMembersResponse struct {
 
 // FactionNewsCategory defines model for FactionNewsCategory.
 type FactionNewsCategory string
+
+// FactionNewsResponse defines model for FactionNewsResponse.
+type FactionNewsResponse struct {
+	UnderscoreMetadata RequestMetadataWithLinksAndNanostamp `json:"_metadata"`
+	News               []News                               `json:"news"`
+}
 
 // FactionOcHistory defines model for FactionOcHistory.
 type FactionOcHistory struct {
@@ -24537,7 +24547,7 @@ type RequestMetadataWithLinks struct {
 type RequestMetadataWithLinksAndNanostamp struct {
 	Links RequestLinks `json:"links"`
 
-	// Nanostamp Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more logs share the same second.
+	// Nanostamp Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more entries share the same second.
 	Nanostamp *string `json:"nanostamp,omitempty"`
 }
 
@@ -28236,6 +28246,26 @@ type UserRacingRecordsResponse struct {
 // UserRankEnum defines model for UserRankEnum.
 type UserRankEnum string
 
+// UserReferral defines model for UserReferral.
+type UserReferral struct {
+	Id UserId `json:"id"`
+
+	// LastAction Details about a user's last action.
+	LastAction UserLastAction `json:"last_action"`
+	Level      int32          `json:"level"`
+	Name       string         `json:"name"`
+	SignedUp   int32          `json:"signed_up"`
+
+	// Status Details about a user's status.
+	Status UserStatus `json:"status"`
+}
+
+// UserReferralsResponse defines model for UserReferralsResponse.
+type UserReferralsResponse struct {
+	UnderscoreMetadata RequestMetadataWithLinksAndTotal `json:"_metadata"`
+	Referrals          []UserReferral                   `json:"referrals"`
+}
+
 // UserRefillsResponse defines model for UserRefillsResponse.
 type UserRefillsResponse struct {
 	Refills struct {
@@ -29343,6 +29373,9 @@ type GetMyFactionNewsParams struct {
 
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Nanostamp Nanosecond cursor for pagination, returned as `_metadata.nanostamp`. Pass it back (without `to`) to continue from the exact position with no skipped or repeated entries; it also bypasses the limitation when more than 100 entries share the same second.
+	Nanostamp *ApiNanostamp `form:"nanostamp,omitempty" json:"nanostamp,omitempty"`
 
 	// Comment Comment for your tool/service/bot/website to be visible in the logs.
 	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
@@ -32200,7 +32233,7 @@ type GetMyLogsParams struct {
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
 
-	// Nanostamp Nanosecond cursor for user/log pagination, returned as `_metadata.nanostamp`. Pass it back (without `to`) to continue from the exact position with no skipped or repeated logs; it also bypasses the limitation when more than 100 logs share the same second.
+	// Nanostamp Nanosecond cursor for pagination, returned as `_metadata.nanostamp`. Pass it back (without `to`) to continue from the exact position with no skipped or repeated entries; it also bypasses the limitation when more than 100 entries share the same second.
 	Nanostamp *ApiNanostamp `form:"nanostamp,omitempty" json:"nanostamp,omitempty"`
 
 	// Comment Comment for your tool/service/bot/website to be visible in the logs.
@@ -32487,6 +32520,23 @@ type GetMyRacesParamsSort string
 
 // GetMyRacingRecordsParams defines parameters for GetMyRacingRecords.
 type GetMyRacingRecordsParams struct {
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMyReferralsParams defines parameters for GetMyReferrals.
+type GetMyReferralsParams struct {
+	// Striptags Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
+	Striptags *ApiStripTagsTrue `form:"striptags,omitempty" json:"striptags,omitempty"`
+	Limit     *ApiLimit100      `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset    *ApiOffset        `form:"offset,omitempty" json:"offset,omitempty"`
+
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
 
@@ -40187,22 +40237,22 @@ func (t *GetFactionGeneric200JSONResponseBody) MergeFactionWarsResponse(v Factio
 	return err
 }
 
-// AsNewsResponse returns the union data inside the GetFactionGeneric200JSONResponseBody as a NewsResponse
-func (t GetFactionGeneric200JSONResponseBody) AsNewsResponse() (NewsResponse, error) {
-	var body NewsResponse
+// AsFactionNewsResponse returns the union data inside the GetFactionGeneric200JSONResponseBody as a FactionNewsResponse
+func (t GetFactionGeneric200JSONResponseBody) AsFactionNewsResponse() (FactionNewsResponse, error) {
+	var body FactionNewsResponse
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromNewsResponse overwrites any union data inside the GetFactionGeneric200JSONResponseBody as the provided NewsResponse
-func (t *GetFactionGeneric200JSONResponseBody) FromNewsResponse(v NewsResponse) error {
+// FromFactionNewsResponse overwrites any union data inside the GetFactionGeneric200JSONResponseBody as the provided FactionNewsResponse
+func (t *GetFactionGeneric200JSONResponseBody) FromFactionNewsResponse(v FactionNewsResponse) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeNewsResponse performs a merge with any union data inside the GetFactionGeneric200JSONResponseBody, using the provided NewsResponse
-func (t *GetFactionGeneric200JSONResponseBody) MergeNewsResponse(v NewsResponse) error {
+// MergeFactionNewsResponse performs a merge with any union data inside the GetFactionGeneric200JSONResponseBody, using the provided FactionNewsResponse
+func (t *GetFactionGeneric200JSONResponseBody) MergeFactionNewsResponse(v FactionNewsResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -44287,6 +44337,32 @@ func (t *GetUserGeneric200JSONResponseBody) MergeUserPerksResponse(v UserPerksRe
 	return err
 }
 
+// AsUserReferralsResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserReferralsResponse
+func (t GetUserGeneric200JSONResponseBody) AsUserReferralsResponse() (UserReferralsResponse, error) {
+	var body UserReferralsResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserReferralsResponse overwrites any union data inside the GetUserGeneric200JSONResponseBody as the provided UserReferralsResponse
+func (t *GetUserGeneric200JSONResponseBody) FromUserReferralsResponse(v UserReferralsResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserReferralsResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserReferralsResponse
+func (t *GetUserGeneric200JSONResponseBody) MergeUserReferralsResponse(v UserReferralsResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsUserRefillsResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserRefillsResponse
 func (t GetUserGeneric200JSONResponseBody) AsUserRefillsResponse() (UserRefillsResponse, error) {
 	var body UserRefillsResponse
@@ -45422,7 +45498,7 @@ type ClientInterface interface {
 
 	// GetMyFactionNews Get your faction's news details
 	//
-	// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.
+	// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.
 	//
 	// Corresponds with GET /faction/news (the `GetMyFactionNews` operationId).
 	GetMyFactionNews(ctx context.Context, params *GetMyFactionNewsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -46739,6 +46815,13 @@ type ClientInterface interface {
 	// Corresponds with GET /user/racingrecords (the `GetMyRacingRecords` operationId).
 	GetMyRacingRecords(ctx context.Context, params *GetMyRacingRecordsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetMyReferrals Get the players you referred
+	//
+	// Requires minimal access key. <br>Sorted by level, highest first.
+	//
+	// Corresponds with GET /user/referrals (the `GetMyReferrals` operationId).
+	GetMyReferrals(ctx context.Context, params *GetMyReferralsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetMyRefills Get your refills information
 	//
 	// Requires minimal access key. <br>
@@ -47522,7 +47605,7 @@ func (c *Client) GetMyFactionMembers(ctx context.Context, params *GetMyFactionMe
 
 // GetMyFactionNews Get your faction's news details
 //
-// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.
+// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.
 //
 // Corresponds with GET /faction/news (the `GetMyFactionNews` operationId).
 func (c *Client) GetMyFactionNews(ctx context.Context, params *GetMyFactionNewsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50678,6 +50761,23 @@ func (c *Client) GetMyRaces(ctx context.Context, params *GetMyRacesParams, reqEd
 // Corresponds with GET /user/racingrecords (the `GetMyRacingRecords` operationId).
 func (c *Client) GetMyRacingRecords(ctx context.Context, params *GetMyRacingRecordsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMyRacingRecordsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMyReferrals Get the players you referred
+//
+// Requires minimal access key. <br>Sorted by level, highest first.
+//
+// Corresponds with GET /user/referrals (the `GetMyReferrals` operationId).
+func (c *Client) GetMyReferrals(ctx context.Context, params *GetMyReferralsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMyReferralsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -54629,6 +54729,18 @@ func NewGetMyFactionNewsRequest(server string, params *GetMyFactionNewsParams) (
 		if params.Timestamp != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Nanostamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "nanostamp", *params.Nanostamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -72620,6 +72732,120 @@ func NewGetMyRacingRecordsRequest(server string, params *GetMyRacingRecordsParam
 	return req, nil
 }
 
+// NewGetMyReferralsRequest constructs an http.Request for the GetMyReferrals method
+func NewGetMyReferralsRequest(server string, params *GetMyReferralsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/user/referrals")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Striptags != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "striptags", *params.Striptags, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetMyRefillsRequest constructs an http.Request for the GetMyRefills method
 func NewGetMyRefillsRequest(server string, params *GetMyRefillsParams) (*http.Request, error) {
 	var err error
@@ -76324,7 +76550,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyFactionNewsWithResponse Get your faction's news details
 	//
-	// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.
+	// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -78010,6 +78236,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /user/racingrecords (the `GetMyRacingRecords` operationId).
 	GetMyRacingRecordsWithResponse(ctx context.Context, params *GetMyRacingRecordsParams, reqEditors ...RequestEditorFn) (*GetMyRacingRecordsResponse, error)
+
+	// GetMyReferralsWithResponse Get the players you referred
+	//
+	// Requires minimal access key. <br>Sorted by level, highest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /user/referrals (the `GetMyReferrals` operationId).
+	GetMyReferralsWithResponse(ctx context.Context, params *GetMyReferralsParams, reqEditors ...RequestEditorFn) (*GetMyReferralsResponse, error)
 
 	// GetMyRefillsWithResponse Get your refills information
 	//
@@ -81331,7 +81566,7 @@ type GetMyFactionNewsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *NewsResponse
+	JSON200 *FactionNewsResponse
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *Error400
 	// JSON401 the response for an HTTP 401 `application/json` response
@@ -81351,7 +81586,7 @@ type GetMyFactionNewsResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMyFactionNewsResponse) GetJSON200() *NewsResponse {
+func (r GetMyFactionNewsResponse) GetJSON200() *FactionNewsResponse {
 	return r.JSON200
 }
 
@@ -99265,6 +99500,103 @@ func (r GetMyRacingRecordsResponse) ContentType() string {
 	return ""
 }
 
+type GetMyReferralsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserReferralsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMyReferralsResponse) GetJSON200() *UserReferralsResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMyReferralsResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMyReferralsResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMyReferralsResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMyReferralsResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetMyReferralsResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMyReferralsResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMyReferralsResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetMyReferralsResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMyReferralsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMyReferralsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMyReferralsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMyReferralsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetMyRefillsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -103029,7 +103361,7 @@ func (c *ClientWithResponses) GetMyFactionMembersWithResponse(ctx context.Contex
 
 // GetMyFactionNewsWithResponse Get your faction's news details
 //
-// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.
+// Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -105824,6 +106156,21 @@ func (c *ClientWithResponses) GetMyRacingRecordsWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseGetMyRacingRecordsResponse(rsp)
+}
+
+// GetMyReferralsWithResponse Get the players you referred
+//
+// Requires minimal access key. <br>Sorted by level, highest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /user/referrals (the `GetMyReferrals` operationId).
+func (c *ClientWithResponses) GetMyReferralsWithResponse(ctx context.Context, params *GetMyReferralsParams, reqEditors ...RequestEditorFn) (*GetMyReferralsResponse, error) {
+	rsp, err := c.GetMyReferrals(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMyReferralsResponse(rsp)
 }
 
 // GetMyRefillsWithResponse Get your refills information
@@ -108895,7 +109242,7 @@ func ParseGetMyFactionNewsResponse(rsp *http.Response) (*GetMyFactionNewsRespons
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest NewsResponse
+		var dest FactionNewsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -123977,6 +124324,88 @@ func ParseGetMyRacingRecordsResponse(rsp *http.Response) (*GetMyRacingRecordsRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UserRacingRecordsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMyReferralsResponse parses an HTTP response from a GetMyReferralsWithResponse call
+func ParseGetMyReferralsResponse(rsp *http.Response) (*GetMyReferralsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMyReferralsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserReferralsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

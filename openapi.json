@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * Error responses are returned with status 200 by default. Send the 'X-Http-Status-Codes: true' request header to receive them with the matching HTTP status code instead (400, 401, 403, 404, 409, 429, 500 or 503); the response body is the same either way. The non-200 responses listed for each endpoint only apply when this header is sent. Every endpoint lists the same errors for each status ('ApiError400', 'ApiError401', ...), since a request combining several selections can return an error from any of them.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.\n * If selections remain unaltered, they will default to the API v1 version.",
-    "version": "6.24.1"
+    "version": "6.26.0"
   },
   "servers": [
     {
@@ -5350,6 +5350,78 @@
         "x-stability": "Stable"
       }
     },
+    "/user/referrals": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Get the players you referred",
+        "description": "Requires minimal access key. <br>Sorted by level, highest first.",
+        "operationId": "getMyReferrals",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ApiStripTagsTrue"
+          },
+          {
+            "$ref": "#/components/parameters/ApiLimit100"
+          },
+          {
+            "$ref": "#/components/parameters/ApiOffset"
+          },
+          {
+            "$ref": "#/components/parameters/ApiTimestamp"
+          },
+          {
+            "$ref": "#/components/parameters/ApiComment"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKeyMinimal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserReferralsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          },
+          "503": {
+            "$ref": "#/components/responses/Error503"
+          }
+        },
+        "security": [
+          {
+            "api_key": []
+          }
+        ],
+        "x-stability": "Unstable"
+      }
+    },
     "/user/refills": {
       "get": {
         "tags": [
@@ -6812,6 +6884,9 @@
                     },
                     {
                       "$ref": "#/components/schemas/UserPerksResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UserReferralsResponse"
                     },
                     {
                       "$ref": "#/components/schemas/UserRefillsResponse"
@@ -8634,7 +8709,7 @@
           "Faction"
         ],
         "summary": "Get your faction's news details",
-        "description": "Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.",
+        "description": "Requires minimal access key with faction API access permissions. <br> It is possible to pass up to 10 categories at the time (comma separated). Categories 'attack', 'depositFunds' and 'giveFunds' are only available with 'Custom', 'Limited' or 'Full' access keys.<br><br>Pagination: `from` and `to` work at one-second resolution, so to page without gaps or repeats use the `nanostamp` cursor (returned as `_metadata.nanostamp`, sent without `to`); the `prev` link does this automatically when sorting descending.",
         "operationId": "getMyFactionNews",
         "parameters": [
           {
@@ -8665,6 +8740,9 @@
             "$ref": "#/components/parameters/ApiTimestamp"
           },
           {
+            "$ref": "#/components/parameters/ApiNanostamp"
+          },
+          {
             "$ref": "#/components/parameters/ApiComment"
           },
           {
@@ -8677,7 +8755,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/NewsResponse"
+                  "$ref": "#/components/schemas/FactionNewsResponse"
                 }
               }
             }
@@ -11192,7 +11270,7 @@
                       "$ref": "#/components/schemas/FactionWarsResponse"
                     },
                     {
-                      "$ref": "#/components/schemas/NewsResponse"
+                      "$ref": "#/components/schemas/FactionNewsResponse"
                     },
                     {
                       "$ref": "#/components/schemas/FactionHeadlinesResponse"
@@ -24330,7 +24408,7 @@
             "$ref": "#/components/schemas/RequestLinks"
           },
           "nanostamp": {
-            "description": "Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more logs share the same second.",
+            "description": "Nanosecond paging cursor. Send it back (without `to`) as the next request's `nanostamp` to continue from the exact position; also bypasses the limitation when 100 or more entries share the same second.",
             "type": "string"
           }
         },
@@ -27356,6 +27434,57 @@
         "properties": {
           "travelinventory": {
             "$ref": "#/components/schemas/UserTravelInventory"
+          }
+        },
+        "type": "object"
+      },
+      "UserReferral": {
+        "required": [
+          "id",
+          "name",
+          "level",
+          "status",
+          "signed_up",
+          "last_action"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/UserId"
+          },
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/UserStatus"
+          },
+          "signed_up": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "last_action": {
+            "$ref": "#/components/schemas/UserLastAction"
+          }
+        },
+        "type": "object"
+      },
+      "UserReferralsResponse": {
+        "required": [
+          "referrals",
+          "_metadata"
+        ],
+        "properties": {
+          "referrals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserReferral"
+            }
+          },
+          "_metadata": {
+            "$ref": "#/components/schemas/RequestMetadataWithLinksAndTotal"
           }
         },
         "type": "object"
@@ -31616,6 +31745,7 @@
               "property",
               "races",
               "racingrecords",
+              "referrals",
               "refills",
               "reports",
               "revives",
@@ -37335,6 +37465,24 @@
         },
         "type": "object"
       },
+      "FactionNewsResponse": {
+        "required": [
+          "news",
+          "_metadata"
+        ],
+        "properties": {
+          "news": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/News"
+            }
+          },
+          "_metadata": {
+            "$ref": "#/components/schemas/RequestMetadataWithLinksAndNanostamp"
+          }
+        },
+        "type": "object"
+      },
       "FactionRaidsResponse": {
         "required": [
           "raids",
@@ -37932,6 +38080,7 @@
       "FactionCrimeUser": {
         "required": [
           "id",
+          "name",
           "outcome",
           "joined_at",
           "progress",
@@ -37940,6 +38089,9 @@
         "properties": {
           "id": {
             "$ref": "#/components/schemas/UserId"
+          },
+          "name": {
+            "type": "string"
           },
           "outcome": {
             "description": "This field will be null for old crimes.",
@@ -46872,7 +47024,7 @@
       "ApiNanostamp": {
         "name": "nanostamp",
         "in": "query",
-        "description": "Nanosecond cursor for user/log pagination, returned as `_metadata.nanostamp`. Pass it back (without `to`) to continue from the exact position with no skipped or repeated logs; it also bypasses the limitation when more than 100 logs share the same second.",
+        "description": "Nanosecond cursor for pagination, returned as `_metadata.nanostamp`. Pass it back (without `to`) to continue from the exact position with no skipped or repeated entries; it also bypasses the limitation when more than 100 entries share the same second.",
         "required": false,
         "schema": {
           "type": "string"
