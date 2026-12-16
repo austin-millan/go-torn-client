@@ -232,6 +232,24 @@ func (e AwardCrimesVersionEnum) Valid() bool {
 	}
 }
 
+// Defines values for CompanyIncomeChartCategoryEnum.
+const (
+	CompanyIncomeChartCategoryEnumFull  CompanyIncomeChartCategoryEnum = "full"
+	CompanyIncomeChartCategoryEnumMonth CompanyIncomeChartCategoryEnum = "month"
+)
+
+// Valid indicates whether the value is a known member of the CompanyIncomeChartCategoryEnum enum.
+func (e CompanyIncomeChartCategoryEnum) Valid() bool {
+	switch e {
+	case CompanyIncomeChartCategoryEnumFull:
+		return true
+	case CompanyIncomeChartCategoryEnumMonth:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CompanyNewsCategory.
 const (
 	CompanyNewsCategoryAll       CompanyNewsCategory = "all"
@@ -282,6 +300,7 @@ const (
 	CompanySelectionName0Applications CompanySelectionName0 = "applications"
 	CompanySelectionName0Companies    CompanySelectionName0 = "companies"
 	CompanySelectionName0Employees    CompanySelectionName0 = "employees"
+	CompanySelectionName0Incomechart  CompanySelectionName0 = "incomechart"
 	CompanySelectionName0Lookup       CompanySelectionName0 = "lookup"
 	CompanySelectionName0News         CompanySelectionName0 = "news"
 	CompanySelectionName0Profile      CompanySelectionName0 = "profile"
@@ -297,6 +316,8 @@ func (e CompanySelectionName0) Valid() bool {
 	case CompanySelectionName0Companies:
 		return true
 	case CompanySelectionName0Employees:
+		return true
+	case CompanySelectionName0Incomechart:
 		return true
 	case CompanySelectionName0Lookup:
 		return true
@@ -16582,6 +16603,24 @@ func (e TornItemArmorCoveragePartEnum) Valid() bool {
 	}
 }
 
+// Defines values for TornItemBonusTypeEnum.
+const (
+	TornItemBonusTypeEnumArmor  TornItemBonusTypeEnum = "Armor"
+	TornItemBonusTypeEnumWeapon TornItemBonusTypeEnum = "Weapon"
+)
+
+// Valid indicates whether the value is a known member of the TornItemBonusTypeEnum enum.
+func (e TornItemBonusTypeEnum) Valid() bool {
+	switch e {
+	case TornItemBonusTypeEnumArmor:
+		return true
+	case TornItemBonusTypeEnumWeapon:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TornItemCategory.
 const (
 	TornItemCategoryAlcohol     TornItemCategory = "Alcohol"
@@ -17060,6 +17099,7 @@ const (
 	TornSelectionName0Hof                TornSelectionName0 = "hof"
 	TornSelectionName0Honors             TornSelectionName0 = "honors"
 	TornSelectionName0Itemammo           TornSelectionName0 = "itemammo"
+	TornSelectionName0Itembonuses        TornSelectionName0 = "itembonuses"
 	TornSelectionName0Itemdetails        TornSelectionName0 = "itemdetails"
 	TornSelectionName0Itemmods           TornSelectionName0 = "itemmods"
 	TornSelectionName0Items              TornSelectionName0 = "items"
@@ -17127,6 +17167,8 @@ func (e TornSelectionName0) Valid() bool {
 	case TornSelectionName0Honors:
 		return true
 	case TornSelectionName0Itemammo:
+		return true
+	case TornSelectionName0Itembonuses:
 		return true
 	case TornSelectionName0Itemdetails:
 		return true
@@ -17206,6 +17248,36 @@ func (e TornShopliftingStatusTitleEnum) Valid() bool {
 	case TornShopliftingStatusTitleEnumTwoCameras:
 		return true
 	case TornShopliftingStatusTitleEnumTwoGuards:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TornStockChartCategoryEnum.
+const (
+	TornStockChartCategoryEnumDay   TornStockChartCategoryEnum = "day"
+	TornStockChartCategoryEnumFull  TornStockChartCategoryEnum = "full"
+	TornStockChartCategoryEnumHour  TornStockChartCategoryEnum = "hour"
+	TornStockChartCategoryEnumMonth TornStockChartCategoryEnum = "month"
+	TornStockChartCategoryEnumWeek  TornStockChartCategoryEnum = "week"
+	TornStockChartCategoryEnumYear  TornStockChartCategoryEnum = "year"
+)
+
+// Valid indicates whether the value is a known member of the TornStockChartCategoryEnum enum.
+func (e TornStockChartCategoryEnum) Valid() bool {
+	switch e {
+	case TornStockChartCategoryEnumDay:
+		return true
+	case TornStockChartCategoryEnumFull:
+		return true
+	case TornStockChartCategoryEnumHour:
+		return true
+	case TornStockChartCategoryEnumMonth:
+		return true
+	case TornStockChartCategoryEnumWeek:
+		return true
+	case TornStockChartCategoryEnumYear:
 		return true
 	default:
 		return false
@@ -17356,6 +17428,42 @@ func (e UserAuctionHouseCategory) Valid() bool {
 	case UserAuctionHouseCategoryComplete:
 		return true
 	case UserAuctionHouseCategoryOngoing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UserBloodTypeType.
+const (
+	UserBloodTypeTypeA   UserBloodTypeType = "A+"
+	UserBloodTypeTypeA1  UserBloodTypeType = "A-"
+	UserBloodTypeTypeAB  UserBloodTypeType = "AB+"
+	UserBloodTypeTypeAB1 UserBloodTypeType = "AB-"
+	UserBloodTypeTypeB   UserBloodTypeType = "B+"
+	UserBloodTypeTypeB1  UserBloodTypeType = "B-"
+	UserBloodTypeTypeO   UserBloodTypeType = "O+"
+	UserBloodTypeTypeO1  UserBloodTypeType = "O-"
+)
+
+// Valid indicates whether the value is a known member of the UserBloodTypeType enum.
+func (e UserBloodTypeType) Valid() bool {
+	switch e {
+	case UserBloodTypeTypeA:
+		return true
+	case UserBloodTypeTypeA1:
+		return true
+	case UserBloodTypeTypeAB:
+		return true
+	case UserBloodTypeTypeAB1:
+		return true
+	case UserBloodTypeTypeB:
+		return true
+	case UserBloodTypeTypeB1:
+		return true
+	case UserBloodTypeTypeO:
+		return true
+	case UserBloodTypeTypeO1:
 		return true
 	default:
 		return false
@@ -17926,6 +18034,33 @@ func (e UserPlaneImageTypeEnum) Valid() bool {
 	}
 }
 
+// Defines values for UserPlayerListsCategoryEnum.
+const (
+	UserPlayerListsCategoryEnumEnemies   UserPlayerListsCategoryEnum = "enemies"
+	UserPlayerListsCategoryEnumFriends   UserPlayerListsCategoryEnum = "friends"
+	UserPlayerListsCategoryEnumIgnored   UserPlayerListsCategoryEnum = "ignored"
+	UserPlayerListsCategoryEnumIgnoredby UserPlayerListsCategoryEnum = "ignoredby"
+	UserPlayerListsCategoryEnumTargets   UserPlayerListsCategoryEnum = "targets"
+)
+
+// Valid indicates whether the value is a known member of the UserPlayerListsCategoryEnum enum.
+func (e UserPlayerListsCategoryEnum) Valid() bool {
+	switch e {
+	case UserPlayerListsCategoryEnumEnemies:
+		return true
+	case UserPlayerListsCategoryEnumFriends:
+		return true
+	case UserPlayerListsCategoryEnumIgnored:
+		return true
+	case UserPlayerListsCategoryEnumIgnoredby:
+		return true
+	case UserPlayerListsCategoryEnumTargets:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UserPropertyDetailsExtendedStatus.
 const (
 	UserPropertyDetailsExtendedStatusForRent UserPropertyDetailsExtendedStatus = "for_rent"
@@ -18163,6 +18298,7 @@ const (
 	UserSearchParameter0InFederalJail      UserSearchParameter0 = "inFederalJail"
 	UserSearchParameter0InHospital         UserSearchParameter0 = "inHospital"
 	UserSearchParameter0InJail             UserSearchParameter0 = "inJail"
+	UserSearchParameter0IsOkay             UserSearchParameter0 = "isOkay"
 	UserSearchParameter0LastActionDayAgo   UserSearchParameter0 = "lastActionDayAgo"
 	UserSearchParameter0LastActionHourAgo  UserSearchParameter0 = "lastActionHourAgo"
 	UserSearchParameter0LastActionMonthAgo UserSearchParameter0 = "lastActionMonthAgo"
@@ -18177,6 +18313,7 @@ const (
 	UserSearchParameter0NotInFederalJail   UserSearchParameter0 = "notInFederalJail"
 	UserSearchParameter0NotInHospital      UserSearchParameter0 = "notInHospital"
 	UserSearchParameter0NotInJail          UserSearchParameter0 = "notInJail"
+	UserSearchParameter0NotIsOkay          UserSearchParameter0 = "notIsOkay"
 	UserSearchParameter0NotMarried         UserSearchParameter0 = "notMarried"
 	UserSearchParameter0NotTraveling       UserSearchParameter0 = "notTraveling"
 	UserSearchParameter0Traveling          UserSearchParameter0 = "traveling"
@@ -18198,6 +18335,8 @@ func (e UserSearchParameter0) Valid() bool {
 	case UserSearchParameter0InHospital:
 		return true
 	case UserSearchParameter0InJail:
+		return true
+	case UserSearchParameter0IsOkay:
 		return true
 	case UserSearchParameter0LastActionDayAgo:
 		return true
@@ -18227,6 +18366,8 @@ func (e UserSearchParameter0) Valid() bool {
 		return true
 	case UserSearchParameter0NotInJail:
 		return true
+	case UserSearchParameter0NotIsOkay:
+		return true
 	case UserSearchParameter0NotMarried:
 		return true
 	case UserSearchParameter0NotTraveling:
@@ -18248,6 +18389,7 @@ const (
 	UserSelectionName0Basic                  UserSelectionName0 = "basic"
 	UserSelectionName0Battlestats            UserSelectionName0 = "battlestats"
 	UserSelectionName0Bazaar                 UserSelectionName0 = "bazaar"
+	UserSelectionName0Bloodtype              UserSelectionName0 = "bloodtype"
 	UserSelectionName0Bounties               UserSelectionName0 = "bounties"
 	UserSelectionName0Calendar               UserSelectionName0 = "calendar"
 	UserSelectionName0Casino                 UserSelectionName0 = "casino"
@@ -18294,6 +18436,7 @@ const (
 	UserSelectionName0Organizedcrimes        UserSelectionName0 = "organizedcrimes"
 	UserSelectionName0Perks                  UserSelectionName0 = "perks"
 	UserSelectionName0Personalstats          UserSelectionName0 = "personalstats"
+	UserSelectionName0Playerlists            UserSelectionName0 = "playerlists"
 	UserSelectionName0Profile                UserSelectionName0 = "profile"
 	UserSelectionName0Properties             UserSelectionName0 = "properties"
 	UserSelectionName0Property               UserSelectionName0 = "property"
@@ -18334,6 +18477,8 @@ func (e UserSelectionName0) Valid() bool {
 	case UserSelectionName0Battlestats:
 		return true
 	case UserSelectionName0Bazaar:
+		return true
+	case UserSelectionName0Bloodtype:
 		return true
 	case UserSelectionName0Bounties:
 		return true
@@ -18426,6 +18571,8 @@ func (e UserSelectionName0) Valid() bool {
 	case UserSelectionName0Perks:
 		return true
 	case UserSelectionName0Personalstats:
+		return true
+	case UserSelectionName0Playerlists:
 		return true
 	case UserSelectionName0Profile:
 		return true
@@ -19090,6 +19237,24 @@ func (e ApiSortDesc) Valid() bool {
 	case ApiSortDescASC:
 		return true
 	case ApiSortDescDESC:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetMyCompanyIncomeChartParamsSort.
+const (
+	GetMyCompanyIncomeChartParamsSortASC  GetMyCompanyIncomeChartParamsSort = "ASC"
+	GetMyCompanyIncomeChartParamsSortDESC GetMyCompanyIncomeChartParamsSort = "DESC"
+)
+
+// Valid indicates whether the value is a known member of the GetMyCompanyIncomeChartParamsSort enum.
+func (e GetMyCompanyIncomeChartParamsSort) Valid() bool {
+	switch e {
+	case GetMyCompanyIncomeChartParamsSortASC:
+		return true
+	case GetMyCompanyIncomeChartParamsSortDESC:
 		return true
 	default:
 		return false
@@ -20383,6 +20548,24 @@ func (e GetMyMessagesParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetMyPlayerListsParamsSort.
+const (
+	GetMyPlayerListsParamsSortASC  GetMyPlayerListsParamsSort = "ASC"
+	GetMyPlayerListsParamsSortDESC GetMyPlayerListsParamsSort = "DESC"
+)
+
+// Valid indicates whether the value is a known member of the GetMyPlayerListsParamsSort enum.
+func (e GetMyPlayerListsParamsSort) Valid() bool {
+	switch e {
+	case GetMyPlayerListsParamsSortASC:
+		return true
+	case GetMyPlayerListsParamsSortDESC:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMyPropertiesParamsFilters.
 const (
 	GetMyPropertiesParamsFiltersOwnedBySpouse GetMyPropertiesParamsFilters = "ownedBySpouse"
@@ -21184,6 +21367,41 @@ type CompanyIncome struct {
 	Weekly int64 `json:"weekly"`
 }
 
+// CompanyIncomeChart defines model for CompanyIncomeChart.
+type CompanyIncomeChart struct {
+	Chart  []CompanyIncomeChartDay  `json:"chart"`
+	Totals CompanyIncomeChartTotals `json:"totals"`
+}
+
+// CompanyIncomeChartCategoryEnum defines model for CompanyIncomeChartCategoryEnum.
+type CompanyIncomeChartCategoryEnum string
+
+// CompanyIncomeChartDay defines model for CompanyIncomeChartDay.
+type CompanyIncomeChartDay struct {
+	Income    int64                     `json:"income"`
+	Stock     []CompanyIncomeChartStock `json:"stock"`
+	Timestamp int32                     `json:"timestamp"`
+}
+
+// CompanyIncomeChartResponse defines model for CompanyIncomeChartResponse.
+type CompanyIncomeChartResponse struct {
+	Incomechart CompanyIncomeChart `json:"incomechart"`
+}
+
+// CompanyIncomeChartStock defines model for CompanyIncomeChartStock.
+type CompanyIncomeChartStock struct {
+	Amount int64          `json:"amount"`
+	Id     CompanyStockId `json:"id"`
+	Income int64          `json:"income"`
+}
+
+// CompanyIncomeChartTotals defines model for CompanyIncomeChartTotals.
+type CompanyIncomeChartTotals struct {
+	Amount int64                     `json:"amount"`
+	Income int64                     `json:"income"`
+	Stock  []CompanyIncomeChartStock `json:"stock"`
+}
+
 // CompanyLookupResponse defines model for CompanyLookupResponse.
 type CompanyLookupResponse struct {
 	Selections []CompanySelectionName `json:"selections"`
@@ -21929,6 +22147,8 @@ type FactionCrimeRewardItem struct {
 
 // FactionCrimeRewardPayout defines model for FactionCrimeRewardPayout.
 type FactionCrimeRewardPayout struct {
+	// Amount Total money split between all participants. Null if the rewards included items.
+	Amount *int64 `json:"amount"`
 	PaidAt int32  `json:"paid_at"`
 	PaidBy UserId `json:"paid_by"`
 
@@ -23118,6 +23338,9 @@ type HonorRarityEnum string
 
 // HonorTypeEnum defines model for HonorTypeEnum.
 type HonorTypeEnum string
+
+// ItemBonusId defines model for ItemBonusId.
+type ItemBonusId = int32
 
 // ItemId defines model for ItemId.
 type ItemId = int64
@@ -25353,6 +25576,23 @@ type TornItemBaseStats struct {
 	Damage   int32 `json:"damage"`
 }
 
+// TornItemBonus defines model for TornItemBonus.
+type TornItemBonus struct {
+	Description string                `json:"description"`
+	Id          ItemBonusId           `json:"id"`
+	Items       []ItemId              `json:"items"`
+	Name        string                `json:"name"`
+	Type        TornItemBonusTypeEnum `json:"type"`
+}
+
+// TornItemBonusTypeEnum defines model for TornItemBonusTypeEnum.
+type TornItemBonusTypeEnum string
+
+// TornItemBonusesResponse defines model for TornItemBonusesResponse.
+type TornItemBonusesResponse struct {
+	Itembonuses []TornItemBonus `json:"itembonuses"`
+}
+
 // TornItemCategory defines model for TornItemCategory.
 type TornItemCategory string
 
@@ -25756,6 +25996,9 @@ type TornStock struct {
 	Name string `json:"name"`
 }
 
+// TornStockChartCategoryEnum defines model for TornStockChartCategoryEnum.
+type TornStockChartCategoryEnum string
+
 // TornStockDetailed defines model for TornStockDetailed.
 type TornStockDetailed struct {
 	Acronym string `json:"acronym"`
@@ -26099,6 +26342,28 @@ type UserBazaarItemUid struct {
 type UserBazaarResponse struct {
 	UnderscoreMetadata RequestMetadataWithLinks `json:"_metadata"`
 	Bazaar             UserBazaar               `json:"bazaar"`
+}
+
+// UserBloodType defines model for UserBloodType.
+type UserBloodType struct {
+	Bag            UserBloodTypeBag   `json:"bag"`
+	CompatibleBags []UserBloodTypeBag `json:"compatible_bags"`
+	Type           UserBloodTypeType  `json:"type"`
+}
+
+// UserBloodTypeType defines model for UserBloodType.Type.
+type UserBloodTypeType string
+
+// UserBloodTypeBag defines model for UserBloodTypeBag.
+type UserBloodTypeBag struct {
+	Id   ItemId `json:"id"`
+	Name string `json:"name"`
+}
+
+// UserBloodTypeResponse defines model for UserBloodTypeResponse.
+type UserBloodTypeResponse struct {
+	// Bloodtype Null if the user has not withdrawn blood yet.
+	Bloodtype *UserBloodType `json:"bloodtype"`
 }
 
 // UserBountiesResponse defines model for UserBountiesResponse.
@@ -27924,6 +28189,31 @@ type UserPersonalStatsResponse struct {
 // UserPlaneImageTypeEnum defines model for UserPlaneImageTypeEnum.
 type UserPlaneImageTypeEnum string
 
+// UserPlayerList defines model for UserPlayerList.
+type UserPlayerList struct {
+	// Description Null if the user is added without a description, if the key is not a full access key or a custom key with sensitive data enabled, or if the category is 'ignored' or 'ignoredby'.
+	Description *string    `json:"description"`
+	FactionId   *FactionId `json:"faction_id"`
+	Id          UserId     `json:"id"`
+
+	// LastAction Details about a user's last action.
+	LastAction UserLastAction `json:"last_action"`
+	Level      int32          `json:"level"`
+	Name       string         `json:"name"`
+
+	// Status Details about a user's status.
+	Status UserStatus `json:"status"`
+}
+
+// UserPlayerListsCategoryEnum defines model for UserPlayerListsCategoryEnum.
+type UserPlayerListsCategoryEnum string
+
+// UserPlayerListsResponse defines model for UserPlayerListsResponse.
+type UserPlayerListsResponse struct {
+	UnderscoreMetadata RequestMetadataWithLinks `json:"_metadata"`
+	Playerlists        []UserPlayerList         `json:"playerlists"`
+}
+
 // UserProfileResponse defines model for UserProfileResponse.
 type UserProfileResponse struct {
 	Profile struct {
@@ -28791,6 +29081,27 @@ type GetMyCompanyEmployeesParams struct {
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMyCompanyIncomeChartParams defines parameters for GetMyCompanyIncomeChart.
+type GetMyCompanyIncomeChartParams struct {
+	// Cat Period of the chart. Defaults to 'month'.
+	Cat *CompanyIncomeChartCategoryEnum `form:"cat,omitempty" json:"cat,omitempty"`
+
+	// Sort Sorted by the greatest timestamps
+	Sort *GetMyCompanyIncomeChartParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Limited).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyLimited `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMyCompanyIncomeChartParamsSort defines parameters for GetMyCompanyIncomeChart.
+type GetMyCompanyIncomeChartParamsSort string
+
 // GetCompanyLookupParams defines parameters for GetCompanyLookup.
 type GetCompanyLookupParams struct {
 	// Timestamp Timestamp to bypass cache
@@ -29045,7 +29356,7 @@ type GetMyFactionApplicationsParams struct {
 // GetMyFactionAttacksParams defines parameters for GetMyFactionAttacks.
 type GetMyFactionAttacksParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -29080,7 +29391,7 @@ type GetMyFactionAttacksParamsSort string
 // GetMyFactionAttacksSimplifiedParams defines parameters for GetMyFactionAttacksSimplified.
 type GetMyFactionAttacksSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -29233,7 +29544,7 @@ type GetMyFactionOrganizedCrimesParams struct {
 	// Sortby Field used for the sort, from & to query parameters. If not specified, the field will default to the category sorting as described above.
 	Sortby *GetMyFactionOrganizedCrimesParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
 
-	// Filters Replaced with 'sortby' query parameter. Will be removed on 1st of July 2027.
+	// Filters Replaced with 'sortby' query parameter. Will be removed on 1st of June 2027.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Filters *GetMyFactionOrganizedCrimesParamsFilters `form:"filters,omitempty" json:"filters,omitempty"`
 	Limit   *ApiLimit100Default20                     `form:"limit,omitempty" json:"limit,omitempty"`
@@ -29492,7 +29803,7 @@ type GetMyFactionReportsParamsSort string
 // GetMyFactionRevivesParams defines parameters for GetMyFactionRevives.
 type GetMyFactionRevivesParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -29530,7 +29841,7 @@ type GetMyFactionRevivesParamsSort string
 // GetMyFactionRevivesSimplifiedParams defines parameters for GetMyFactionRevivesSimplified.
 type GetMyFactionRevivesSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -31155,6 +31466,18 @@ type GetTornItemAmmoParams struct {
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetTornItemBonusesParams defines parameters for GetTornItemBonuses.
+type GetTornItemBonusesParams struct {
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
 // GetTornItemModsParams defines parameters for GetTornItemMods.
 type GetTornItemModsParams struct {
 	// Timestamp Timestamp to bypass cache
@@ -31421,6 +31744,18 @@ type GetTornHonorsSpecificParams struct {
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetTornItemBonusesSpecificParams defines parameters for GetTornItemBonusesSpecific.
+type GetTornItemBonusesSpecificParams struct {
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
+}
+
 // GetTornItemDetailsParams defines parameters for GetTornItemDetails.
 type GetTornItemDetailsParams struct {
 	// Timestamp Timestamp to bypass cache
@@ -31516,6 +31851,9 @@ type GetTornCityShopSpecificParams struct {
 
 // GetSpecificTornStockParams defines parameters for GetSpecificTornStock.
 type GetSpecificTornStockParams struct {
+	// Cat Period of the chart history. Defaults to 'hour'.
+	Cat *TornStockChartCategoryEnum `form:"cat,omitempty" json:"cat,omitempty"`
+
 	// Timestamp Timestamp to bypass cache
 	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
 
@@ -31615,7 +31953,7 @@ type GetMyAmmoParams struct {
 // GetMyAttacksParams defines parameters for GetMyAttacks.
 type GetMyAttacksParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -31650,7 +31988,7 @@ type GetMyAttacksParamsSort string
 // GetMyAttacksSimplifiedParams defines parameters for GetMyAttacksSimplified.
 type GetMyAttacksSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -31771,6 +32109,18 @@ type GetMyBazaarParams struct {
 
 // GetMyBazaarParamsSort defines parameters for GetMyBazaar.
 type GetMyBazaarParamsSort string
+
+// GetMyBloodTypeParams defines parameters for GetMyBloodType.
+type GetMyBloodTypeParams struct {
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Minimal).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyMinimal `form:"key,omitempty" json:"key,omitempty"`
+}
 
 // GetMyBountiesParams defines parameters for GetMyBounties.
 type GetMyBountiesParams struct {
@@ -32442,6 +32792,32 @@ type GetMyPersonalStatsParams struct {
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
 
+// GetMyPlayerListsParams defines parameters for GetMyPlayerLists.
+type GetMyPlayerListsParams struct {
+	// Cat Select list type
+	Cat UserPlayerListsCategoryEnum `form:"cat" json:"cat"`
+
+	// Striptags Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
+	Striptags *ApiStripTagsTrue   `form:"striptags,omitempty" json:"striptags,omitempty"`
+	Limit     *ApiLimit50         `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset    *ApiOffsetNoDefault `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Sort Sort rows from newest to oldest<br>Default ordering is ascending
+	Sort *GetMyPlayerListsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+
+	// Timestamp Timestamp to bypass cache
+	Timestamp *ApiTimestamp `form:"timestamp,omitempty" json:"timestamp,omitempty"`
+
+	// Comment Comment for your tool/service/bot/website to be visible in the logs.
+	Comment *ApiComment `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// Key API key (Limited).<br>It's not required to use this parameter when passing the API key via the Authorization header.
+	Key *ApiKeyLimited `form:"key,omitempty" json:"key,omitempty"`
+}
+
+// GetMyPlayerListsParamsSort defines parameters for GetMyPlayerLists.
+type GetMyPlayerListsParamsSort string
+
 // GetMyProfileParams defines parameters for GetMyProfile.
 type GetMyProfileParams struct {
 	// Striptags Determines if fields include HTML or not ('Hospitalized by <a href=...>user</a>' vs 'Hospitalized by user').
@@ -32588,7 +32964,7 @@ type GetMyReportsParamsSort string
 // GetMyRevivesParams defines parameters for GetMyRevives.
 type GetMyRevivesParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -32626,7 +33002,7 @@ type GetMyRevivesParamsSort string
 // GetMyRevivesSimplifiedParams defines parameters for GetMyRevivesSimplified.
 type GetMyRevivesSimplifiedParams struct {
 	// Filters It's possible to use this query parameter to only get incoming or outgoing attacks / revives. If not specified, this selection will return both incoming and outgoing attacks / revives.
-	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of July 2027.
+	// 'idFilter' is deprecated: it's replaced with the 'sortby=id' query parameter and will be removed on 1st of June 2027.
 	Filters *ApiFiltersIncomingOutgoing `form:"filters,omitempty" json:"filters,omitempty"`
 
 	// Sortby Field used for the sort, from & to query parameters. With `id`, from & to are ids instead of timestamps.
@@ -32668,7 +33044,7 @@ type GetUsersSearchParams struct {
 
 	// Filters A filtering query parameter allowing a comma-separated list of filters. <br>
 	//  *  Filters in this selection reflect on-site filters, and they can be:
-	//  *  One of: `married`, `notMarried`, `traveling`, `notTraveling`, `inFaction`, `notInFaction`, `inCompany`, `notInCompany`, `inHospital`, `notInHospital`, `inJail`, `notInJail`, `inFederalJail`, `notInFederalJail`
+	//  *  One of: `married`, `notMarried`, `traveling`, `notTraveling`, `inFaction`, `notInFaction`, `inCompany`, `notInCompany`, `inHospital`, `notInHospital`, `inJail`, `notInJail`, `inFederalJail`, `notInFederalJail`, `isOkay`, `notIsOkay`
 	//  *  Additionally, one of last action: `lastActionNow`, `lastActionRecent`, `lastActionHourAgo`, `lastActionDayAgo`, `lastActionWeekAgo`, `lastActionMonthAgo`, `lastActionYearAgo`
 	//  *  Additionally, one of gender: `male`, `female`, `enby`
 	//  *  Any dynamic option: `fieldName`+`condition`+`number`. Each dynamic filter is made out of 3 parts separated by colon `:`:
@@ -37077,6 +37453,32 @@ func (t *SelectionCategoryEnum) MergeUserListEnum(v UserListEnum) error {
 	return err
 }
 
+// AsUserPlayerListsCategoryEnum returns the union data inside the SelectionCategoryEnum as a UserPlayerListsCategoryEnum
+func (t SelectionCategoryEnum) AsUserPlayerListsCategoryEnum() (UserPlayerListsCategoryEnum, error) {
+	var body UserPlayerListsCategoryEnum
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserPlayerListsCategoryEnum overwrites any union data inside the SelectionCategoryEnum as the provided UserPlayerListsCategoryEnum
+func (t *SelectionCategoryEnum) FromUserPlayerListsCategoryEnum(v UserPlayerListsCategoryEnum) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserPlayerListsCategoryEnum performs a merge with any union data inside the SelectionCategoryEnum, using the provided UserPlayerListsCategoryEnum
+func (t *SelectionCategoryEnum) MergeUserPlayerListsCategoryEnum(v UserPlayerListsCategoryEnum) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsPersonalStatsCategoryEnum returns the union data inside the SelectionCategoryEnum as a PersonalStatsCategoryEnum
 func (t SelectionCategoryEnum) AsPersonalStatsCategoryEnum() (PersonalStatsCategoryEnum, error) {
 	var body PersonalStatsCategoryEnum
@@ -40045,6 +40447,32 @@ func (t *GetCompanyGeneric200JSONResponseBody) MergeNewsResponse(v NewsResponse)
 	return err
 }
 
+// AsCompanyIncomeChartResponse returns the union data inside the GetCompanyGeneric200JSONResponseBody as a CompanyIncomeChartResponse
+func (t GetCompanyGeneric200JSONResponseBody) AsCompanyIncomeChartResponse() (CompanyIncomeChartResponse, error) {
+	var body CompanyIncomeChartResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCompanyIncomeChartResponse overwrites any union data inside the GetCompanyGeneric200JSONResponseBody as the provided CompanyIncomeChartResponse
+func (t *GetCompanyGeneric200JSONResponseBody) FromCompanyIncomeChartResponse(v CompanyIncomeChartResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCompanyIncomeChartResponse performs a merge with any union data inside the GetCompanyGeneric200JSONResponseBody, using the provided CompanyIncomeChartResponse
+func (t *GetCompanyGeneric200JSONResponseBody) MergeCompanyIncomeChartResponse(v CompanyIncomeChartResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCompanyStockResponse returns the union data inside the GetCompanyGeneric200JSONResponseBody as a CompanyStockResponse
 func (t GetCompanyGeneric200JSONResponseBody) AsCompanyStockResponse() (CompanyStockResponse, error) {
 	var body CompanyStockResponse
@@ -42819,6 +43247,32 @@ func (t *GetTornGeneric200JSONResponseBody) MergeTornItemAmmoResponse(v TornItem
 	return err
 }
 
+// AsTornItemBonusesResponse returns the union data inside the GetTornGeneric200JSONResponseBody as a TornItemBonusesResponse
+func (t GetTornGeneric200JSONResponseBody) AsTornItemBonusesResponse() (TornItemBonusesResponse, error) {
+	var body TornItemBonusesResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTornItemBonusesResponse overwrites any union data inside the GetTornGeneric200JSONResponseBody as the provided TornItemBonusesResponse
+func (t *GetTornGeneric200JSONResponseBody) FromTornItemBonusesResponse(v TornItemBonusesResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTornItemBonusesResponse performs a merge with any union data inside the GetTornGeneric200JSONResponseBody, using the provided TornItemBonusesResponse
+func (t *GetTornGeneric200JSONResponseBody) MergeTornItemBonusesResponse(v TornItemBonusesResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTornProperties returns the union data inside the GetTornGeneric200JSONResponseBody as a TornProperties
 func (t GetTornGeneric200JSONResponseBody) AsTornProperties() (TornProperties, error) {
 	var body TornProperties
@@ -44077,6 +44531,32 @@ func (t *GetUserGeneric200JSONResponseBody) MergeUserListResponse(v UserListResp
 	return err
 }
 
+// AsUserPlayerListsResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserPlayerListsResponse
+func (t GetUserGeneric200JSONResponseBody) AsUserPlayerListsResponse() (UserPlayerListsResponse, error) {
+	var body UserPlayerListsResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserPlayerListsResponse overwrites any union data inside the GetUserGeneric200JSONResponseBody as the provided UserPlayerListsResponse
+func (t *GetUserGeneric200JSONResponseBody) FromUserPlayerListsResponse(v UserPlayerListsResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserPlayerListsResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserPlayerListsResponse
+func (t *GetUserGeneric200JSONResponseBody) MergeUserPlayerListsResponse(v UserPlayerListsResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsUserEquipmentResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserEquipmentResponse
 func (t GetUserGeneric200JSONResponseBody) AsUserEquipmentResponse() (UserEquipmentResponse, error) {
 	var body UserEquipmentResponse
@@ -44249,6 +44729,32 @@ func (t *GetUserGeneric200JSONResponseBody) FromUserBarsResponse(v UserBarsRespo
 
 // MergeUserBarsResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserBarsResponse
 func (t *GetUserGeneric200JSONResponseBody) MergeUserBarsResponse(v UserBarsResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUserBloodTypeResponse returns the union data inside the GetUserGeneric200JSONResponseBody as a UserBloodTypeResponse
+func (t GetUserGeneric200JSONResponseBody) AsUserBloodTypeResponse() (UserBloodTypeResponse, error) {
+	var body UserBloodTypeResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUserBloodTypeResponse overwrites any union data inside the GetUserGeneric200JSONResponseBody as the provided UserBloodTypeResponse
+func (t *GetUserGeneric200JSONResponseBody) FromUserBloodTypeResponse(v UserBloodTypeResponse) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUserBloodTypeResponse performs a merge with any union data inside the GetUserGeneric200JSONResponseBody, using the provided UserBloodTypeResponse
+func (t *GetUserGeneric200JSONResponseBody) MergeUserBloodTypeResponse(v UserBloodTypeResponse) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45297,6 +45803,13 @@ type ClientInterface interface {
 	// Corresponds with GET /company/employees (the `GetMyCompanyEmployees` operationId).
 	GetMyCompanyEmployees(ctx context.Context, params *GetMyCompanyEmployeesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetMyCompanyIncomeChart Get your company's income chart
+	//
+	// Requires limited access key. <br>Only available to the company director.<br>Returns the income of the last month by default, or the full history of the company with the 'full' category.<br>The totals cover the returned days.
+	//
+	// Corresponds with GET /company/incomechart (the `GetMyCompanyIncomeChart` operationId).
+	GetMyCompanyIncomeChart(ctx context.Context, params *GetMyCompanyIncomeChartParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetCompanyLookup performs a GET /company/lookup (the `GetCompanyLookup` operationId) request.
 	//
 	// Requires public access key. <br>
@@ -46020,7 +46533,7 @@ type ClientInterface interface {
 
 	// GetRacingRaces Get races
 	//
-	// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
+	// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>Official races are only listed once they have started. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
 	//
 	// Corresponds with GET /racing/races (the `GetRacingRaces` operationId).
 	GetRacingRaces(ctx context.Context, params *GetRacingRacesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -46186,6 +46699,13 @@ type ClientInterface interface {
 	// Corresponds with GET /torn/itemammo (the `GetTornItemAmmo` operationId).
 	GetTornItemAmmo(ctx context.Context, params *GetTornItemAmmoParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetTornItemBonuses Get information about weapon and armor bonuses
+	//
+	// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+	//
+	// Corresponds with GET /torn/itembonuses (the `GetTornItemBonuses` operationId).
+	GetTornItemBonuses(ctx context.Context, params *GetTornItemBonusesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetTornItemMods Get information about weapon upgrades
 	//
 	// Requires public key.
@@ -46333,6 +46853,13 @@ type ClientInterface interface {
 	// Corresponds with GET /torn/{ids}/honors (the `GetTornHonorsSpecific` operationId).
 	GetTornHonorsSpecific(ctx context.Context, ids []HonorId, params *GetTornHonorsSpecificParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetTornItemBonusesSpecific Get information about specific weapon and armor bonuses
+	//
+	// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+	//
+	// Corresponds with GET /torn/{ids}/itembonuses (the `GetTornItemBonusesSpecific` operationId).
+	GetTornItemBonusesSpecific(ctx context.Context, ids []ItemBonusId, params *GetTornItemBonusesSpecificParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetTornItemDetails Get details for specific item(s)
 	//
 	// Requires public key.
@@ -46384,7 +46911,7 @@ type ClientInterface interface {
 
 	// GetSpecificTornStock Get specific stock with chart history
 	//
-	// Requires public access key. <br>
+	// Requires public access key. <br>The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.
 	//
 	// Corresponds with GET /torn/{stockId}/stocks (the `GetSpecificTornStock` operationId).
 	GetSpecificTornStock(ctx context.Context, stockId StockId, params *GetSpecificTornStockParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -46458,6 +46985,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /user/bazaar (the `GetMyBazaar` operationId).
 	GetMyBazaar(ctx context.Context, params *GetMyBazaarParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMyBloodType Get your blood type and compatible blood bags
+	//
+	// Requires minimal access key. <br>
+	//
+	// Corresponds with GET /user/bloodtype (the `GetMyBloodType` operationId).
+	GetMyBloodType(ctx context.Context, params *GetMyBloodTypeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMyBounties Get bounties placed on you
 	//
@@ -46664,9 +47198,11 @@ type ClientInterface interface {
 
 	// GetMyContactsList Get your friends, enemies or targets list
 	//
-	// Requires limited access key. <br>
+	// This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027.<br>Requires limited access key. <br>
 	//
 	// Corresponds with GET /user/list (the `GetMyContactsList` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetMyContactsList(ctx context.Context, params *GetMyContactsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMyLogs Get your logs
@@ -46779,6 +47315,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /user/personalstats (the `GetMyPersonalStats` operationId).
 	GetMyPersonalStats(ctx context.Context, params *GetMyPersonalStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetMyPlayerLists Get your friends, enemies, targets or ignore lists
+	//
+	// Requires limited access key. <br>The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you.<br>The 'description' field is only populated for full access keys and custom keys with sensitive data enabled.
+	//
+	// Corresponds with GET /user/playerlists (the `GetMyPlayerLists` operationId).
+	GetMyPlayerLists(ctx context.Context, params *GetMyPlayerListsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMyProfile Get your own profile
 	//
@@ -47114,6 +47657,23 @@ func (c *Client) GetMyCompanyApplications(ctx context.Context, params *GetMyComp
 // Corresponds with GET /company/employees (the `GetMyCompanyEmployees` operationId).
 func (c *Client) GetMyCompanyEmployees(ctx context.Context, params *GetMyCompanyEmployeesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMyCompanyEmployeesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMyCompanyIncomeChart Get your company's income chart
+//
+// Requires limited access key. <br>Only available to the company director.<br>Returns the income of the last month by default, or the full history of the company with the 'full' category.<br>The totals cover the returned days.
+//
+// Corresponds with GET /company/incomechart (the `GetMyCompanyIncomeChart` operationId).
+func (c *Client) GetMyCompanyIncomeChart(ctx context.Context, params *GetMyCompanyIncomeChartParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMyCompanyIncomeChartRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -48846,7 +49406,7 @@ func (c *Client) GetRacingLookup(ctx context.Context, params *GetRacingLookupPar
 
 // GetRacingRaces Get races
 //
-// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
+// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>Official races are only listed once they have started. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
 //
 // Corresponds with GET /racing/races (the `GetRacingRaces` operationId).
 func (c *Client) GetRacingRaces(ctx context.Context, params *GetRacingRacesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49252,6 +49812,23 @@ func (c *Client) GetTornItemAmmo(ctx context.Context, params *GetTornItemAmmoPar
 	return c.Client.Do(req)
 }
 
+// GetTornItemBonuses Get information about weapon and armor bonuses
+//
+// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+//
+// Corresponds with GET /torn/itembonuses (the `GetTornItemBonuses` operationId).
+func (c *Client) GetTornItemBonuses(ctx context.Context, params *GetTornItemBonusesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTornItemBonusesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetTornItemMods Get information about weapon upgrades
 //
 // Requires public key.
@@ -49609,6 +50186,23 @@ func (c *Client) GetTornHonorsSpecific(ctx context.Context, ids []HonorId, param
 	return c.Client.Do(req)
 }
 
+// GetTornItemBonusesSpecific Get information about specific weapon and armor bonuses
+//
+// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+//
+// Corresponds with GET /torn/{ids}/itembonuses (the `GetTornItemBonusesSpecific` operationId).
+func (c *Client) GetTornItemBonusesSpecific(ctx context.Context, ids []ItemBonusId, params *GetTornItemBonusesSpecificParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTornItemBonusesSpecificRequest(c.Server, ids, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetTornItemDetails Get details for specific item(s)
 //
 // Requires public key.
@@ -49730,7 +50324,7 @@ func (c *Client) GetTornCityShopSpecific(ctx context.Context, shopId CityShopId,
 
 // GetSpecificTornStock Get specific stock with chart history
 //
-// Requires public access key. <br>
+// Requires public access key. <br>The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.
 //
 // Corresponds with GET /torn/{stockId}/stocks (the `GetSpecificTornStock` operationId).
 func (c *Client) GetSpecificTornStock(ctx context.Context, stockId StockId, params *GetSpecificTornStockParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -49905,6 +50499,23 @@ func (c *Client) GetMyBattlestats(ctx context.Context, params *GetMyBattlestatsP
 // Corresponds with GET /user/bazaar (the `GetMyBazaar` operationId).
 func (c *Client) GetMyBazaar(ctx context.Context, params *GetMyBazaarParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMyBazaarRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMyBloodType Get your blood type and compatible blood bags
+//
+// Requires minimal access key. <br>
+//
+// Corresponds with GET /user/bloodtype (the `GetMyBloodType` operationId).
+func (c *Client) GetMyBloodType(ctx context.Context, params *GetMyBloodTypeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMyBloodTypeRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -50410,9 +51021,10 @@ func (c *Client) GetMyJobRanks(ctx context.Context, params *GetMyJobRanksParams,
 
 // GetMyContactsList Get your friends, enemies or targets list
 //
-// Requires limited access key. <br>
+// This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027.<br>Requires limited access key. <br>
 //
 // Corresponds with GET /user/list (the `GetMyContactsList` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) GetMyContactsList(ctx context.Context, params *GetMyContactsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMyContactsListRequest(c.Server, params)
 	if err != nil {
@@ -50676,6 +51288,23 @@ func (c *Client) GetMyPerks(ctx context.Context, params *GetMyPerksParams, reqEd
 // Corresponds with GET /user/personalstats (the `GetMyPersonalStats` operationId).
 func (c *Client) GetMyPersonalStats(ctx context.Context, params *GetMyPersonalStatsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMyPersonalStatsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetMyPlayerLists Get your friends, enemies, targets or ignore lists
+//
+// Requires limited access key. <br>The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you.<br>The 'description' field is only populated for full access keys and custom keys with sensitive data enabled.
+//
+// Corresponds with GET /user/playerlists (the `GetMyPlayerLists` operationId).
+func (c *Client) GetMyPlayerLists(ctx context.Context, params *GetMyPlayerListsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetMyPlayerListsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -51646,6 +52275,108 @@ func NewGetMyCompanyEmployeesRequest(server string, params *GetMyCompanyEmployee
 		if params.Striptags != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "striptags", *params.Striptags, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMyCompanyIncomeChartRequest constructs an http.Request for the GetMyCompanyIncomeChart method
+func NewGetMyCompanyIncomeChartRequest(server string, params *GetMyCompanyIncomeChartParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/company/incomechart")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -64605,6 +65336,84 @@ func NewGetTornItemAmmoRequest(server string, params *GetTornItemAmmoParams) (*h
 	return req, nil
 }
 
+// NewGetTornItemBonusesRequest constructs an http.Request for the GetTornItemBonuses method
+func NewGetTornItemBonusesRequest(server string, params *GetTornItemBonusesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/torn/itembonuses")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetTornItemModsRequest constructs an http.Request for the GetTornItemMods method
 func NewGetTornItemModsRequest(server string, params *GetTornItemModsParams) (*http.Request, error) {
 	var err error
@@ -66317,6 +67126,91 @@ func NewGetTornHonorsSpecificRequest(server string, ids []HonorId, params *GetTo
 	return req, nil
 }
 
+// NewGetTornItemBonusesSpecificRequest constructs an http.Request for the GetTornItemBonusesSpecific method
+func NewGetTornItemBonusesSpecificRequest(server string, ids []ItemBonusId, params *GetTornItemBonusesSpecificParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ids", ids, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "array", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/torn/%s/itembonuses", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetTornItemDetailsRequest constructs an http.Request for the GetTornItemDetails method
 func NewGetTornItemDetailsRequest(server string, ids []ItemUid, params *GetTornItemDetailsParams) (*http.Request, error) {
 	var err error
@@ -66982,6 +67876,18 @@ func NewGetSpecificTornStockRequest(server string, stockId StockId, params *GetS
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Cat != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", *params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Timestamp != nil {
 
@@ -68177,6 +69083,84 @@ func NewGetMyBazaarRequest(server string, params *GetMyBazaarParams) (*http.Requ
 			}
 
 		}
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMyBloodTypeRequest constructs an http.Request for the GetMyBloodType method
+func NewGetMyBloodTypeRequest(server string, params *GetMyBloodTypeParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/user/bloodtype")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
 
 		if params.Timestamp != nil {
 
@@ -72187,6 +73171,140 @@ func NewGetMyPersonalStatsRequest(server string, params *GetMyPersonalStatsParam
 		if params.Timestamp != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Key != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "key", *params.Key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetMyPlayerListsRequest constructs an http.Request for the GetMyPlayerLists method
+func NewGetMyPlayerListsRequest(server string, params *GetMyPlayerListsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/user/playerlists")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cat", params.Cat, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Striptags != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "striptags", *params.Striptags, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Timestamp != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "timestamp", *params.Timestamp, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -76293,6 +77411,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /company/employees (the `GetMyCompanyEmployees` operationId).
 	GetMyCompanyEmployeesWithResponse(ctx context.Context, params *GetMyCompanyEmployeesParams, reqEditors ...RequestEditorFn) (*GetMyCompanyEmployeesResponse, error)
 
+	// GetMyCompanyIncomeChartWithResponse Get your company's income chart
+	//
+	// Requires limited access key. <br>Only available to the company director.<br>Returns the income of the last month by default, or the full history of the company with the 'full' category.<br>The totals cover the returned days.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /company/incomechart (the `GetMyCompanyIncomeChart` operationId).
+	GetMyCompanyIncomeChartWithResponse(ctx context.Context, params *GetMyCompanyIncomeChartParams, reqEditors ...RequestEditorFn) (*GetMyCompanyIncomeChartResponse, error)
+
 	// GetCompanyLookupWithResponse performs a GET /company/lookup (the `GetCompanyLookup` operationId) request.
 	//
 	// Requires public access key. <br>
@@ -77216,7 +78343,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRacingRacesWithResponse Get races
 	//
-	// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
+	// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>Official races are only listed once they have started. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -77430,6 +78557,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /torn/itemammo (the `GetTornItemAmmo` operationId).
 	GetTornItemAmmoWithResponse(ctx context.Context, params *GetTornItemAmmoParams, reqEditors ...RequestEditorFn) (*GetTornItemAmmoResponse, error)
 
+	// GetTornItemBonusesWithResponse Get information about weapon and armor bonuses
+	//
+	// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /torn/itembonuses (the `GetTornItemBonuses` operationId).
+	GetTornItemBonusesWithResponse(ctx context.Context, params *GetTornItemBonusesParams, reqEditors ...RequestEditorFn) (*GetTornItemBonusesResponse, error)
+
 	// GetTornItemModsWithResponse Get information about weapon upgrades
 	//
 	// Requires public key.
@@ -77619,6 +78755,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /torn/{ids}/honors (the `GetTornHonorsSpecific` operationId).
 	GetTornHonorsSpecificWithResponse(ctx context.Context, ids []HonorId, params *GetTornHonorsSpecificParams, reqEditors ...RequestEditorFn) (*GetTornHonorsSpecificResponse, error)
 
+	// GetTornItemBonusesSpecificWithResponse Get information about specific weapon and armor bonuses
+	//
+	// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /torn/{ids}/itembonuses (the `GetTornItemBonusesSpecific` operationId).
+	GetTornItemBonusesSpecificWithResponse(ctx context.Context, ids []ItemBonusId, params *GetTornItemBonusesSpecificParams, reqEditors ...RequestEditorFn) (*GetTornItemBonusesSpecificResponse, error)
+
 	// GetTornItemDetailsWithResponse Get details for specific item(s)
 	//
 	// Requires public key.
@@ -77684,7 +78829,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSpecificTornStockWithResponse Get specific stock with chart history
 	//
-	// Requires public access key. <br>
+	// Requires public access key. <br>The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -77780,6 +78925,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /user/bazaar (the `GetMyBazaar` operationId).
 	GetMyBazaarWithResponse(ctx context.Context, params *GetMyBazaarParams, reqEditors ...RequestEditorFn) (*GetMyBazaarResponse, error)
+
+	// GetMyBloodTypeWithResponse Get your blood type and compatible blood bags
+	//
+	// Requires minimal access key. <br>
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /user/bloodtype (the `GetMyBloodType` operationId).
+	GetMyBloodTypeWithResponse(ctx context.Context, params *GetMyBloodTypeParams, reqEditors ...RequestEditorFn) (*GetMyBloodTypeResponse, error)
 
 	// GetMyBountiesWithResponse Get bounties placed on you
 	//
@@ -78044,11 +79198,13 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyContactsListWithResponse Get your friends, enemies or targets list
 	//
-	// Requires limited access key. <br>
+	// This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027.<br>Requires limited access key. <br>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /user/list (the `GetMyContactsList` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetMyContactsListWithResponse(ctx context.Context, params *GetMyContactsListParams, reqEditors ...RequestEditorFn) (*GetMyContactsListResponse, error)
 
 	// GetMyLogsWithResponse Get your logs
@@ -78191,6 +79347,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /user/personalstats (the `GetMyPersonalStats` operationId).
 	GetMyPersonalStatsWithResponse(ctx context.Context, params *GetMyPersonalStatsParams, reqEditors ...RequestEditorFn) (*GetMyPersonalStatsResponse, error)
+
+	// GetMyPlayerListsWithResponse Get your friends, enemies, targets or ignore lists
+	//
+	// Requires limited access key. <br>The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you.<br>The 'description' field is only populated for full access keys and custom keys with sensitive data enabled.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /user/playerlists (the `GetMyPlayerLists` operationId).
+	GetMyPlayerListsWithResponse(ctx context.Context, params *GetMyPlayerListsParams, reqEditors ...RequestEditorFn) (*GetMyPlayerListsResponse, error)
 
 	// GetMyProfileWithResponse Get your own profile
 	//
@@ -78847,6 +80012,103 @@ func (r GetMyCompanyEmployeesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMyCompanyEmployeesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMyCompanyIncomeChartResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CompanyIncomeChartResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON200() *CompanyIncomeChartResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetMyCompanyIncomeChartResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMyCompanyIncomeChartResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMyCompanyIncomeChartResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMyCompanyIncomeChartResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMyCompanyIncomeChartResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -90867,6 +92129,103 @@ func (r GetTornItemAmmoResponse) ContentType() string {
 	return ""
 }
 
+type GetTornItemBonusesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TornItemBonusesResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON200() *TornItemBonusesResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetTornItemBonusesResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTornItemBonusesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTornItemBonusesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTornItemBonusesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTornItemBonusesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetTornItemModsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -92904,6 +94263,103 @@ func (r GetTornHonorsSpecificResponse) ContentType() string {
 	return ""
 }
 
+type GetTornItemBonusesSpecificResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TornItemBonusesResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON200() *TornItemBonusesResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetTornItemBonusesSpecificResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetTornItemBonusesSpecificResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTornItemBonusesSpecificResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTornItemBonusesSpecificResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetTornItemBonusesSpecificResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetTornItemDetailsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -94644,6 +96100,103 @@ func (r GetMyBazaarResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMyBazaarResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetMyBloodTypeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserBloodTypeResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON200() *UserBloodTypeResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetMyBloodTypeResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMyBloodTypeResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMyBloodTypeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMyBloodTypeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMyBloodTypeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -99015,6 +100568,103 @@ func (r GetMyPersonalStatsResponse) ContentType() string {
 	return ""
 }
 
+type GetMyPlayerListsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UserPlayerListsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *Error400
+	// JSON401 the response for an HTTP 401 `application/json` response
+	JSON401 *Error401
+	// JSON403 the response for an HTTP 403 `application/json` response
+	JSON403 *Error403
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *Error404
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *Error409
+	// JSON429 the response for an HTTP 429 `application/json` response
+	JSON429 *Error429
+	// JSON500 the response for an HTTP 500 `application/json` response
+	JSON500 *Error500
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *Error503
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON200() *UserPlayerListsResponse {
+	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON400() *Error400 {
+	return r.JSON400
+}
+
+// GetJSON401 returns the response for an HTTP 401 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON401() *Error401 {
+	return r.JSON401
+}
+
+// GetJSON403 returns the response for an HTTP 403 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON403() *Error403 {
+	return r.JSON403
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON404() *Error404 {
+	return r.JSON404
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON409() *Error409 {
+	return r.JSON409
+}
+
+// GetJSON429 returns the response for an HTTP 429 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON429() *Error429 {
+	return r.JSON429
+}
+
+// GetJSON500 returns the response for an HTTP 500 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON500() *Error500 {
+	return r.JSON500
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r GetMyPlayerListsResponse) GetJSON503() *Error503 {
+	return r.JSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r GetMyPlayerListsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetMyPlayerListsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetMyPlayerListsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetMyPlayerListsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetMyProfileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -102936,6 +104586,21 @@ func (c *ClientWithResponses) GetMyCompanyEmployeesWithResponse(ctx context.Cont
 	return ParseGetMyCompanyEmployeesResponse(rsp)
 }
 
+// GetMyCompanyIncomeChartWithResponse Get your company's income chart
+//
+// Requires limited access key. <br>Only available to the company director.<br>Returns the income of the last month by default, or the full history of the company with the 'full' category.<br>The totals cover the returned days.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /company/incomechart (the `GetMyCompanyIncomeChart` operationId).
+func (c *ClientWithResponses) GetMyCompanyIncomeChartWithResponse(ctx context.Context, params *GetMyCompanyIncomeChartParams, reqEditors ...RequestEditorFn) (*GetMyCompanyIncomeChartResponse, error) {
+	rsp, err := c.GetMyCompanyIncomeChart(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMyCompanyIncomeChartResponse(rsp)
+}
+
 // GetCompanyLookupWithResponse performs a GET /company/lookup (the `GetCompanyLookup` operationId) request.
 //
 // Requires public access key. <br>
@@ -104459,7 +106124,7 @@ func (c *ClientWithResponses) GetRacingLookupWithResponse(ctx context.Context, p
 
 // GetRacingRacesWithResponse Get races
 //
-// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
+// Requires public access key. <br>Returns a list of races, ordered by race start timestamp. <br>Official races are only listed once they have started. <br>The 'available' category returns only custom races which have not started yet and can still be joined; 'from' and 'to' are ignored for this category.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -104817,6 +106482,21 @@ func (c *ClientWithResponses) GetTornItemAmmoWithResponse(ctx context.Context, p
 	return ParseGetTornItemAmmoResponse(rsp)
 }
 
+// GetTornItemBonusesWithResponse Get information about weapon and armor bonuses
+//
+// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /torn/itembonuses (the `GetTornItemBonuses` operationId).
+func (c *ClientWithResponses) GetTornItemBonusesWithResponse(ctx context.Context, params *GetTornItemBonusesParams, reqEditors ...RequestEditorFn) (*GetTornItemBonusesResponse, error) {
+	rsp, err := c.GetTornItemBonuses(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTornItemBonusesResponse(rsp)
+}
+
 // GetTornItemModsWithResponse Get information about weapon upgrades
 //
 // Requires public key.
@@ -105132,6 +106812,21 @@ func (c *ClientWithResponses) GetTornHonorsSpecificWithResponse(ctx context.Cont
 	return ParseGetTornHonorsSpecificResponse(rsp)
 }
 
+// GetTornItemBonusesSpecificWithResponse Get information about specific weapon and armor bonuses
+//
+// Requires public key.<br>For weapon bonuses, 'items' lists the weapons a bonus can appear on: the weapons that can be generated with it as a random bonus, and the weapons that always have it.<br>For armor bonuses, 'items' lists the armor pieces that have the bonus.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /torn/{ids}/itembonuses (the `GetTornItemBonusesSpecific` operationId).
+func (c *ClientWithResponses) GetTornItemBonusesSpecificWithResponse(ctx context.Context, ids []ItemBonusId, params *GetTornItemBonusesSpecificParams, reqEditors ...RequestEditorFn) (*GetTornItemBonusesSpecificResponse, error) {
+	rsp, err := c.GetTornItemBonusesSpecific(ctx, ids, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTornItemBonusesSpecificResponse(rsp)
+}
+
 // GetTornItemDetailsWithResponse Get details for specific item(s)
 //
 // Requires public key.
@@ -105239,7 +106934,7 @@ func (c *ClientWithResponses) GetTornCityShopSpecificWithResponse(ctx context.Co
 
 // GetSpecificTornStockWithResponse Get specific stock with chart history
 //
-// Requires public access key. <br>
+// Requires public access key. <br>The 'cat' parameter selects the period of 'chart.history', which is the last hour by default.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -105400,6 +107095,21 @@ func (c *ClientWithResponses) GetMyBazaarWithResponse(ctx context.Context, param
 		return nil, err
 	}
 	return ParseGetMyBazaarResponse(rsp)
+}
+
+// GetMyBloodTypeWithResponse Get your blood type and compatible blood bags
+//
+// Requires minimal access key. <br>
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /user/bloodtype (the `GetMyBloodType` operationId).
+func (c *ClientWithResponses) GetMyBloodTypeWithResponse(ctx context.Context, params *GetMyBloodTypeParams, reqEditors ...RequestEditorFn) (*GetMyBloodTypeResponse, error) {
+	rsp, err := c.GetMyBloodType(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMyBloodTypeResponse(rsp)
 }
 
 // GetMyBountiesWithResponse Get bounties placed on you
@@ -105839,11 +107549,13 @@ func (c *ClientWithResponses) GetMyJobRanksWithResponse(ctx context.Context, par
 
 // GetMyContactsListWithResponse Get your friends, enemies or targets list
 //
-// Requires limited access key. <br>
+// This selection is replaced by 'user' -> 'playerlists' and will be removed on 1st of June 2027.<br>Requires limited access key. <br>
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /user/list (the `GetMyContactsList` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) GetMyContactsListWithResponse(ctx context.Context, params *GetMyContactsListParams, reqEditors ...RequestEditorFn) (*GetMyContactsListResponse, error) {
 	rsp, err := c.GetMyContactsList(ctx, params, reqEditors...)
 	if err != nil {
@@ -106081,6 +107793,21 @@ func (c *ClientWithResponses) GetMyPersonalStatsWithResponse(ctx context.Context
 		return nil, err
 	}
 	return ParseGetMyPersonalStatsResponse(rsp)
+}
+
+// GetMyPlayerListsWithResponse Get your friends, enemies, targets or ignore lists
+//
+// Requires limited access key. <br>The 'ignored' category returns the players you ignore, 'ignoredby' the players who ignore you.<br>The 'description' field is only populated for full access keys and custom keys with sensitive data enabled.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /user/playerlists (the `GetMyPlayerLists` operationId).
+func (c *ClientWithResponses) GetMyPlayerListsWithResponse(ctx context.Context, params *GetMyPlayerListsParams, reqEditors ...RequestEditorFn) (*GetMyPlayerListsResponse, error) {
+	rsp, err := c.GetMyPlayerLists(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetMyPlayerListsResponse(rsp)
 }
 
 // GetMyProfileWithResponse Get your own profile
@@ -106872,6 +108599,88 @@ func ParseGetMyCompanyEmployeesResponse(rsp *http.Response) (*GetMyCompanyEmploy
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CompanyEmployeesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMyCompanyIncomeChartResponse parses an HTTP response from a GetMyCompanyIncomeChartWithResponse call
+func ParseGetMyCompanyIncomeChartResponse(rsp *http.Response) (*GetMyCompanyIncomeChartResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMyCompanyIncomeChartResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CompanyIncomeChartResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -117092,6 +118901,88 @@ func ParseGetTornItemAmmoResponse(rsp *http.Response) (*GetTornItemAmmoResponse,
 	return response, nil
 }
 
+// ParseGetTornItemBonusesResponse parses an HTTP response from a GetTornItemBonusesWithResponse call
+func ParseGetTornItemBonusesResponse(rsp *http.Response) (*GetTornItemBonusesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTornItemBonusesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TornItemBonusesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetTornItemModsResponse parses an HTTP response from a GetTornItemModsWithResponse call
 func ParseGetTornItemModsResponse(rsp *http.Response) (*GetTornItemModsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -118814,6 +120705,88 @@ func ParseGetTornHonorsSpecificResponse(rsp *http.Response) (*GetTornHonorsSpeci
 	return response, nil
 }
 
+// ParseGetTornItemBonusesSpecificResponse parses an HTTP response from a GetTornItemBonusesSpecificWithResponse call
+func ParseGetTornItemBonusesSpecificResponse(rsp *http.Response) (*GetTornItemBonusesSpecificResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTornItemBonusesSpecificResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TornItemBonusesResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetTornItemDetailsResponse parses an HTTP response from a GetTornItemDetailsWithResponse call
 func ParseGetTornItemDetailsResponse(rsp *http.Response) (*GetTornItemDetailsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -120224,6 +122197,88 @@ func ParseGetMyBazaarResponse(rsp *http.Response) (*GetMyBazaarResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UserBazaarResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMyBloodTypeResponse parses an HTTP response from a GetMyBloodTypeWithResponse call
+func ParseGetMyBloodTypeResponse(rsp *http.Response) (*GetMyBloodTypeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMyBloodTypeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserBloodTypeResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -123914,6 +125969,88 @@ func ParseGetMyPersonalStatsResponse(rsp *http.Response) (*GetMyPersonalStatsRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UserPersonalStatsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Error400
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Error401
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Error403
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Error404
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Error409
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest Error429
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Error500
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Error503
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetMyPlayerListsResponse parses an HTTP response from a GetMyPlayerListsWithResponse call
+func ParseGetMyPlayerListsResponse(rsp *http.Response) (*GetMyPlayerListsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetMyPlayerListsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UserPlayerListsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
