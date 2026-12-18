@@ -214,6 +214,27 @@ func (e AttackFinishingHitEffect) Valid() bool {
 	}
 }
 
+// Defines values for AuctionHouseItemDetailsRarity.
+const (
+	AuctionHouseItemDetailsRarityOrange AuctionHouseItemDetailsRarity = "orange"
+	AuctionHouseItemDetailsRarityRed    AuctionHouseItemDetailsRarity = "red"
+	AuctionHouseItemDetailsRarityYellow AuctionHouseItemDetailsRarity = "yellow"
+)
+
+// Valid indicates whether the value is a known member of the AuctionHouseItemDetailsRarity enum.
+func (e AuctionHouseItemDetailsRarity) Valid() bool {
+	switch e {
+	case AuctionHouseItemDetailsRarityOrange:
+		return true
+	case AuctionHouseItemDetailsRarityRed:
+		return true
+	case AuctionHouseItemDetailsRarityYellow:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AwardCrimesVersionEnum.
 const (
 	AwardCrimesVersionEnumV1 AwardCrimesVersionEnum = "v1"
@@ -20164,6 +20185,30 @@ func (e GetMarketPropertiesParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetMarketPropertiesRentalParamsSortby.
+const (
+	GetMarketPropertiesRentalParamsSortbyCost         GetMarketPropertiesRentalParamsSortby = "cost"
+	GetMarketPropertiesRentalParamsSortbyCostPerDay   GetMarketPropertiesRentalParamsSortby = "cost_per_day"
+	GetMarketPropertiesRentalParamsSortbyHappy        GetMarketPropertiesRentalParamsSortby = "happy"
+	GetMarketPropertiesRentalParamsSortbyRentalPeriod GetMarketPropertiesRentalParamsSortby = "rental_period"
+)
+
+// Valid indicates whether the value is a known member of the GetMarketPropertiesRentalParamsSortby enum.
+func (e GetMarketPropertiesRentalParamsSortby) Valid() bool {
+	switch e {
+	case GetMarketPropertiesRentalParamsSortbyCost:
+		return true
+	case GetMarketPropertiesRentalParamsSortbyCostPerDay:
+		return true
+	case GetMarketPropertiesRentalParamsSortbyHappy:
+		return true
+	case GetMarketPropertiesRentalParamsSortbyRentalPeriod:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetMarketPropertiesRentalParamsSort.
 const (
 	GetMarketPropertiesRentalParamsSortASC  GetMarketPropertiesRentalParamsSort = "ASC"
@@ -20692,6 +20737,30 @@ func (e GetMyRevivesSimplifiedParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for GetUsersSearchParamsSortby.
+const (
+	GetUsersSearchParamsSortbyAge        GetUsersSearchParamsSortby = "age"
+	GetUsersSearchParamsSortbyLastAction GetUsersSearchParamsSortby = "last_action"
+	GetUsersSearchParamsSortbyLevel      GetUsersSearchParamsSortby = "level"
+	GetUsersSearchParamsSortbyName       GetUsersSearchParamsSortby = "name"
+)
+
+// Valid indicates whether the value is a known member of the GetUsersSearchParamsSortby enum.
+func (e GetUsersSearchParamsSortby) Valid() bool {
+	switch e {
+	case GetUsersSearchParamsSortbyAge:
+		return true
+	case GetUsersSearchParamsSortbyLastAction:
+		return true
+	case GetUsersSearchParamsSortbyLevel:
+		return true
+	case GetUsersSearchParamsSortbyName:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetUsersSearchParamsSort.
 const (
 	GetUsersSearchParamsSortASC  GetUsersSearchParamsSort = "ASC"
@@ -21013,6 +21082,28 @@ type AttacksResponse struct {
 	UnderscoreMetadata RequestMetadataWithLinks `json:"_metadata"`
 	Attacks            []Attack                 `json:"attacks"`
 }
+
+// AuctionHouseItemDetails defines model for AuctionHouseItemDetails.
+type AuctionHouseItemDetails struct {
+	// Bonuses 'bonuses' is null when the item no longer exists.
+	Bonuses *[]ItemMarketListingItemBonus `json:"bonuses"`
+	Id      ItemId                        `json:"id"`
+	Name    string                        `json:"name"`
+
+	// Rarity 'rarity' is null when the item has no rarity or no longer exists.
+	Rarity *AuctionHouseItemDetailsRarity `json:"rarity"`
+
+	// Stats 'stats' is null for temporary items and when the item no longer exists.
+	Stats *ItemMarketListingItemStats `json:"stats"`
+
+	// SubType 'sub_type' is null when the item has no weapon type.
+	SubType *TornItemWeaponTypeEnum `json:"sub_type"`
+	Type    TornItemTypeEnum        `json:"type"`
+	Uid     ItemUid                 `json:"uid"`
+}
+
+// AuctionHouseItemDetailsRarity defines model for AuctionHouseItemDetails.Rarity.
+type AuctionHouseItemDetailsRarity string
 
 // AuctionHouseListing defines model for AuctionHouseListing.
 type AuctionHouseListing struct {
@@ -22744,9 +22835,9 @@ type FactionSlotPositionInfo struct {
 	Id    TornOrganizedCrimePositionId `json:"id"`
 	Label string                       `json:"label"`
 
-	// Number This field is no longer needed as there's 'label' field now.<br>This field will be removed on 1st of June 2026.
+	// Number This field is no longer needed as there's 'label' field now.<br>This field will be removed on 1st of January 2027.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	Number int32 `json:"number"`
+	Number *int32 `json:"number,omitempty"`
 }
 
 // FactionStat defines model for FactionStat.
@@ -29892,6 +29983,7 @@ type GetFactionSearchParams struct {
 	//  * `filters=destroyed`,
 	//  * `filters=notDestroyed,recruiting`,
 	//  * `filters=respect:>=:20000,id:<:100,notRecruiting`
+	//  * Note: the `membersMax` filter can use an outdated member capacity for some factions, so a faction may be missing from the results even though its `members_max` matches the filter.
 	Filters *ApiFactionSearchFilter `form:"filters,omitempty" json:"filters,omitempty"`
 	Limit   *ApiLimit100Default20   `form:"limit,omitempty" json:"limit,omitempty"`
 	Offset  *ApiOffset              `form:"offset,omitempty" json:"offset,omitempty"`
@@ -30910,8 +31002,10 @@ type GetMarketPropertiesParamsSort string
 
 // GetMarketPropertiesRentalParams defines parameters for GetMarketPropertiesRental.
 type GetMarketPropertiesRentalParams struct {
-	Offset *ApiOffset            `form:"offset,omitempty" json:"offset,omitempty"`
-	Limit  *ApiLimit100Default20 `form:"limit,omitempty" json:"limit,omitempty"`
+	// Sortby Field the listings are sorted by, in the direction of 'sort'. With the default 'happy', listings are sorted by happy from highest to lowest, and 'sort' sets the direction of the cost per day within the same happy.
+	Sortby *GetMarketPropertiesRentalParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Offset *ApiOffset                             `form:"offset,omitempty" json:"offset,omitempty"`
+	Limit  *ApiLimit100Default20                  `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetMarketPropertiesRentalParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -30925,6 +31019,9 @@ type GetMarketPropertiesRentalParams struct {
 	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetMarketPropertiesRentalParamsSortby defines parameters for GetMarketPropertiesRental.
+type GetMarketPropertiesRentalParamsSortby string
 
 // GetMarketPropertiesRentalParamsSort defines parameters for GetMarketPropertiesRental.
 type GetMarketPropertiesRentalParamsSort string
@@ -33058,7 +33155,10 @@ type GetUsersSearchParams struct {
 	//  * `filters=factions:1;2;3`,
 	//  * `filters=level:=:100,lastActionYearAgo,male,inFaction,offences:>=:1000,offences:<=:1000000,daysOld:>:500,daysOld:<:7000`
 	Filters *ApiUserSearchFilter `form:"filters,omitempty" json:"filters,omitempty"`
-	Offset  *ApiOffset           `form:"offset,omitempty" json:"offset,omitempty"`
+
+	// Sortby Field used for sorting. Default is 'name', which orders by best match when searching by name. <br>Ascending 'age' returns the youngest players first. <br>Pagination cursors only work with the 'sortby' they were issued for.
+	Sortby *GetUsersSearchParamsSortby `form:"sortby,omitempty" json:"sortby,omitempty"`
+	Offset *ApiOffset                  `form:"offset,omitempty" json:"offset,omitempty"`
 
 	// Sort Sorted by the greatest timestamps
 	Sort *GetUsersSearchParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -33075,6 +33175,9 @@ type GetUsersSearchParams struct {
 	// Key API key (Public).<br>It's not required to use this parameter when passing the API key via the Authorization header.
 	Key *ApiKeyPublic `form:"key,omitempty" json:"key,omitempty"`
 }
+
+// GetUsersSearchParamsSortby defines parameters for GetUsersSearch.
+type GetUsersSearchParamsSortby string
 
 // GetUsersSearchParamsSort defines parameters for GetUsersSearch.
 type GetUsersSearchParamsSort string
@@ -35387,22 +35490,22 @@ func (t *AuctionHouseListing_Item) MergeAuctionHouseStackableItem(v AuctionHouse
 	return err
 }
 
-// AsTornItemDetails returns the union data inside the AuctionHouseListing_Item as a TornItemDetails
-func (t AuctionHouseListing_Item) AsTornItemDetails() (TornItemDetails, error) {
-	var body TornItemDetails
+// AsAuctionHouseItemDetails returns the union data inside the AuctionHouseListing_Item as a AuctionHouseItemDetails
+func (t AuctionHouseListing_Item) AsAuctionHouseItemDetails() (AuctionHouseItemDetails, error) {
+	var body AuctionHouseItemDetails
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTornItemDetails overwrites any union data inside the AuctionHouseListing_Item as the provided TornItemDetails
-func (t *AuctionHouseListing_Item) FromTornItemDetails(v TornItemDetails) error {
+// FromAuctionHouseItemDetails overwrites any union data inside the AuctionHouseListing_Item as the provided AuctionHouseItemDetails
+func (t *AuctionHouseListing_Item) FromAuctionHouseItemDetails(v AuctionHouseItemDetails) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTornItemDetails performs a merge with any union data inside the AuctionHouseListing_Item, using the provided TornItemDetails
-func (t *AuctionHouseListing_Item) MergeTornItemDetails(v TornItemDetails) error {
+// MergeAuctionHouseItemDetails performs a merge with any union data inside the AuctionHouseListing_Item, using the provided AuctionHouseItemDetails
+func (t *AuctionHouseListing_Item) MergeAuctionHouseItemDetails(v AuctionHouseItemDetails) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -38157,22 +38260,22 @@ func (t *UserAuctionHouseListing_Item) MergeAuctionHouseStackableItem(v AuctionH
 	return err
 }
 
-// AsTornItemDetails returns the union data inside the UserAuctionHouseListing_Item as a TornItemDetails
-func (t UserAuctionHouseListing_Item) AsTornItemDetails() (TornItemDetails, error) {
-	var body TornItemDetails
+// AsAuctionHouseItemDetails returns the union data inside the UserAuctionHouseListing_Item as a AuctionHouseItemDetails
+func (t UserAuctionHouseListing_Item) AsAuctionHouseItemDetails() (AuctionHouseItemDetails, error) {
+	var body AuctionHouseItemDetails
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromTornItemDetails overwrites any union data inside the UserAuctionHouseListing_Item as the provided TornItemDetails
-func (t *UserAuctionHouseListing_Item) FromTornItemDetails(v TornItemDetails) error {
+// FromAuctionHouseItemDetails overwrites any union data inside the UserAuctionHouseListing_Item as the provided AuctionHouseItemDetails
+func (t *UserAuctionHouseListing_Item) FromAuctionHouseItemDetails(v AuctionHouseItemDetails) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeTornItemDetails performs a merge with any union data inside the UserAuctionHouseListing_Item, using the provided TornItemDetails
-func (t *UserAuctionHouseListing_Item) MergeTornItemDetails(v TornItemDetails) error {
+// MergeAuctionHouseItemDetails performs a merge with any union data inside the UserAuctionHouseListing_Item, using the provided AuctionHouseItemDetails
+func (t *UserAuctionHouseListing_Item) MergeAuctionHouseItemDetails(v AuctionHouseItemDetails) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -45897,14 +46000,14 @@ type ClientInterface interface {
 
 	// GetMyFactionAttacks Get your faction's detailed attacks
 	//
-	// Requires limited access key with faction API access permissions. <br>
+	// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Corresponds with GET /faction/attacks (the `GetMyFactionAttacks` operationId).
 	GetMyFactionAttacks(ctx context.Context, params *GetMyFactionAttacksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMyFactionAttacksSimplified Get your faction's simplified attacks
 	//
-	// Requires limited access key with faction API access permissions. <br>
+	// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Corresponds with GET /faction/attacksfull (the `GetMyFactionAttacksSimplified` operationId).
 	GetMyFactionAttacksSimplified(ctx context.Context, params *GetMyFactionAttacksSimplifiedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -46939,14 +47042,14 @@ type ClientInterface interface {
 
 	// GetMyAttacks Get your detailed attacks
 	//
-	// Requires limited access key. <br>
+	// Requires limited access key. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Corresponds with GET /user/attacks (the `GetMyAttacks` operationId).
 	GetMyAttacks(ctx context.Context, params *GetMyAttacksParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMyAttacksSimplified Get your simplified attacks
 	//
-	// Requires limited access key. <br>Returns up to 1,000 rows. <br>
+	// Requires limited access key. <br>Returns up to 1,000 rows. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Corresponds with GET /user/attacksfull (the `GetMyAttacksSimplified` operationId).
 	GetMyAttacksSimplified(ctx context.Context, params *GetMyAttacksSimplifiedParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -47607,7 +47710,7 @@ type ClientInterface interface {
 
 	// GetMyDetailedTrade Get your detailed trade
 	//
-	// Requires limited access key. <br>Only possible to get trades you participated in.
+	// Requires limited access key. <br>Only possible to get trades you participated in. <br>A finished trade can be requested by its 'id' from the finished trades list or by the id it had while ongoing, which is the 'trade_id' in logs. The returned 'id' is always the one from the finished trades list.
 	//
 	// Corresponds with GET /user/{tradeId}/trade (the `GetMyDetailedTrade` operationId).
 	GetMyDetailedTrade(ctx context.Context, tradeId TradeId, params *GetMyDetailedTradeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -47891,7 +47994,7 @@ func (c *Client) GetMyFactionApplications(ctx context.Context, params *GetMyFact
 
 // GetMyFactionAttacks Get your faction's detailed attacks
 //
-// Requires limited access key with faction API access permissions. <br>
+// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Corresponds with GET /faction/attacks (the `GetMyFactionAttacks` operationId).
 func (c *Client) GetMyFactionAttacks(ctx context.Context, params *GetMyFactionAttacksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -47908,7 +48011,7 @@ func (c *Client) GetMyFactionAttacks(ctx context.Context, params *GetMyFactionAt
 
 // GetMyFactionAttacksSimplified Get your faction's simplified attacks
 //
-// Requires limited access key with faction API access permissions. <br>
+// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Corresponds with GET /faction/attacksfull (the `GetMyFactionAttacksSimplified` operationId).
 func (c *Client) GetMyFactionAttacksSimplified(ctx context.Context, params *GetMyFactionAttacksSimplifiedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50392,7 +50495,7 @@ func (c *Client) GetMyAmmo(ctx context.Context, params *GetMyAmmoParams, reqEdit
 
 // GetMyAttacks Get your detailed attacks
 //
-// Requires limited access key. <br>
+// Requires limited access key. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Corresponds with GET /user/attacks (the `GetMyAttacks` operationId).
 func (c *Client) GetMyAttacks(ctx context.Context, params *GetMyAttacksParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -50409,7 +50512,7 @@ func (c *Client) GetMyAttacks(ctx context.Context, params *GetMyAttacksParams, r
 
 // GetMyAttacksSimplified Get your simplified attacks
 //
-// Requires limited access key. <br>Returns up to 1,000 rows. <br>
+// Requires limited access key. <br>Returns up to 1,000 rows. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Corresponds with GET /user/attacksfull (the `GetMyAttacksSimplified` operationId).
 func (c *Client) GetMyAttacksSimplified(ctx context.Context, params *GetMyAttacksSimplifiedParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -51989,7 +52092,7 @@ func (c *Client) GetUserProperty(ctx context.Context, id UserDiscordPathId, para
 
 // GetMyDetailedTrade Get your detailed trade
 //
-// Requires limited access key. <br>Only possible to get trades you participated in.
+// Requires limited access key. <br>Only possible to get trades you participated in. <br>A finished trade can be requested by its 'id' from the finished trades list or by the id it had while ongoing, which is the 'trade_id' in logs. The returned 'id' is always the one from the finished trades list.
 //
 // Corresponds with GET /user/{tradeId}/trade (the `GetMyDetailedTrade` operationId).
 func (c *Client) GetMyDetailedTrade(ctx context.Context, tradeId TradeId, params *GetMyDetailedTradeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -62248,6 +62351,18 @@ func NewGetMarketPropertiesRentalRequest(server string, propertyTypeId PropertyT
 		// styled parameters, preserving literal commas as delimiters
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
+
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
 
 		if params.Offset != nil {
 
@@ -74556,6 +74671,18 @@ func NewGetUsersSearchRequest(server string, params *GetUsersSearchParams) (*htt
 
 		}
 
+		if params.Sortby != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sortby", *params.Sortby, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Offset != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "offset", *params.Offset, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
@@ -77531,7 +77658,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyFactionAttacksWithResponse Get your faction's detailed attacks
 	//
-	// Requires limited access key with faction API access permissions. <br>
+	// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -77540,7 +77667,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyFactionAttacksSimplifiedWithResponse Get your faction's simplified attacks
 	//
-	// Requires limited access key with faction API access permissions. <br>
+	// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -78865,7 +78992,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyAttacksWithResponse Get your detailed attacks
 	//
-	// Requires limited access key. <br>
+	// Requires limited access key. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -78874,7 +79001,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyAttacksSimplifiedWithResponse Get your simplified attacks
 	//
-	// Requires limited access key. <br>Returns up to 1,000 rows. <br>
+	// Requires limited access key. <br>Returns up to 1,000 rows. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -79719,7 +79846,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMyDetailedTradeWithResponse Get your detailed trade
 	//
-	// Requires limited access key. <br>Only possible to get trades you participated in.
+	// Requires limited access key. <br>Only possible to get trades you participated in. <br>A finished trade can be requested by its 'id' from the finished trades list or by the id it had while ongoing, which is the 'trade_id' in logs. The returned 'id' is always the one from the finished trades list.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -104784,7 +104911,7 @@ func (c *ClientWithResponses) GetMyFactionApplicationsWithResponse(ctx context.C
 
 // GetMyFactionAttacksWithResponse Get your faction's detailed attacks
 //
-// Requires limited access key with faction API access permissions. <br>
+// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -104799,7 +104926,7 @@ func (c *ClientWithResponses) GetMyFactionAttacksWithResponse(ctx context.Contex
 
 // GetMyFactionAttacksSimplifiedWithResponse Get your faction's simplified attacks
 //
-// Requires limited access key with faction API access permissions. <br>
+// Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -106994,7 +107121,7 @@ func (c *ClientWithResponses) GetMyAmmoWithResponse(ctx context.Context, params 
 
 // GetMyAttacksWithResponse Get your detailed attacks
 //
-// Requires limited access key. <br>
+// Requires limited access key. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -107009,7 +107136,7 @@ func (c *ClientWithResponses) GetMyAttacksWithResponse(ctx context.Context, para
 
 // GetMyAttacksSimplifiedWithResponse Get your simplified attacks
 //
-// Requires limited access key. <br>Returns up to 1,000 rows. <br>
+// Requires limited access key. <br>Returns up to 1,000 rows. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -108406,7 +108533,7 @@ func (c *ClientWithResponses) GetUserPropertyWithResponse(ctx context.Context, i
 
 // GetMyDetailedTradeWithResponse Get your detailed trade
 //
-// Requires limited access key. <br>Only possible to get trades you participated in.
+// Requires limited access key. <br>Only possible to get trades you participated in. <br>A finished trade can be requested by its 'id' from the finished trades list or by the id it had while ongoing, which is the 'trade_id' in logs. The returned 'id' is always the one from the finished trades list.
 //
 // Returns a wrapper object for the known response body format(s).
 //

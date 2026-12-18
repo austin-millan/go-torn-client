@@ -3,7 +3,7 @@
   "info": {
     "title": "Torn API",
     "description": "\n * The development of Torn's API v2 is still ongoing.\n * Unlike API v1, API v2 accepts both selections and IDs as path and query parameters.\n * If any discrepancies or errors are found, please submit a [bug report](https://www.torn.com/forums.php#/p=forums&f=19&b=0&a=0) on the Torn Forums.\n * Every response is cached for 29 seconds: per key owner in the User, Faction and Company sections, and for all keys in the Torn, Market and Property sections. Pass a different 'timestamp' value to bypass this cache. Selections with a longer cache state it in their description.\n * Error responses are returned with status 200 by default. Send the 'X-Http-Status-Codes: true' request header to receive them with the matching HTTP status code instead (400, 401, 403, 404, 409, 429, 500 or 503); the response body is the same either way. The non-200 responses listed for each endpoint only apply when this header is sent. Every endpoint lists the same errors for each status ('ApiError400', 'ApiError401', ...), since a request combining several selections can return an error from any of them.\n * In case you're using bots to check for changes on openapi.json file, make sure to specificy a custom user-agent header - CloudFlare sometimes prevents requests from default user-agents.\n * If selections remain unaltered, they will default to the API v1 version.",
-    "version": "6.28.0"
+    "version": "6.28.6"
   },
   "servers": [
     {
@@ -81,7 +81,7 @@
           "User"
         ],
         "summary": "Get your detailed attacks",
-        "description": "Requires limited access key. <br>",
+        "description": "Requires limited access key. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>",
         "operationId": "getMyAttacks",
         "parameters": [
           {
@@ -162,7 +162,7 @@
           "User"
         ],
         "summary": "Get your simplified attacks",
-        "description": "Requires limited access key. <br>Returns up to 1,000 rows. <br>",
+        "description": "Requires limited access key. <br>Returns up to 1,000 rows. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>",
         "operationId": "getMyAttacksSimplified",
         "parameters": [
           {
@@ -5970,6 +5970,22 @@
             "$ref": "#/components/parameters/ApiUserSearchFilter"
           },
           {
+            "name": "sortby",
+            "in": "query",
+            "description": "Field used for sorting. Default is 'name', which orders by best match when searching by name. <br>Ascending 'age' returns the youngest players first. <br>Pagination cursors only work with the 'sortby' they were issued for.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "name",
+              "enum": [
+                "name",
+                "level",
+                "last_action",
+                "age"
+              ]
+            }
+          },
+          {
             "$ref": "#/components/parameters/ApiOffset"
           },
           {
@@ -6249,7 +6265,7 @@
           "User"
         ],
         "summary": "Get your detailed trade",
-        "description": "Requires limited access key. <br>Only possible to get trades you participated in.",
+        "description": "Requires limited access key. <br>Only possible to get trades you participated in. <br>A finished trade can be requested by its 'id' from the finished trades list or by the id it had while ongoing, which is the 'trade_id' in logs. The returned 'id' is always the one from the finished trades list.",
         "operationId": "getMyDetailedTrade",
         "parameters": [
           {
@@ -7233,7 +7249,7 @@
           "Faction"
         ],
         "summary": "Get your faction's detailed attacks",
-        "description": "Requires limited access key with faction API access permissions. <br>",
+        "description": "Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>",
         "operationId": "getMyFactionAttacks",
         "parameters": [
           {
@@ -7314,7 +7330,7 @@
           "Faction"
         ],
         "summary": "Get your faction's simplified attacks",
-        "description": "Requires limited access key with faction API access permissions. <br>",
+        "description": "Requires limited access key with faction API access permissions. <br>Unless 'sortby=id' is used, the 'sort', 'from' and 'to' parameters use the time an attack ended ('ended'), not the time it started. <br>",
         "operationId": "getMyFactionAttacksSimplified",
         "parameters": [
           {
@@ -14409,6 +14425,22 @@
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/PropertyTypeId"
+            }
+          },
+          {
+            "name": "sortby",
+            "in": "query",
+            "description": "Field the listings are sorted by, in the direction of 'sort'. With the default 'happy', listings are sorted by happy from highest to lowest, and 'sort' sets the direction of the cost per day within the same happy.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "happy",
+              "enum": [
+                "happy",
+                "cost",
+                "cost_per_day",
+                "rental_period"
+              ]
             }
           },
           {
@@ -33022,7 +33054,7 @@
                 "$ref": "#/components/schemas/AuctionHouseStackableItem"
               },
               {
-                "$ref": "#/components/schemas/TornItemDetails"
+                "$ref": "#/components/schemas/AuctionHouseItemDetails"
               }
             ]
           }
@@ -36216,8 +36248,7 @@
       "FactionSlotPositionInfo": {
         "required": [
           "id",
-          "label",
-          "number"
+          "label"
         ],
         "properties": {
           "id": {
@@ -36227,7 +36258,7 @@
             "type": "string"
           },
           "number": {
-            "description": "This field is no longer needed as there's 'label' field now.<br>This field will be removed on 1st of June 2026.",
+            "description": "This field is no longer needed as there's 'label' field now.<br>This field will be removed on 1st of January 2027.",
             "type": "integer",
             "format": "int32",
             "deprecated": true
@@ -41714,6 +41745,85 @@
         },
         "type": "object"
       },
+      "AuctionHouseItemDetails": {
+        "required": [
+          "id",
+          "uid",
+          "name",
+          "type",
+          "sub_type",
+          "stats",
+          "bonuses",
+          "rarity"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/ItemId"
+          },
+          "uid": {
+            "$ref": "#/components/schemas/ItemUid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/TornItemTypeEnum"
+          },
+          "sub_type": {
+            "description": "'sub_type' is null when the item has no weapon type.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TornItemWeaponTypeEnum"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stats": {
+            "description": "'stats' is null for temporary items and when the item no longer exists.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ItemMarketListingItemStats"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bonuses": {
+            "description": "'bonuses' is null when the item no longer exists.",
+            "oneOf": [
+              {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ItemMarketListingItemBonus"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rarity": {
+            "description": "'rarity' is null when the item has no rarity or no longer exists.",
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "yellow",
+                  "orange",
+                  "red"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object"
+      },
       "AuctionHouseListing": {
         "required": [
           "id",
@@ -41753,7 +41863,7 @@
                 "$ref": "#/components/schemas/AuctionHouseStackableItem"
               },
               {
-                "$ref": "#/components/schemas/TornItemDetails"
+                "$ref": "#/components/schemas/AuctionHouseItemDetails"
               }
             ]
           }
@@ -47819,7 +47929,7 @@
       "ApiFactionSearchFilter": {
         "name": "filters",
         "in": "query",
-        "description": "A filtering query parameter allowing a comma-separated list of filters. <br>\n * Each filter can be one of the following:\n * Fixed options: `destroyed`, `notDestroyed`, `recruiting`, `notRecruiting`\n * Dynamic options: `fieldName`+`condition`+`number`. Each dynamic filter is made out of 3 parts separated by colon `:`:\n * * `fieldName` is one of: `id`, `respect`, `members`, `membersMax`\n * * `condition` is one of: `=`, `!=`, `<`, `<=`, `>=`, `>`, `Equal`, `NotEqual`, `Less`, `LessOrEqual`, `GreaterOrEqual`, `Greater`\n * * `number`: any integer value\n * Examples:\n * `filters=destroyed`,\n * `filters=notDestroyed,recruiting`,\n * `filters=respect:>=:20000,id:<:100,notRecruiting`",
+        "description": "A filtering query parameter allowing a comma-separated list of filters. <br>\n * Each filter can be one of the following:\n * Fixed options: `destroyed`, `notDestroyed`, `recruiting`, `notRecruiting`\n * Dynamic options: `fieldName`+`condition`+`number`. Each dynamic filter is made out of 3 parts separated by colon `:`:\n * * `fieldName` is one of: `id`, `respect`, `members`, `membersMax`\n * * `condition` is one of: `=`, `!=`, `<`, `<=`, `>=`, `>`, `Equal`, `NotEqual`, `Less`, `LessOrEqual`, `GreaterOrEqual`, `Greater`\n * * `number`: any integer value\n * Examples:\n * `filters=destroyed`,\n * `filters=notDestroyed,recruiting`,\n * `filters=respect:>=:20000,id:<:100,notRecruiting`\n * Note: the `membersMax` filter can use an outdated member capacity for some factions, so a faction may be missing from the results even though its `members_max` matches the filter.",
         "required": false,
         "style": "form",
         "explode": false,
